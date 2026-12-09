@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sürat Kargo | Esenyurt Aktarma Merkezi - Lastik Takip ve Sevk Sistemi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            surat: {
+              red: '#E32619',
+              redDark: '#B91C12',
+              blue: '#004A9F',
+              blueDark: '#003575',
+              bg: '#F4F6FA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased min-h-screen selection:bg-[#004A9F] selection:text-white">
+
+  <!-- Üst Yükleme Çubuğu -->
+  <div id="loading-bar" class="hidden fixed top-0 left-0 right-0 h-1 z-50 bg-gradient-to-r from-[#E32619] via-[#004A9F] to-[#E32619] animate-pulse"></div>
+
+  <!-- Bildirim (Toast) Alanı -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. GİRİŞ EKRANI (LOGIN OVERLAY)                                       -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-white via-blue-50/70 to-red-50/60">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+      <!-- Kurumsal Çift Renk Şerit -->
+      <div class="h-1.5 w-full flex">
+        <div class="w-5/12 bg-[#E32619]"></div>
+        <div class="w-7/12 bg-[#004A9F]"></div>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Orijinal Orantılı Sürat Kargo Logosu -->
+        <div class="flex flex-col items-start">
+          <svg class="h-12 sm:h-14 w-auto" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
+            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E32619" />
+            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#004A9F" />
+            <text x="104" y="64" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" letter-spacing="-2.5">
+              <tspan fill="#E32619">sürat</tspan><tspan fill="#004A9F">kargo</tspan>
+            </text>
+          </svg>
+          <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-extrabold tracking-wider text-[#004A9F] uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#E32619]"></span>
+            ESENYURT AKTARMA MERKEZİ
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Lastik Takip ve Sevk Sistemi</h1>
+          <p class="text-sm text-slate-500 mt-1">Canlı veritabanı bağlantısı ile tüm cihazlardan anlık erişim.</p>
+        </div>
+
+        <!-- Hata / Kilit Mesaj Kutusu -->
+        <div id="login-alert" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm font-medium text-[#B91C12]"></div>
+
+        <form id="login-form" class="mt-5 space-y-4">
+          <div>
+            <label for="login-username" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kullanıcı Adı</label>
+            <input
+              id="login-username"
+              type="text"
+              autocomplete="username"
+              required
+              placeholder="Kullanıcı adınızı girin"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#004A9F] focus:ring-4 focus:ring-blue-500/10 transition"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Şifre</label>
+            <div class="relative">
+              <input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="••••••••"
+                class="w-full px-3.5 py-3 pr-16 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#004A9F] focus:ring-4 focus:ring-blue-500/10 transition"
+              />
+              <button
+                type="button"
+                id="toggle-login-pass"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 hover:text-[#004A9F] hover:bg-slate-100 transition"
+              >
+                GÖSTER
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="login-submit-btn"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#004A9F] hover:bg-[#003575] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-900/15 transition flex items-center justify-center gap-2"
+          >
+            <span>Sisteme Giriş Yap</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-medium">
+          <span>Firebase Realtime Sync</span>
+          <span id="init-db-status" class="inline-flex items-center gap-1.5 text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Bağlanıyor...
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ANA UYGULAMA PANELİ                                                -->
+  <!-- ===================================================================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Üst Navigasyon -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+      <div class="h-1 w-full flex">
+        <div class="w-2/5 bg-[#E32619]"></div>
+        <div class="w-3/5 bg-[#004A9F]"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Sol: Logo ve Şube Etiketi -->
+        <div class="flex flex-col items-start">
+          <svg class="h-9 sm:h-10 w-auto" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
+            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E32619" />
+            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#004A9F" />
+            <text x="104" y="64" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" letter-spacing="-2.5">
+              <tspan fill="#E32619">sürat</tspan><tspan fill="#004A9F">kargo</tspan>
+            </text>
+          </svg>
+          <div class="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#004A9F] uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#E32619]"></span>
+            ESENYURT AKTARMA MERKEZİ
+          </div>
+        </div>
+
+        <!-- Sağ: Canlı Durum, Kullanıcı, İşlem Butonları -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="live-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Canlı Bağlı
+          </span>
+
+          <span id="current-user-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-[#004A9F] border border-blue-200"></span>
+
+          <button
+            type="button"
+            id="btn-refresh"
+            class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition inline-flex items-center gap-1.5"
+            title="Canlı veritabanından yenile"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <span>Yenile</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-export-excel"
+            class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            <span>Excel'e Aktar (.xlsx)</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-new-tire"
+            class="px-3.5 py-2 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5"
+          >
+            <span class="text-sm leading-none">+</span>
+            <span>Yeni Lastik Kaydı</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-logout"
+            class="px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition"
+          >
+            Çıkış
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- İçerik Gövdesi -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-20 flex-1">
+      <!-- Misafir Salt Okunur Uyarısı -->
+      <div id="guest-readonly-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-[#004A9F] font-medium">
+        <strong>Misafir Modu (Salt Okunur):</strong> Envanteri görüntüleyebilir, arama/filtreleme yapabilir ve Excel raporu alabilirsiniz. Ekleme, sevk, düzenleme ve silme işlemleri kapalıdır.
+      </div>
+
+      <!-- KPI Özet Kartları -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-slate-600 shadow-sm">
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Toplam Kayıt</div>
+          <div id="kpi-total" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-[#004A9F] shadow-sm">
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Depoda Bekleyen</div>
+          <div id="kpi-depoda" class="text-2xl sm:text-3xl font-black text-[#004A9F] mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-[#E32619] shadow-sm">
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Sevk Edilen</div>
+          <div id="kpi-sevk" class="text-2xl sm:text-3xl font-black text-[#E32619] mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-amber-500 shadow-sm">
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Aktif TF Dosyası</div>
+          <div id="kpi-tf" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
+        </div>
+      </section>
+
+      <!-- Sekme Seçici -->
+      <nav class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 mb-5">
+        <button
+          type="button"
+          id="tab-btn-inventory"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#004A9F] text-white shadow-sm transition"
+        >
+          Lastik Listesi & Sevk Takibi
+        </button>
+        <button
+          type="button"
+          id="tab-btn-admin"
+          class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition"
+        >
+          Kullanıcı Yönetimi & Kayıtlar
+        </button>
+      </nav>
+
+      <!-- =================================================================== -->
+      <!-- SEKME A: LASTİK ENVANTERİ & SEVK TAKİBİ                             -->
+      <!-- =================================================================== -->
+      <div id="panel-inventory">
+        <!-- Arama ve Filtre Çubuğu -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Marka, model, ölçü (örn: 315/80), TF dosya no, not veya personel ara..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#004A9F] focus:ring-4 focus:ring-blue-500/10"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-status-filter="ALL" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#004A9F] text-white border border-[#004A9F] transition">
+              Tümü
+            </button>
+            <button type="button" data-status-filter="Depoda" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
+              Depoda
+            </button>
+            <button type="button" data-status-filter="Sevk Edildi" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
+              Sevk Edildi
+            </button>
+            <button
+              type="button"
+              id="btn-group-tf"
+              class="px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#E32619] hover:text-[#E32619] transition"
+            >
+              TF Dosyasına Göre Grupla
+            </button>
+          </div>
+        </div>
+
+        <!-- TF Dosyasına Göre Gruplu Görünüm -->
+        <div id="tf-grouped-view" class="hidden space-y-4"></div>
+
+        <!-- Masaüstü Tablo Görünümü (> 860px) -->
+        <div id="desktop-table-view" class="hidden min-[861px]:block bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Durum</th>
+                  <th class="py-3.5 px-4">Marka</th>
+                  <th class="py-3.5 px-4">Model / Lastik Adı</th>
+                  <th class="py-3.5 px-4">Ölçü (Ebat)</th>
+                  <th class="py-3.5 px-4">TF Dosya No & Parça</th>
+                  <th class="py-3.5 px-4">Açıklama / Not</th>
+                  <th class="py-3.5 px-4">İşlem Yapan / Tarih</th>
+                  <th class="py-3.5 px-4 text-right">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="desktop-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mobil Kart Görünümü (<= 860px) -->
+        <div id="mobile-card-view" class="min-[861px]:hidden flex flex-col gap-3"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SEKME B: KULLANICI YÖNETİMİ & DENETİM KAYITLARI (SADECE LEVENT)     -->
+      <!-- =================================================================== -->
+      <div id="panel-admin" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Yeni Kullanıcı Ekleme Kartı -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <h2 class="text-base font-extrabold text-[#004A9F] mb-1">Yeni Kullanıcı Tanımla</h2>
+            <p class="text-xs text-slate-500 mb-4">Personel veya salt okunur misafir hesabı oluşturun.</p>
+
+            <form id="add-user-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kullanıcı Adı</label>
+                <input id="admin-new-username" type="text" required minlength="3" placeholder="Örn: AhmetYilmaz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Şifre (En az 6 karakter)</label>
+                <input id="admin-new-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Yetki Rolü</label>
+                <select id="admin-new-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#004A9F]">
+                  <option value="operator">Operatör / Personel (Ekleme & Sevk Yetkili)</option>
+                  <option value="admin">Admin (Ekleme, Sevk & Silme Yetkili)</option>
+                  <option value="guest">Misafir (Salt Okunur Görüntüleme)</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#004A9F] hover:bg-[#003575] text-white text-sm font-bold shadow-sm transition">
+                Kullanıcıyı Kaydet
+              </button>
+            </form>
+          </div>
+
+          <!-- Kayıtlı Kullanıcılar Listesi -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+            <h2 class="text-base font-extrabold text-slate-900 mb-3">Kayıtlı Kullanıcılar</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase">
+                    <th class="py-2.5 px-3">Kullanıcı Adı</th>
+                    <th class="py-2.5 px-3">Rol</th>
+                    <th class="py-2.5 px-3 text-right">İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Denetim (Audit) Logları -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
+          <h2 class="text-base font-extrabold text-slate-900 mb-3">Son Sistem & Sevk Hareketleri</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase">
+                  <th class="py-2.5 px-3">Tarih</th>
+                  <th class="py-2.5 px-3">Kullanıcı</th>
+                  <th class="py-2.5 px-3">İşlem</th>
+                  <th class="py-2.5 px-3">Detay</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. LASTİK EKLE / DÜZENLE / SEVK MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="tire-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="tire-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">Yeni Lastik Kaydı</h3>
+        <button type="button" id="close-tire-modal" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="tire-form" class="p-5 space-y-4">
+        <input type="hidden" id="tire-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="tire-marka" class="block text-xs font-bold text-slate-700 mb-1">Marka *</label>
+            <input id="tire-marka" list="brand-options" required placeholder="Örn: Michelin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+            <datalist id="brand-options">
+              <option value="Michelin"></option>
+              <option value="Bridgestone"></option>
+              <option value="Lassa"></option>
+              <option value="Continental"></option>
+              <option value="Pirelli"></option>
+              <option value="Goodyear"></option>
+              <option value="Petlas"></option>
+              <option value="Hankook"></option>
+              <option value="Dunlop"></option>
+              <option value="Yokohama"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label for="tire-model" class="block text-xs font-bold text-slate-700 mb-1">Model / Lastik Adı *</label>
+            <input id="tire-model" required placeholder="Örn: X Multi Energy Z" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="tire-olcu" class="block text-xs font-bold text-slate-700 mb-1">Ölçü / Ebat *</label>
+            <input id="tire-olcu" list="size-options" required placeholder="Örn: 315/80 R22.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+            <datalist id="size-options">
+              <option value="315/80 R22.5"></option>
+              <option value="295/80 R22.5"></option>
+              <option value="385/65 R22.5"></option>
+              <option value="315/70 R22.5"></option>
+              <option value="215/75 R17.5"></option>
+              <option value="225/75 R16C"></option>
+              <option value="195/75 R16C"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label for="tire-durum" class="block text-xs font-bold text-slate-700 mb-1">Durum *</label>
+            <select id="tire-durum" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:outline-none focus:border-[#004A9F]">
+              <option value="Depoda">Depoda</option>
+              <option value="Sevk Edildi">Sevk Edildi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sevk Edildi Alanları (TF Dosya No & Parça Sırası) -->
+        <div id="dispatch-section" class="hidden rounded-2xl bg-red-50/70 border border-red-200 p-4 space-y-3.5">
+          <div>
+            <label for="tire-tf" class="block text-xs font-bold text-[#B91C12] mb-1">TF Dosya Numarası (9 Hane) *</label>
+            <div class="flex items-center rounded-xl border border-red-300 bg-white overflow-hidden focus-within:border-[#E32619] focus-within:ring-4 focus-within:ring-red-500/10">
+              <span class="px-3.5 py-2.5 bg-red-50 text-[#E32619] font-black text-sm border-r border-red-200 select-none">TF -</span>
+              <input
+                id="tire-tf"
+                type="text"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="172838219"
+                class="w-full px-3.5 py-2.5 text-sm font-extrabold tracking-wider text-slate-900 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Canlı Parça Geçmişi Uyarısı -->
+          <div id="tf-smart-hint" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium leading-relaxed"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tire-parca-no" class="block text-xs font-bold text-slate-700 mb-1">Sevk Edilen Parça Sırası *</label>
+              <input id="tire-parca-no" type="number" min="1" max="999" placeholder="Örn: 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-[#E32619]" />
+            </div>
+            <div>
+              <label for="tire-parca-total" class="block text-xs font-bold text-slate-700 mb-1">Toplam Parça (Opsiyonel)</label>
+              <input id="tire-parca-total" type="number" min="1" max="999" placeholder="Örn: 4 (3 / 4. Parça)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#E32619]" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="tire-not" class="block text-xs font-bold text-slate-700 mb-1">Açıklama / Raf / Plaka Notu (Opsiyonel)</label>
+          <input id="tire-not" type="text" placeholder="Örn: B Blok Raf 2 veya 34 ABC 123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" id="cancel-tire-modal" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition">
+            Vazgeç
+          </button>
+          <button type="submit" id="save-tire-btn" class="px-5 py-2.5 rounded-xl bg-[#004A9F] hover:bg-[#003575] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            Kaydet
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. ÖZEL ONAY & ŞİFRE SIFIRLAMA MODALI (alert/confirm YERİNE)          -->
+  <!-- ===================================================================== -->
+  <div id="custom-dialog" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-5">
+      <h3 id="dialog-title" class="text-base font-extrabold text-slate-900">Onay</h3>
+      <p id="dialog-message" class="text-sm text-slate-600 mt-1.5"></p>
+      <div id="dialog-input-wrap" class="hidden mt-3">
+        <input id="dialog-input" type="password" placeholder="Yeni şifre (en az 6 karakter)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#004A9F]" />
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button type="button" id="dialog-cancel" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">İptal</button>
+        <button type="button" id="dialog-confirm" class="px-4 py-2 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-xs font-bold text-white">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: FIREBASE REST API, AUTH, INVENTORY & XLSX GENERATOR       -->
+  <!-- ===================================================================== -->
+  <script>
+    const DB_URL = "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app";
+
+    const state = {
+      user: null,         // { key, username, role }
+      tires: [],          // Array of tire objects
+      users: {},          // Map of users (loaded for root)
+      logs: [],           // Array of audit log objects
+      statusFilter: 'ALL',
+      groupByTf: false,
+      pollTimer: null,
+      failedAttempts: 0,
+      lockUntil: 0
+    };
+
+    // Yardımcı UI Fonksiyonları
+    function setLoading(active) {
+      document.getElementById('loading-bar').classList.toggle('hidden', !active);
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const borderClass = type === 'error' ? 'border-l-[#E32619]' : 'border-l-[#004A9F]';
+      el.className = `pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border-l-4 ${borderClass} transition-all`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0');
+        setTimeout(() => el.remove(), 250);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatNowTR() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Özel Dialog (confirm & prompt yerine)
+    function openCustomDialog({ title, message, showInput = false, confirmText = 'Onayla', confirmClass = 'bg-[#E32619] hover:bg-[#B91C12]' }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('custom-dialog');
+        const titleEl = document.getElementById('dialog-title');
+        const msgEl = document.getElementById('dialog-message');
+        const inpWrap = document.getElementById('dialog-input-wrap');
+        const inpEl = document.getElementById('dialog-input');
+        const btnCancel = document.getElementById('dialog-cancel');
+        const btnConfirm = document.getElementById('dialog-confirm');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        inpWrap.classList.toggle('hidden', !showInput);
+        inpEl.value = '';
+        btnConfirm.textContent = confirmText;
+        btnConfirm.className = `px-4 py-2 rounded-xl text-xs font-bold text-white transition ${confirmClass}`;
+
+        modal.classList.remove('hidden');
+        if (showInput) setTimeout(() => inpEl.focus(), 50);
+
+        const cleanup = (val) => {
+          modal.classList.add('hidden');
+          btnCancel.onclick = null;
+          btnConfirm.onclick = null;
+          resolve(val);
+        };
+
+        btnCancel.onclick = () => cleanup(null);
+        btnConfirm.onclick = () => cleanup(showInput ? inpEl.value : true);
+      });
+    }
+
+    // Web Crypto API ile Tuzlanmış SHA-256 Özetleme
+    function generateSalt() {
+      const arr = new Uint8Array(16);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text));
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Firebase REST API İstek Yardımcıları
+    async function fbGet(path) {
+      const res = await fetch(`${DB_URL}${path}.json`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Veritabanı okuma hatası (${res.status})`);
+      return res.json();
+    }
+
+    async function fbPut(path, data) {
+      const res = await fetch(`${DB_URL}${path}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(`Veritabanı yazma hatası (${res.status})`);
+      return res.json();
+    }
+
+    async function fbPatch(path, data) {
+      const res = await fetch(`${DB_URL}${path}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(`Veritabanı güncelleme hatası (${res.status})`);
+      return res.json();
+    }
+
+    async function fbDelete(path) {
+      const res = await fetch(`${DB_URL}${path}.json`, { method: 'DELETE' });
+      if (!res.ok) throw new Error(`Veritabanı silme hatası (${res.status})`);
+      return true;
+    }
+
+    // Başlangıçta Varsayılan Hesapların Kurulumu (Levent & Misafir)
+    async function ensureDefaultAccounts() {
+      const statusEl = document.getElementById('init-db-status');
+      try {
+        const users = (await fbGet('/users')) || {};
+        const updates = {};
+
+        if (!users.levent) {
+          const salt = generateSalt();
+          const hash = await sha256Hex(salt + 'Dlmc.0013+');
+          updates.levent = {
+            username: 'Levent',
+            role: 'root',
+            salt,
+            passwordHash: hash,
+            createdAt: formatNowTR()
+          };
+        }
+
+        if (!users.misafir) {
+          const saltG = generateSalt();
+          const hashG = await sha256Hex(saltG + 'Misafir123');
+          updates.misafir = {
+            username: 'Misafir',
+            role: 'guest',
+            salt: saltG,
+            passwordHash: hashG,
+            createdAt: formatNowTR()
+          };
+        }
+
+        if (Object.keys(updates).length > 0) {
+          await fbPatch('/users', updates);
+        }
+
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Veritabanı Hazır';
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span> Bağlantı Hatası';
+        }
+        console.error(err);
+      }
+    }
+
+    async function writeAuditLog(username, action, detail) {
+      try {
+        const logId = `LOG-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+        await fbPut(`/logs/${logId}`, {
+          id: logId,
+          tarih: formatNowTR(),
+          ts: Date.now(),
+          kullanici: username,
+          islem: action,
+          detay: detail
+        });
+      } catch (e) {
+        console.warn('Denetim kaydı yazılamadı:', e);
+      }
+    }
+
+    // Giriş İşlemleri ve Oturum Yönetimi
+    document.getElementById('toggle-login-pass').addEventListener('click', function () {
+      const inp = document.getElementById('login-password');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      this.textContent = isPass ? 'GİZLE' : 'GÖSTER';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('login-alert');
+      alertBox.classList.add('hidden');
+
+      const now = Date.now();
+      if (state.lockUntil > now) {
+        const sec = Math.ceil((state.lockUntil - now) / 1000);
+        alertBox.textContent = `Çok fazla hatalı deneme yapıldı. Lütfen ${sec} saniye bekleyin.`;
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      const usernameInput = document.getElementById('login-username').value.trim();
+      const passwordInput = document.getElementById('login-password').value;
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      setLoading(true);
+      submitBtn.disabled = true;
+
+      try {
+        await ensureDefaultAccounts();
+        const users = (await fbGet('/users')) || {};
+        let matchedKey = null;
+        let matchedUser = null;
+
+        for (const [key, u] of Object.entries(users)) {
+          if (u && String(u.username || '').trim().toLowerCase() === usernameInput.toLowerCase()) {
+            matchedKey = key;
+            matchedUser = u;
+            break;
+          }
+        }
+
+        if (!matchedUser) {
+          throw new Error('Kullanıcı adı veya şifre hatalı.');
+        }
+
+        const computedHash = await sha256Hex(matchedUser.salt + passwordInput);
+        if (computedHash !== matchedUser.passwordHash) {
+          throw new Error('Kullanıcı adı veya şifre hatalı.');
+        }
+
+        state.failedAttempts = 0;
+        state.lockUntil = 0;
+
+        const sessionUser = {
+          key: matchedKey,
+          username: matchedUser.username,
+          role: matchedUser.role
+        };
+
+        sessionStorage.setItem('surat_esenyurt_session', JSON.stringify(sessionUser));
+        await writeAuditLog(sessionUser.username, 'GİRİŞ', `Sisteme giriş yapıldı (${sessionUser.role})`);
+        await enterApp(sessionUser);
+        showToast(`Hoş geldiniz, ${sessionUser.username}`);
+      } catch (err) {
+        state.failedAttempts += 1;
+        if (state.failedAttempts >= 5) {
+          state.lockUntil = Date.now() + 30000;
+          state.failedAttempts = 0;
+          alertBox.textContent = '5 kez hatalı şifre girildi. Güvenlik nedeniyle giriş 30 saniye kilitlendi.';
+        } else {
+          alertBox.textContent = err.message || 'Giriş yapılamadı.';
+        }
+        alertBox.classList.remove('hidden');
+      } finally {
+        setLoading(false);
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function enterApp(sessionUser) {
+      state.user = sessionUser;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+
+      const roleLabels = {
+        root: 'Root Admin',
+        admin: 'Admin',
+        operator: 'Operatör',
+        guest: 'Misafir (Salt Okunur)'
+      };
+
+      const badge = document.getElementById('current-user-badge');
+      badge.textContent = `${sessionUser.username} • ${roleLabels[sessionUser.role] || sessionUser.role}`;
+
+      const isGuest = sessionUser.role === 'guest';
+      const isRoot = sessionUser.role === 'root';
+
+      document.getElementById('guest-readonly-banner').classList.toggle('hidden', !isGuest);
+      document.getElementById('btn-new-tire').classList.toggle('hidden', isGuest);
+      document.getElementById('tab-btn-admin').classList.toggle('hidden', !isRoot);
+
+      if (!isRoot) switchTab('inventory');
+
+      await syncAllData(false);
+      startPolling();
+    }
+
+    function logoutUser() {
+      stopPolling();
+      state.user = null;
+      state.tires = [];
+      state.users = {};
+      state.logs = [];
+      sessionStorage.removeItem('surat_esenyurt_session');
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', logoutUser);
+
+    // Canlı Veritabanı Senkronizasyonu (6 Saniyede Bir Polling)
+    function startPolling() {
+      stopPolling();
+      state.pollTimer = setInterval(() => {
+        if (state.user && !document.hidden) {
+          syncAllData(false, true);
+        }
+      }, 6000);
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+    }
+
+    async function syncAllData(announce = false, silent = false) {
+      if (!state.user) return;
+      if (!silent) setLoading(true);
+      const syncBadge = document.getElementById('live-sync-badge');
+
+      try {
+        const tiresObj = (await fbGet('/tires')) || {};
+        const list = Object.values(tiresObj).filter(Boolean);
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        state.tires = list;
+
+        if (state.user.role === 'root') {
+          state.users = (await fbGet('/users')) || {};
+          const logsObj = (await fbGet('/logs')) || {};
+          const logsArr = Object.values(logsObj).filter(Boolean);
+          logsArr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          state.logs = logsArr.slice(0, 60);
+        }
+
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Canlı Bağlı';
+
+        updateKpis();
+        renderInventory();
+        if (state.user.role === 'root') renderAdminPanel();
+
+        if (announce) showToast('Canlı veritabanı güncellendi.');
+      } catch (err) {
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-red-50 text-[#B91C12] border border-red-200';
+        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#E32619]"></span> Bağlantı Kesildi';
+        if (!silent) showToast('Veri yenilenirken bağlantı hatası oluştu.', 'error');
+      } finally {
+        if (!silent) setLoading(false);
+      }
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', () => syncAllData(true, false));
+
+    // Sekme Geçişleri
+    function switchTab(tab) {
+      const isInv = tab === 'inventory';
+      document.getElementById('panel-inventory').classList.toggle('hidden', !isInv);
+      document.getElementById('panel-admin').classList.toggle('hidden', isInv);
+
+      const btnInv = document.getElementById('tab-btn-inventory');
+      const btnAdm = document.getElementById('tab-btn-admin');
+
+      btnInv.className = isInv
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#004A9F] text-white shadow-sm transition'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition';
+
+      btnAdm.className = !isInv
+        ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#004A9F] text-white shadow-sm transition'
+        : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition';
+    }
+
+    document.getElementById('tab-btn-inventory').addEventListener('click', () => switchTab('inventory'));
+    document.getElementById('tab-btn-admin').addEventListener('click', () => switchTab('admin'));
+
+    // KPI Kartları
+    function updateKpis() {
+      const total = state.tires.length;
+      const depoda = state.tires.filter((t) => t.durum === 'Depoda').length;
+      const sevk = state.tires.filter((t) => t.durum === 'Sevk Edildi').length;
+      const tfSet = new Set(state.tires.filter((t) => t.durum === 'Sevk Edildi' && t.dosyaNo).map((t) => t.dosyaNo));
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-depoda').textContent = depoda;
+      document.getElementById('kpi-sevk').textContent = sevk;
+      document.getElementById('kpi-tf').textContent = tfSet.size;
+    }
+
+    // Arama ve Filtreleme
+    function getFilteredTires() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      return state.tires.filter((t) => {
+        if (state.statusFilter !== 'ALL' && t.durum !== state.statusFilter) return false;
+        if (!q) return true;
+        const searchable = [t.marka, t.model, t.olcu, t.dosyaNo, t.parcaBilgisi, t.not, t.ekleyen].join(' ').toLowerCase();
+        return searchable.includes(q);
+      });
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderInventory);
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.statusFilter = btn.dataset.statusFilter;
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          b.className = 'filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition';
+        });
+        const activeColor = state.statusFilter === 'Sevk Edildi'
+          ? 'bg-[#E32619] text-white border-[#E32619]'
+          : 'bg-[#004A9F] text-white border-[#004A9F]';
+        btn.className = `filter-pill px-3.5 py-2 rounded-full text-xs font-bold border transition ${activeColor}`;
+        renderInventory();
+      });
+    });
+
+    document.getElementById('btn-group-tf').addEventListener('click', function () {
+      state.groupByTf = !state.groupByTf;
+      this.className = state.groupByTf
+        ? 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#E32619] text-white border border-[#E32619] transition'
+        : 'px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#E32619] hover:text-[#E32619] transition';
+      renderInventory();
+    });
+
+    // Envanter Render (Masaüstü Tablo, Mobil Kart ve TF Gruplu Görünüm)
+    function renderInventory() {
+      const list = getFilteredTires();
+      const isGuest = state.user && state.user.role === 'guest';
+
+      const tfGroupedEl = document.getElementById('tf-grouped-view');
+      const desktopWrap = document.getElementById('desktop-table-view');
+      const mobileWrap = document.getElementById('mobile-card-view');
+
+      if (state.groupByTf) {
+        tfGroupedEl.classList.remove('hidden');
+        desktopWrap.classList.add('!hidden');
+        mobileWrap.classList.add('!hidden');
+        renderTfGrouped(list, isGuest);
+        return;
+      } else {
+        tfGroupedEl.classList.add('hidden');
+        desktopWrap.classList.remove('!hidden');
+        mobileWrap.classList.remove('!hidden');
+      }
+
+      // Masaüstü Tablo Satırları
+      const tbody = document.getElementById('desktop-table-body');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 px-4 text-center text-slate-400 text-sm font-medium">Kriterlere uygun lastik kaydı bulunamadı.</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map((t) => {
+          const isSevk = t.durum === 'Sevk Edildi';
+          const statusHtml = isSevk
+            ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-[#E32619] border border-red-200">Sevk Edildi</span>`
+            : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#004A9F] border border-blue-200">Depoda</span>`;
+
+          const tfHtml = isSevk
+            ? `<div class="font-extrabold text-slate-900">${escapeHtml(t.dosyaNo)}</div>
+               <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(t.parcaBilgisi)}</span>`
+            : `<span class="text-slate-300 font-bold">—</span>`;
+
+          const actionsHtml = isGuest
+            ? `<span class="text-xs text-slate-400 font-medium">Salt Okunur</span>`
+            : `<div class="inline-flex items-center justify-end gap-1.5">
+                ${!isSevk ? `<button type="button" onclick="openDispatchForTire('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
+                <button type="button" onclick="openTireModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">Düzenle</button>
+                <button type="button" onclick="confirmDeleteTire('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-[#B91C12] hover:bg-red-50 text-xs font-bold transition">Sil</button>
+              </div>`;
+
+          return `
+            <tr class="hover:bg-slate-50/90 transition">
+              <td class="py-3.5 px-4 whitespace-nowrap">${statusHtml}</td>
+              <td class="py-3.5 px-4 font-extrabold text-slate-900">${escapeHtml(t.marka)}</td>
+              <td class="py-3.5 px-4 font-medium text-slate-700">${escapeHtml(t.model)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">${escapeHtml(t.olcu)}</span></td>
+              <td class="py-3.5 px-4 whitespace-nowrap">${tfHtml}</td>
+              <td class="py-3.5 px-4 text-xs text-slate-600 max-w-[200px]">${escapeHtml(t.not || '—')}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500">
+                <div class="font-bold text-slate-700">${escapeHtml(t.ekleyen)}</div>
+                <div>${escapeHtml(t.tarih)}</div>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">${actionsHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Mobil Kartlar
+      if (list.length === 0) {
+        mobileWrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm font-medium border border-slate-200">Kriterlere uygun lastik kaydı bulunamadı.</div>`;
+      } else {
+        mobileWrap.innerHTML = list.map((t) => {
+          const isSevk = t.durum === 'Sevk Edildi';
+          const borderAccent = isSevk ? 'border-l-[#E32619]' : 'border-l-[#004A9F]';
+          const statusBadge = isSevk
+            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-50 text-[#E32619] border border-red-200 shrink-0">Sevk Edildi</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#004A9F] border border-blue-200 shrink-0">Depoda</span>`;
+
+          const tfBlock = isSevk
+            ? `<div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-black text-[#E32619]">${escapeHtml(t.dosyaNo)}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(t.parcaBilgisi)}</span>
+              </div>`
+            : '';
+
+          const actionsBlock = isGuest ? '' : `
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2">
+              ${!isSevk ? `<button type="button" onclick="openDispatchForTire('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
+              <button type="button" onclick="openTireModal('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">Düzenle</button>
+              <button type="button" onclick="confirmDeleteTire('${t.id}')" class="py-2.5 px-3 rounded-xl text-[#B91C12] hover:bg-red-50 text-xs font-bold transition">Sil</button>
+            </div>
+          `;
+
+          return `
+            <article class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 ${borderAccent} shadow-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(t.marka)} ${escapeHtml(t.model)}</h3>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">${escapeHtml(t.olcu)}</span>
+                </div>
+                ${statusBadge}
+              </div>
+              ${tfBlock}
+              ${t.not ? `<p class="mt-2 text-xs text-slate-600">Not: ${escapeHtml(t.not)}</p>` : ''}
+              <div class="mt-2.5 pt-2 border-t border-dashed border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                <span>İşlem: <strong class="text-slate-700">${escapeHtml(t.ekleyen)}</strong></span>
+                <span>${escapeHtml(t.tarih)}</span>
+              </div>
+              ${actionsBlock}
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderTfGrouped(list, isGuest) {
+      const container = document.getElementById('tf-grouped-view');
+      const sevkList = list.filter((t) => t.durum === 'Sevk Edildi' && t.dosyaNo);
+
+      if (sevkList.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm font-medium border border-slate-200">TF dosya numarasına sahip sevk kaydı bulunamadı.</div>`;
+        return;
+      }
+
+      const groups = {};
+      sevkList.forEach((t) => {
+        if (!groups[t.dosyaNo]) groups[t.dosyaNo] = [];
+        groups[t.dosyaNo].push(t);
+      });
+
+      container.innerHTML = Object.keys(groups).sort().map((tfNo) => {
+        const items = groups[tfNo].sort((a, b) => (a.parcaNo || 0) - (b.parcaNo || 0));
+        const maxPiece = items.reduce((m, x) => Math.max(m, Number(x.parcaNo) || 0), 0);
+
+        const rowsHtml = items.map((t) => `
+          <div class="p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 last:border-b-0">
+            <div>
+              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-50 text-amber-800 border border-amber-200 mr-2">${escapeHtml(t.parcaBilgisi)}</span>
+              <strong class="text-sm text-slate-900">${escapeHtml(t.marka)} ${escapeHtml(t.model)}</strong>
+              <span class="ml-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">${escapeHtml(t.olcu)}</span>
+              <div class="text-xs text-slate-500 mt-1">${escapeHtml(t.ekleyen)} • ${escapeHtml(t.tarih)} ${t.not ? '• ' + escapeHtml(t.not) : ''}</div>
+            </div>
+            ${!isGuest ? `<button type="button" onclick="openTireModal('${t.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">Düzenle</button>` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-red-200 shadow-sm overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 bg-red-50 border-b border-red-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm sm:text-base font-black text-[#E32619]">${escapeHtml(tfNo)}</span>
+                <span class="text-xs font-semibold text-red-900">(${items.length} parça sevk edildi • Sıradaki: ${maxPiece + 1}. Parça)</span>
+              </div>
+              ${!isGuest ? `<button type="button" onclick="openAddPieceToTf('${escapeHtml(tfNo)}')" class="px-3 py-1.5 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold transition">+ Bu Dosyaya Parça Ekle</button>` : ''}
+            </div>
+            <div>${rowsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Lastik Modalı & Parça Sırası Akıllı Hesaplama
+    function normalizeTf(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return 'TF - ' + digits.slice(-9).padStart(9, '0');
+    }
+
+    function updateDispatchVisibility() {
+      const isSevk = document.getElementById('tire-durum').value === 'Sevk Edildi';
+      document.getElementById('dispatch-section').classList.toggle('hidden', !isSevk);
+      if (isSevk) handleTfLiveCheck();
+    }
+
+    function handleTfLiveCheck() {
+      const tfInput = document.getElementById('tire-tf');
+      tfInput.value = tfInput.value.replace(/\D/g, '').slice(0, 9);
+      const hintBox = document.getElementById('tf-smart-hint');
+
+      if (!tfInput.value) {
+        hintBox.classList.add('hidden');
+        return;
+      }
+
+      const formattedTf = normalizeTf(tfInput.value);
+      const editId = document.getElementById('tire-id').value;
+      const existing = state.tires.filter(
+        (t) => t.durum === 'Sevk Edildi' && t.dosyaNo === formattedTf && t.id !== editId
+      );
+
+      if (existing.length > 0) {
+        const sorted = existing.slice().sort((a, b) => (Number(a.parcaNo) || 0) - (Number(b.parcaNo) || 0));
+        const prevList = sorted.map((x) => x.parcaBilgisi).join(', ');
+        const maxPiece = sorted.reduce((m, x) => Math.max(m, Number(x.parcaNo) || 0), 0);
+        const nextPiece = maxPiece + 1;
+
+        hintBox.innerHTML = `<strong>${escapeHtml(formattedTf)}</strong> dosyasından daha önce sevk edilenler: <strong>${escapeHtml(prevList)}</strong>. Sıradaki parça otomatik olarak <strong>${nextPiece}. Parça</strong> önerildi.`;
+        hintBox.classList.remove('hidden');
+
+        if (!editId || !document.getElementById('tire-parca-no').value) {
+          document.getElementById('tire-parca-no').value = nextPiece;
+        }
+      } else {
+        hintBox.innerHTML = `<strong>${escapeHtml(formattedTf)}</strong> dosyası için ilk sevk kaydı (<strong>1. Parça</strong>).`;
+        hintBox.classList.remove('hidden');
+        if (!document.getElementById('tire-parca-no').value) {
+          document.getElementById('tire-parca-no').value = 1;
+        }
+      }
+    }
+
+    document.getElementById('tire-durum').addEventListener('change', updateDispatchVisibility);
+    document.getElementById('tire-tf').addEventListener('input', handleTfLiveCheck);
+    document.getElementById('tire-tf').addEventListener('blur', function () {
+      if (this.value) this.value = this.value.replace(/\D/g, '').padStart(9, '0');
+    });
+
+    window.openTireModal = function (editId = null) {
+      if (state.user && state.user.role === 'guest') return;
+      const form = document.getElementById('tire-form');
+      form.reset();
+      document.getElementById('tire-id').value = '';
+      document.getElementById('tf-smart-hint').classList.add('hidden');
+
+      if (editId) {
+        const t = state.tires.find((x) => x.id === editId);
+        if (!t) return;
+        document.getElementById('tire-modal-title').textContent = 'Lastik Kaydını Düzenle';
+        document.getElementById('tire-id').value = t.id;
+        document.getElementById('tire-marka').value = t.marka;
+        document.getElementById('tire-model').value = t.model;
+        document.getElementById('tire-olcu').value = t.olcu;
+        document.getElementById('tire-durum').value = t.durum;
+        document.getElementById('tire-not').value = t.not || '';
+
+        if (t.durum === 'Sevk Edildi') {
+          document.getElementById('tire-tf').value = String(t.dosyaNo || '').replace(/\D/g, '');
+          document.getElementById('tire-parca-no').value = t.parcaNo || 1;
+          const mTot = String(t.parcaBilgisi || '').match(/\/\s*(\d+)/);
+          if (mTot) document.getElementById('tire-parca-total').value = mTot[1];
+        }
+      } else {
+        document.getElementById('tire-modal-title').textContent = 'Yeni Lastik Kaydı';
+        document.getElementById('tire-durum').value = 'Depoda';
+      }
+
+      updateDispatchVisibility();
+      document.getElementById('tire-modal').classList.remove('hidden');
+    };
+
+    window.openDispatchForTire = function (tireId) {
+      openTireModal(tireId);
+      document.getElementById('tire-modal-title').textContent = 'Lastiği Sevk Et (TF Dosya Girişi)';
+      document.getElementById('tire-durum').value = 'Sevk Edildi';
+      updateDispatchVisibility();
+      setTimeout(() => document.getElementById('tire-tf').focus(), 80);
+    };
+
+    window.openAddPieceToTf = function (tfNo) {
+      openTireModal();
+      document.getElementById('tire-modal-title').textContent = `${tfNo} — Yeni Parça Sevk Kaydı`;
+      document.getElementById('tire-durum').value = 'Sevk Edildi';
+      updateDispatchVisibility();
+      document.getElementById('tire-tf').value = String(tfNo).replace(/\D/g, '');
+      handleTfLiveCheck();
+    };
+
+    function closeTireModal() {
+      document.getElementById('tire-modal').classList.add('hidden');
+    }
+
+    document.getElementById('btn-new-tire').addEventListener('click', () => openTireModal());
+    document.getElementById('close-tire-modal').addEventListener('click', closeTireModal);
+    document.getElementById('cancel-tire-modal').addEventListener('click', closeTireModal);
+
+    // Lastik Kaydetme / Güncelleme
+    document.getElementById('tire-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.user || state.user.role === 'guest') return;
+
+      const editId = document.getElementById('tire-id').value;
+      const marka = document.getElementById('tire-marka').value.trim();
+      const model = document.getElementById('tire-model').value.trim();
+      const olcu = document.getElementById('tire-olcu').value.trim();
+      const durum = document.getElementById('tire-durum').value;
+      const notText = document.getElementById('tire-not').value.trim();
+
+      let dosyaNo = '';
+      let parcaNo = 0;
+      let parcaBilgisi = '';
+
+      if (durum === 'Sevk Edildi') {
+        dosyaNo = normalizeTf(document.getElementById('tire-tf').value);
+        if (!dosyaNo) {
+          showToast('Sevk edilen kayıtlar için TF dosya numarası zorunludur.', 'error');
+          return;
+        }
+        parcaNo = parseInt(document.getElementById('tire-parca-no').value, 10);
+        if (!parcaNo || parcaNo < 1) {
+          showToast('Geçerli bir parça sırası (örn: 1, 2, 3) girmelisiniz.', 'error');
+          return;
+        }
+        const totalP = parseInt(document.getElementById('tire-parca-total').value, 10);
+        parcaBilgisi = totalP && totalP >= parcaNo ? `${parcaNo} / ${totalP}. Parça` : `${parcaNo}. Parça`;
+      }
+
+      const id = editId || `LST-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+      const record = {
+        id,
+        marka,
+        model,
+        olcu,
+        durum,
+        dosyaNo,
+        parcaNo,
+        parcaBilgisi,
+        not: notText,
+        ekleyen: state.user.username,
+        tarih: formatNowTR(),
+        ts: Date.now()
+      };
+
+      const saveBtn = document.getElementById('save-tire-btn');
+      saveBtn.disabled = true;
+      setLoading(true);
+
+      try {
+        await fbPut(`/tires/${id}`, record);
+        const logType = editId ? (durum === 'Sevk Edildi' ? 'SEVK / GÜNCELLEME' : 'DÜZENLEME') : (durum === 'Sevk Edildi' ? 'YENİ SEVK' : 'YENİ DEPO KAYDI');
+        const logDetail = `${marka} ${model} (${olcu}) -> ${durum}${dosyaNo ? ` [${dosyaNo} | ${parcaBilgisi}]` : ''}`;
+        await writeAuditLog(state.user.username, logType, logDetail);
+
+        closeTireModal();
+        await syncAllData(false, false);
+        showToast('Kayıt canlı veritabanına kaydedildi.');
+      } catch (err) {
+        showToast(err.message || 'Kayıt sırasında hata oluştu.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        setLoading(false);
+      }
+    });
+
+    window.confirmDeleteTire = async function (tireId) {
+      if (!state.user || state.user.role === 'guest') return;
+      const t = state.tires.find((x) => x.id === tireId);
+      if (!t) return;
+
+      const ok = await openCustomDialog({
+        title: 'Lastik Kaydını Sil',
+        message: `${t.marka} ${t.model} (${t.olcu}) kaydını kalıcı olarak silmek istiyor musunuz?`,
+        confirmText: 'Evet, Sil'
+      });
+      if (!ok) return;
+
+      setLoading(true);
+      try {
+        await fbDelete(`/tires/${tireId}`);
+        await writeAuditLog(state.user.username, 'SİLME', `${t.marka} ${t.model} (${t.olcu}) kaydı silindi.`);
+        await syncAllData(false, false);
+        showToast('Kayıt silindi.');
+      } catch (err) {
+        showToast('Silme işlemi başarısız oldu.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // =========================================================================
+    // KULLANICI YÖNETİMİ (SADECE LEVENT / ROOT ADMIN)
+    // =========================================================================
+    function renderAdminPanel() {
+      const uBody = document.getElementById('admin-users-tbody');
+      const roleLabels = { root: 'Root Admin', admin: 'Admin', operator: 'Operatör', guest: 'Misafir' };
+
+      uBody.innerHTML = Object.entries(state.users || {}).map(([key, u]) => {
+        if (!u) return '';
+        const isRoot = u.role === 'root';
+        const actions = isRoot
+          ? `<span class="text-xs text-slate-400 font-semibold">Ana Yönetici</span>`
+          : `<div class="inline-flex items-center justify-end gap-1.5">
+              <button type="button" onclick="resetUserPassword('${escapeHtml(key)}', '${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">Şifre Değiştir</button>
+              <button type="button" onclick="removeUserAccount('${escapeHtml(key)}', '${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg text-[#B91C12] hover:bg-red-50 text-xs font-bold">Sil</button>
+            </div>`;
+
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(u.username)}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isRoot ? 'bg-red-50 text-[#E32619] border border-red-200' : 'bg-blue-50 text-[#004A9F] border border-blue-200'}">
+                ${roleLabels[u.role] || u.role}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right">${actions}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const lBody = document.getElementById('admin-logs-tbody');
+      lBody.innerHTML = (state.logs || []).map((l) => `
+        <tr>
+          <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${escapeHtml(l.tarih)}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(l.kullanici)}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px]">${escapeHtml(l.islem)}</span></td>
+          <td class="py-2.5 px-3 text-slate-600">${escapeHtml(l.detay)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.user || state.user.role !== 'root') return;
+
+      const uname = document.getElementById('admin-new-username').value.trim();
+      const upass = document.getElementById('admin-new-password').value;
+      const urole = document.getElementById('admin-new-role').value;
+      const ukey = uname.toLowerCase().replace(/[^a-z0-9_]/g, '');
+
+      if (!ukey || uname.length < 3) {
+        showToast('Geçerli bir kullanıcı adı girin (en az 3 karakter).', 'error');
+        return;
+      }
+      if (state.users[ukey]) {
+        showToast('Bu kullanıcı adı zaten kayıtlı.', 'error');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const salt = generateSalt();
+        const passwordHash = await sha256Hex(salt + upass);
+        await fbPut(`/users/${ukey}`, {
+          username: uname,
+          role: urole,
+          salt,
+          passwordHash,
+          createdAt: formatNowTR()
+        });
+        await writeAuditLog(state.user.username, 'KULLANICI EKLEME', `${uname} (${urole}) hesabı oluşturuldu.`);
+        document.getElementById('add-user-form').reset();
+        await syncAllData(false, false);
+        showToast(`${uname} kullanıcısı tanımlandı.`);
+      } catch (err) {
+        showToast('Kullanıcı eklenemedi.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    window.resetUserPassword = async function (userKey, username) {
+      if (!state.user || state.user.role !== 'root') return;
+      const newPass = await openCustomDialog({
+        title: 'Şifre Değiştir',
+        message: `${username} kullanıcısı için yeni şifreyi girin (en az 6 karakter):`,
+        showInput: true,
+        confirmText: 'Şifreyi Güncelle',
+        confirmClass: 'bg-[#004A9F] hover:bg-[#003575]'
+      });
+      if (!newPass) return;
+      if (newPass.length < 6) {
+        showToast('Yeni şifre en az 6 karakter olmalıdır.', 'error');
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const salt = generateSalt();
+        const passwordHash = await sha256Hex(salt + newPass);
+        await fbPatch(`/users/${userKey}`, { salt, passwordHash });
+        await writeAuditLog(state.user.username, 'ŞİFRE GÜNCELLEME', `${username} kullanıcısının şifresi değiştirildi.`);
+        await syncAllData(false, false);
+        showToast(`${username} şifresi güncellendi.`);
+      } catch (err) {
+        showToast('Şifre güncellenemedi.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    window.removeUserAccount = async function (userKey, username) {
+      if (!state.user || state.user.role !== 'root' || userKey === 'levent') return;
+      const ok = await openCustomDialog({
+        title: 'Kullanıcıyı Sil',
+        message: `${username} hesabını kalıcı olarak silmek istediğinize emin misiniz?`,
+        confirmText: 'Evet, Sil'
+      });
+      if (!ok) return;
+
+      setLoading(true);
+      try {
+        await fbDelete(`/users/${userKey}`);
+        await writeAuditLog(state.user.username, 'KULLANICI SİLME', `${username} hesabı silindi.`);
+        await syncAllData(false, false);
+        showToast(`${username} silindi.`);
+      } catch (err) {
+        showToast('Kullanıcı silinemedi.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    // =========================================================================
+    // TEK TIKLA GERÇEK EXCEL (.XLSX) OLUŞTURUCU (OpenXML + CRC32 + ZIP)
+    // =========================================================================
+    function parseTireSize(olcu) {
+      const s = String(olcu || '').toUpperCase().trim();
+      const m = s.match(/(\d{3})\s*\/\s*(\d{2,3})\s*[R\-]?\s*(\d{2}(?:\.\d)?)/);
+      if (m) {
+        return { width: m[1], aspect: m[2], rim: 'R' + m[3] };
+      }
+      return { width: '', aspect: '', rim: '' };
+    }
+
+    function exportToExcel() {
+      const list = getFilteredTires();
+      if (!list.length) {
+        showToast('Dışa aktarılacak kayıt bulunamadı.', 'error');
+        return;
+      }
+
+      const headers = [
+        'Kayıt ID', 'Durum', 'TF Dosya No', 'Parça Bilgisi',
+        'Lastik Marka', 'Lastik Adı (Model)', 'Lastik Tam Adı',
+        'Lastik Ebatları (Ölçü)', 'Taban Genişliği', 'Kesit Oranı', 'Jant Çapı',
+        'Açıklama / Not', 'İşlemi Yapan', 'Kayıt / Sevk Tarihi'
+      ];
+
+      const rows = [headers];
+      list.forEach((t) => {
+        const parsed = parseTireSize(t.olcu);
+        rows.push([
+          t.id,
+          t.durum,
+          t.dosyaNo || '-',
+          t.parcaBilgisi || '-',
+          t.marka,
+          t.model,
+          `${t.marka} ${t.model}`,
+          t.olcu,
+          parsed.width,
+          parsed.aspect,
+          parsed.rim,
+          t.not || '',
+          t.ekleyen,
+          t.tarih
+        ]);
+      });
+
+      const blob = buildXlsxBlob(rows, 'Lastik_Listesi');
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const filename = `SuratKargo_Esenyurt_Lastik_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      showToast('Excel (.xlsx) raporu indirildi.');
+    }
+
+    document.getElementById('btn-export-excel').addEventListener('click', exportToExcel);
+
+    function xmlEsc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function colLetter(idx) {
+      let s = '';
+      idx += 1;
+      while (idx > 0) {
+        const mod = (idx - 1) % 26;
+        s = String.fromCharCode(65 + mod) + s;
+        idx = Math.floor((idx - mod) / 26);
+      }
+      return s;
+    }
+
+    function buildXlsxBlob(rows, sheetName) {
+      const lastCol = colLetter(rows[0].length - 1);
+      const lastRow = rows.length;
+
+      let sheetRowsXml = '';
+      rows.forEach((r, rIdx) => {
+        const rowNum = rIdx + 1;
+        const styleAttr = rIdx === 0 ? ' s="1"' : '';
+        let cells = '';
+        r.forEach((val, cIdx) => {
+          const ref = colLetter(cIdx) + rowNum;
+          cells += `<c r="${ref}" t="inlineStr"${styleAttr}><is><t>${xmlEsc(val)}</t></is></c>`;
+        });
+        sheetRowsXml += `<row r="${rowNum}">${cells}</row>`;
+      });
+
+      const contentTypes =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        '</Types>';
+
+      const rels =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>';
+
+      const workbook =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+          `<sheets><sheet name="${xmlEsc(sheetName)}" sheetId="1" r:id="rId1"/></sheets>` +
+        '</workbook>';
+
+      const wbRels =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '</Relationships>';
+
+      const styles =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          '<fonts count="2">' +
+            '<font><sz val="11"/><name val="Calibri"/></font>' +
+            '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+          '</fonts>' +
+          '<fills count="3">' +
+            '<fill><patternFill patternType="none"/></fill>' +
+            '<fill><patternFill patternType="gray125"/></fill>' +
+            '<fill><patternFill patternType="solid"><fgColor rgb="FF004A9F"/></patternFill></fill>' +
+          '</fills>' +
+          '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+          '<cellXfs count="2">' +
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+            '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+          '</cellXfs>' +
+        '</styleSheet>';
+
+      const sheet1 =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+          '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+          '<cols>' +
+            '<col min="1" max="1" width="22" customWidth="1"/>' +
+            '<col min="2" max="2" width="15" customWidth="1"/>' +
+            '<col min="3" max="3" width="18" customWidth="1"/>' +
+            '<col min="4" max="4" width="16" customWidth="1"/>' +
+            '<col min="5" max="5" width="16" customWidth="1"/>' +
+            '<col min="6" max="6" width="24" customWidth="1"/>' +
+            '<col min="7" max="7" width="32" customWidth="1"/>' +
+            '<col min="8" max="8" width="18" customWidth="1"/>' +
+            '<col min="9" max="11" width="14" customWidth="1"/>' +
+            '<col min="12" max="12" width="26" customWidth="1"/>' +
+            '<col min="13" max="14" width="18" customWidth="1"/>' +
+          '</cols>' +
+          `<sheetData>${sheetRowsXml}</sheetData>` +
+          `<autoFilter ref="A1:${lastCol}${lastRow}"/>` +
+        '</worksheet>';
+
+      const files = [
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: rels },
+        { name: 'xl/workbook.xml', data: workbook },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        { name: 'xl/styles.xml', data: styles },
+        { name: 'xl/worksheets/sheet1.xml', data: sheet1 }
+      ];
+
+      return createZipBlob(files);
+    }
+
+    function crc32(bytes) {
+      let crc = -1;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+        }
+      }
+      return (crc ^ -1) >>> 0;
+    }
+
+    function createZipBlob(files) {
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+
+      files.forEach((f) => {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = enc.encode(f.data);
+        const crc = crc32(dataBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        parts.push(localHeader, dataBytes);
+
+        const cHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(cHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        cHeader.set(nameBytes, 46);
+        central.push(cHeader);
+
+        offset += localHeader.length + dataBytes.length;
+      });
+
+      const centralSize = central.reduce((s, b) => s + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...parts, ...central, eocd], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+    }
+
+    // Uygulama Başlatma
+    window.addEventListener('DOMContentLoaded', async () => {
+      await ensureDefaultAccounts();
+      try {
+        const saved = sessionStorage.getItem('surat_esenyurt_session');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.username && parsed.role) {
+            await enterApp(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+    });
+  </script>
+</body>
+</html>
