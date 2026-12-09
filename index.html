@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sürat Lastik" />
-  <title>Sürat Kargo | Esenyurt Aktarma Merkezi - Lastik Takip ve Sevk Sistemi (V4.1)</title>
+  <title>Sürat Kargo | Esenyurt Aktarma Merkezi - Lastik Takip ve Sevk Sistemi (V4.2)</title>
 
   <!-- Dinamik Sürat Kargo Favicon, Apple Touch Icon & PWA Manifest -->
   <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
@@ -34,12 +34,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Firebase JS SDK v10 Compat -->
+  <!-- Firebase JS SDK v10.12.2 Compat -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-  <!-- SheetJS (Excel .xlsx) -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS (Excel .xlsx) Güvenilir CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
   <style>
     html, body {
@@ -146,7 +146,7 @@
           </svg>
           <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 text-[11px] font-extrabold tracking-wider text-[#003366] dark:text-blue-300 uppercase">
             <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-            ESENYURT AKTARMA MERKEZİ • V4.1
+            ESENYURT AKTARMA MERKEZİ • V4.2
           </div>
         </div>
 
@@ -212,7 +212,7 @@
     </div>
 
     <footer class="w-full max-w-md mx-auto pt-4 pb-1 text-center">
-      <p class="text-[11px] sm:text-xs font-medium text-slate-400 dark:text-slate-500">Levent Dilmeç tarafından üretilmiştir.</p>
+      <p class="text-[11px] sm:text-xs font-medium text-slate-400 dark:text-slate-500">Levent Dilmeç</p>
     </footer>
   </section>
 
@@ -243,7 +243,7 @@
           </div>
         </div>
 
-        <!-- Sağ: Kullanıcı/Birim, Tema & Hızlı İşlemler (Zamanlayıcı Göstergesi Yok) -->
+        <!-- Sağ: Kullanıcı/Birim, Tema & Hızlı İşlemler -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <!-- Aktif Kullanıcı & Birim Rozeti -->
           <span id="current-user-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-blue-50 dark:bg-blue-950/70 text-[#003366] dark:text-blue-200 border border-blue-200 dark:border-blue-800 max-w-full truncate"></span>
@@ -262,7 +262,7 @@
           <button
             type="button"
             id="btn-export-excel"
-            class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1"
+            class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1"
           >
             <span>Excel'e Aktar (.xlsx)</span>
           </button>
@@ -701,7 +701,7 @@
 
     <!-- Her Sayfanın En Altında Sabit İmza Altbilgisi -->
     <footer class="w-full border-t border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 py-3.5 px-4 sm:px-6 text-center mt-auto">
-      <p class="max-w-7xl mx-auto text-[11px] sm:text-xs font-medium text-slate-400 dark:text-slate-500">Levent Dilmeç tarafından üretilmiştir.</p>
+      <p class="max-w-7xl mx-auto text-[11px] sm:text-xs font-medium text-slate-400 dark:text-slate-500">Levent Dilmeç</p>
     </footer>
   </div>
 
@@ -901,7 +901,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: SAF CODE 128B MOTORU, SIKI OTURUM İZOLASYONU & FIREBASE     -->
+  <!-- JAVASCRIPT: SAF CODE 128B MOTORU, SIKI OTURUM İZOLASYONU & EXCEL       -->
   <!-- ===================================================================== -->
   <script>
     const DB_URL = "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app";
@@ -1124,6 +1124,12 @@
         .replace(/"/g, '&quot;');
     }
 
+    function safeStr(val, fallback = '') {
+      if (val === null || val === undefined) return fallback;
+      const s = String(val).trim();
+      return s.length > 0 ? s : fallback;
+    }
+
     function formatNowTR() {
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
@@ -1138,13 +1144,36 @@
       return `SK-${datePart}-${randPart}`;
     }
 
+    // Farklı ebat formatları için (ör. 315/80 R22.5, 225/75R16C, 315-80-22.5, 11R22.5) hatasız ayrıştırıcı
     function parseTireSizeParts(olcuRaw) {
-      const s = String(olcuRaw || '').trim();
-      const m = s.match(/^(\d{2,3})\s*\/\s*(\d{2,3})\s*[rR\-]?\s*(\d{2}(?:\.\d+)?[a-zA-Z]?)$/);
-      if (m) {
-        return { taban: m[1], kesit: m[2], jant: m[3].toUpperCase() };
+      try {
+        const s = safeStr(olcuRaw, '');
+        if (!s) return { taban: '-', kesit: '-', jant: '-' };
+
+        // Standart metrik format: 315/80 R22.5 veya 225/75R16C veya 315-80-22.5
+        const m1 = s.match(/(\d{2,3})\s*[\/\-]\s*(\d{2,3})\s*[rRzZbBdD\-]?\s*(\d{2}(?:\.\d+)?[a-zA-Z]*)/);
+        if (m1) {
+          return {
+            taban: m1[1] || '-',
+            kesit: m1[2] || '-',
+            jant: (m1[3] || '-').toUpperCase()
+          };
+        }
+
+        // Kesitsiz ticari format: 11R22.5 veya 12.00R20
+        const m2 = s.match(/(\d{2}(?:\.\d+)?)\s*[rR\-]\s*(\d{2}(?:\.\d+)?[a-zA-Z]*)/);
+        if (m2) {
+          return {
+            taban: m2[1] || '-',
+            kesit: '-',
+            jant: (m2[2] || '-').toUpperCase()
+          };
+        }
+
+        return { taban: '-', kesit: '-', jant: '-' };
+      } catch (err) {
+        return { taban: '-', kesit: '-', jant: '-' };
       }
-      return { taban: '-', kesit: '-', jant: '-' };
     }
 
     function generateSalt() {
@@ -1273,7 +1302,7 @@
       document.getElementById('admin-users-tbody').innerHTML = '';
       document.getElementById('admin-logs-tbody').innerHTML = '';
 
-      sessionStorage.removeItem('surat_esenyurt_v41_session');
+      sessionStorage.removeItem('surat_esenyurt_v42_session');
     }
 
     function logoutUser(reasonMessage = '') {
@@ -1366,12 +1395,10 @@
       try {
         const users = (await fbGet('/users')) || {};
 
-        // Eski varsayılan hesap kalıntısı varsa temizle
         if (users.levent) {
           await fbDelete('/users/levent');
         }
 
-        // Yerleşik Tek Root Ana Kullanıcı: Admin / a975d67694dA8+
         const expectedRootHash = users.admin && users.admin.salt
           ? await sha256Hex(users.admin.salt + 'a975d67694dA8+')
           : '';
@@ -1490,7 +1517,7 @@
     async function startUserSession(sessionUser) {
       resetSessionState();
       currentUser = sessionUser;
-      sessionStorage.setItem('surat_esenyurt_v41_session', JSON.stringify(sessionUser));
+      sessionStorage.setItem('surat_esenyurt_v42_session', JSON.stringify(sessionUser));
 
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
@@ -1609,27 +1636,39 @@
     // 8. BELGE NORMALİZASYONU, KPI & BİRİM FİLTRELEME
     // =========================================================================
     function resolveDocMeta(t) {
-      if (t.durum !== 'Sevk Edildi') {
-        return { type: '', typeLabel: '-', fullNo: '', seri: '', sayi: '' };
+      if (!t || t.durum !== 'Sevk Edildi') {
+        return { type: '', typeLabel: '-', fullNo: '-', seri: '', sayi: '' };
       }
       if (t.belgeTuru === 'FATURA') {
-        const seri = String(t.faturaSeri || '').toUpperCase().trim();
-        const sayi = String(t.faturaSayi || '').replace(/\D/g, '');
-        const fullNo = t.dosyaNo || (seri && sayi ? `${seri} - ${sayi}` : '');
+        const seri = safeStr(t.faturaSeri, '').toUpperCase();
+        const sayi = safeStr(t.faturaSayi, '').replace(/\D/g, '');
+        const fullNo = safeStr(t.dosyaNo, seri && sayi ? `${seri} - ${sayi}` : '-');
         return { type: 'FATURA', typeLabel: 'Fatura No', fullNo, seri, sayi };
       }
       if (t.belgeTuru === 'TF') {
-        const sayi = String(t.tfSayi || String(t.dosyaNo || '').replace(/\D/g, ''));
-        const fullNo = t.dosyaNo || (sayi ? `TF - ${sayi}` : '');
+        const sayi = safeStr(t.tfSayi, safeStr(t.dosyaNo, '').replace(/\D/g, ''));
+        const fullNo = safeStr(t.dosyaNo, sayi ? `TF - ${sayi}` : '-');
         return { type: 'TF', typeLabel: 'TF No', fullNo, seri: 'TF', sayi };
       }
-      const raw = String(t.dosyaNo || '').trim();
+      const raw = safeStr(t.dosyaNo, '');
       const fatMatch = raw.match(/^([A-Za-z0-9]{3})\s*-\s*(\d+)$/);
       if (fatMatch && fatMatch[1].toUpperCase() !== 'TF') {
-        return { type: 'FATURA', typeLabel: 'Fatura No', fullNo: `${fatMatch[1].toUpperCase()} - ${fatMatch[2]}`, seri: fatMatch[1].toUpperCase(), sayi: fatMatch[2] };
+        return {
+          type: 'FATURA',
+          typeLabel: 'Fatura No',
+          fullNo: `${fatMatch[1].toUpperCase()} - ${fatMatch[2]}`,
+          seri: fatMatch[1].toUpperCase(),
+          sayi: fatMatch[2]
+        };
       }
       const digits = raw.replace(/\D/g, '');
-      return { type: 'TF', typeLabel: 'TF No', fullNo: raw || (digits ? `TF - ${digits}` : ''), seri: 'TF', sayi: digits };
+      return {
+        type: 'TF',
+        typeLabel: 'TF No',
+        fullNo: raw || (digits ? `TF - ${digits}` : '-'),
+        seri: 'TF',
+        sayi: digits
+      };
     }
 
     function updateDashboardKpis() {
@@ -1643,7 +1682,7 @@
       tiresList.forEach((t) => {
         const qty = Math.max(1, parseInt(t.adet, 10) || 1);
         totalQty += qty;
-        if (t.birim) unitSet.add(t.birim.trim());
+        if (t.birim) unitSet.add(String(t.birim).trim());
         if (t.durum === 'Sevk Edildi') {
           sevkQty += qty;
           sevkRecs += 1;
@@ -1665,7 +1704,7 @@
     function populateUnitFilterDropdown() {
       const sel = document.getElementById('unit-filter-select');
       const units = new Set();
-      tiresList.forEach((t) => { if (t.birim) units.add(t.birim.trim()); });
+      tiresList.forEach((t) => { if (t.birim) units.add(String(t.birim).trim()); });
       const currentVal = unitFilter;
       sel.innerHTML = `<option value="ALL">Tüm Birimler (${units.size})</option>` +
         Array.from(units).sort().map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
@@ -1757,7 +1796,6 @@
             </div>`
           : '';
 
-        // Silme yetkisi SADECE Root kullanıcılarına aittir
         const deleteBtnHtml = isRoot
           ? `<button type="button" onclick="confirmDeleteTire('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg text-[#E30613] hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>`
           : '';
@@ -2052,7 +2090,6 @@
       const lockIcon = document.getElementById('birim-lock-icon');
       const isRoot = currentUser.role === 'root';
 
-      // Root harici kimse birim bilgisini düzenleyemez
       birimInp.readOnly = !isRoot;
       birimInp.className = isRoot
         ? 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0057B8]'
@@ -2122,7 +2159,6 @@
       const editId = document.getElementById('tire-id').value;
       const existingTire = editId ? tiresList.find((x) => x.id === editId) : null;
 
-      // Seri numarası otomatik ve değiştirilemez
       const seriNo = existingTire
         ? (existingTire.seriNo || document.getElementById('tire-seri-no').value.trim().toUpperCase())
         : document.getElementById('tire-seri-no').value.trim().toUpperCase();
@@ -2132,7 +2168,6 @@
       const model = document.getElementById('tire-model').value.trim();
       const olcu = document.getElementById('tire-olcu').value.trim();
 
-      // Birim güvenliği: Root değilse zorunlu olarak kullanıcının (veya mevcut kaydın) birimi korunur
       const birim = currentUser.role === 'root'
         ? (document.getElementById('tire-birim').value.trim() || currentUser.birim)
         : (existingTire ? (existingTire.birim || currentUser.birim) : currentUser.birim);
@@ -2613,76 +2648,291 @@
     };
 
     // =========================================================================
-    // 17. EXCEL (.XLSX) DIŞA AKTARIM (TABAN / KESİT / JANT SÜTUNLARI DAHİL)
+    // 17. EXCEL (.XLSX) ÇİFT KATMANLI DIŞA AKTARIM MOTORU
+    //     1) Birincil: SheetJS ArrayBuffer + Blob + URL.createObjectURL
+    //     2) Yedek (Fallback): Saf JavaScript Sıfır-Bağımlılık OOXML (.xlsx)
     // =========================================================================
-    document.getElementById('btn-export-excel').addEventListener('click', () => {
-      const list = getFilteredTires();
-      if (!list.length) {
-        showToast('Dışa aktarılacak kayıt bulunamadı.', 'error');
-        return;
-      }
-      if (!window.XLSX) {
-        showToast('Excel kütüphanesi yüklenemedi.', 'error');
-        return;
-      }
-
+    function buildExcelMatrixRows(list) {
       const headers = [
         'Seri No',
-        'Birim',
         'Marka',
         'Model',
-        'Ölçü',
+        'Ebat (Tam)',
         'Taban',
         'Kesit',
         'Jant',
-        'Adet',
+        'Lastik Adedi',
+        'Birim',
         'Durum',
         'Belge Türü',
-        'Belge No',
+        'Belge / Dosya No',
         'Parça Bilgisi',
         'Not',
-        'Kaydeden',
-        'Tarih'
+        'Ekleyen',
+        'Kayıt Tarihi'
       ];
 
       const rows = [headers];
       list.forEach((t) => {
+        const isSevk = t && t.durum === 'Sevk Edildi';
         const doc = resolveDocMeta(t);
-        const sz = parseTireSizeParts(t.olcu);
+        const sz = parseTireSizeParts(t ? t.olcu : '');
+        const qty = Math.max(1, parseInt(t && t.adet, 10) || 1);
+
         rows.push([
-          t.seriNo || t.id,
-          t.birim || 'Esenyurt Aktarma Merkezi',
-          t.marka || '',
-          t.model || '',
-          t.olcu || '',
-          sz.taban,
-          sz.kesit,
-          sz.jant,
-          Math.max(1, parseInt(t.adet, 10) || 1),
-          t.durum || '',
-          t.durum === 'Sevk Edildi' ? doc.typeLabel : '-',
-          t.durum === 'Sevk Edildi' ? (doc.fullNo || '-') : '-',
-          t.durum === 'Sevk Edildi' ? (t.parcaBilgisi || '-') : '-',
-          t.not || '',
-          t.ekleyen || '',
-          t.tarih || ''
+          safeStr(t && (t.seriNo || t.id), '-'),
+          safeStr(t && t.marka, '-'),
+          safeStr(t && t.model, '-'),
+          safeStr(t && t.olcu, '-'),
+          safeStr(sz.taban, '-'),
+          safeStr(sz.kesit, '-'),
+          safeStr(sz.jant, '-'),
+          qty,
+          safeStr(t && t.birim, 'Esenyurt Aktarma Merkezi'),
+          safeStr(t && t.durum, 'Depoda'),
+          isSevk ? safeStr(doc.typeLabel, '-') : '-',
+          isSevk ? safeStr(doc.fullNo, '-') : '-',
+          isSevk ? safeStr(t && t.parcaBilgisi, '-') : '-',
+          safeStr(t && t.not, '-'),
+          safeStr(t && t.ekleyen, '-'),
+          safeStr(t && t.tarih, '-')
         ]);
       });
 
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws['!autofilter'] = { ref: `A1:P${rows.length}` };
-      ws['!cols'] = [
-        { wch: 20 }, { wch: 24 }, { wch: 15 }, { wch: 22 }, { wch: 16 },
-        { wch: 9 }, { wch: 9 }, { wch: 10 }, { wch: 10 }, { wch: 14 },
-        { wch: 13 }, { wch: 26 }, { wch: 15 }, { wch: 25 }, { wch: 16 }, { wch: 18 }
-      ];
-      XLSX.utils.book_append_sheet(wb, ws, 'Lastik_Envanteri_V4_1');
+      return rows;
+    }
 
-      const d = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      XLSX.writeFile(wb, `SuratKargo_Esenyurt_Lastik_V4_1_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`);
-      showToast('Excel (.xlsx) raporu indirildi.');
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 2000);
+    }
+
+    // Saf JavaScript Yerleşik OOXML (.xlsx) ZIP + XML Üretici (CDN Fallback)
+    function createFallbackOoxmlBlob(rows) {
+      const encoder = new TextEncoder();
+
+      // CRC32 Tablosu
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        crcTable[i] = c >>> 0;
+      }
+
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function xmlEscape(val) {
+        return String(val == null ? '' : val)
+          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&apos;');
+      }
+
+      function colLetter(idx) {
+        let s = '';
+        let n = idx + 1;
+        while (n > 0) {
+          const rem = (n - 1) % 26;
+          s = String.fromCharCode(65 + rem) + s;
+          n = Math.floor((n - 1) / 26);
+        }
+        return s;
+      }
+
+      const sheetRowsXml = rows.map((row, rIdx) => {
+        const rNum = rIdx + 1;
+        const cellsXml = row.map((cellVal, cIdx) => {
+          const ref = `${colLetter(cIdx)}${rNum}`;
+          if (typeof cellVal === 'number' && Number.isFinite(cellVal)) {
+            return `<c r="${ref}" t="n"><v>${cellVal}</v></c>`;
+          }
+          return `<c r="${ref}" t="inlineStr"><is><t>${xmlEscape(cellVal)}</t></is></c>`;
+        }).join('');
+        return `<row r="${rNum}">${cellsXml}</row>`;
+      }).join('');
+
+      const lastCol = colLetter((rows[0] ? rows[0].length : 1) - 1);
+      const lastRow = Math.max(1, rows.length);
+
+      const contentTypesXml =
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+        `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+        `<Default Extension="xml" ContentType="application/xml"/>` +
+        `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+        `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+        `</Types>`;
+
+      const relsXml =
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+        `</Relationships>`;
+
+      const workbookXml =
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+        `<sheets><sheet name="Lastik_Envanteri" sheetId="1" r:id="rId1"/></sheets>` +
+        `</workbook>`;
+
+      const workbookRelsXml =
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+        `</Relationships>`;
+
+      const worksheetXml =
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `<sheetData>${sheetRowsXml}</sheetData>` +
+        `<autoFilter ref="A1:${lastCol}${lastRow}"/>` +
+        `</worksheet>`;
+
+      const files = [
+        { name: '[Content_Types].xml', data: encoder.encode(contentTypesXml) },
+        { name: '_rels/.rels', data: encoder.encode(relsXml) },
+        { name: 'xl/workbook.xml', data: encoder.encode(workbookXml) },
+        { name: 'xl/_rels/workbook.xml.rels', data: encoder.encode(workbookRelsXml) },
+        { name: 'xl/worksheets/sheet1.xml', data: encoder.encode(worksheetXml) }
+      ];
+
+      // Store (sıkıştırmasız) ZIP arşivi paketleme
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach((f) => {
+        const nameBytes = encoder.encode(f.name);
+        const fileBytes = f.data;
+        const crc = crc32(fileBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lView = new DataView(localHeader.buffer);
+        lView.setUint32(0, 0x04034b50, true);
+        lView.setUint16(4, 20, true);
+        lView.setUint16(6, 0x0800, true); // UTF-8
+        lView.setUint16(8, 0, true);      // Store
+        lView.setUint16(10, 0, true);
+        lView.setUint16(12, 0, true);
+        lView.setUint32(14, crc, true);
+        lView.setUint32(18, fileBytes.length, true);
+        lView.setUint32(22, fileBytes.length, true);
+        lView.setUint16(26, nameBytes.length, true);
+        lView.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cView = new DataView(centralHeader.buffer);
+        cView.setUint32(0, 0x02014b50, true);
+        cView.setUint16(4, 20, true);
+        cView.setUint16(6, 20, true);
+        cView.setUint16(8, 0x0800, true);
+        cView.setUint16(10, 0, true);
+        cView.setUint16(12, 0, true);
+        cView.setUint16(14, 0, true);
+        cView.setUint32(16, crc, true);
+        cView.setUint32(20, fileBytes.length, true);
+        cView.setUint32(24, fileBytes.length, true);
+        cView.setUint16(28, nameBytes.length, true);
+        cView.setUint16(30, 0, true);
+        cView.setUint16(32, 0, true);
+        cView.setUint16(34, 0, true);
+        cView.setUint16(36, 0, true);
+        cView.setUint32(38, 0, true);
+        cView.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        localParts.push(localHeader, fileBytes);
+        centralParts.push(centralHeader);
+        offset += localHeader.length + fileBytes.length;
+      });
+
+      const centralDirSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+      const endRecord = new Uint8Array(22);
+      const eView = new DataView(endRecord.buffer);
+      eView.setUint32(0, 0x06054b50, true);
+      eView.setUint16(4, 0, true);
+      eView.setUint16(6, 0, true);
+      eView.setUint16(8, files.length, true);
+      eView.setUint16(10, files.length, true);
+      eView.setUint32(12, centralDirSize, true);
+      eView.setUint32(16, offset, true);
+      eView.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, endRecord], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+    }
+
+    document.getElementById('btn-export-excel').addEventListener('click', () => {
+      try {
+        const list = getFilteredTires();
+        if (!list || list.length === 0) {
+          showToast('Dışa aktarılacak lastik kaydı bulunamadı.', 'error');
+          return;
+        }
+
+        const rows = buildExcelMatrixRows(list);
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const fileName = `SuratKargo_Esenyurt_Lastik_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
+
+        let blob = null;
+
+        // 1. Birincil Yöntem: SheetJS ArrayBuffer + Blob + URL.createObjectURL
+        if (window.XLSX && window.XLSX.utils && typeof window.XLSX.write === 'function') {
+          try {
+            const wb = window.XLSX.utils.book_new();
+            const ws = window.XLSX.utils.aoa_to_sheet(rows);
+            ws['!autofilter'] = { ref: `A1:P${rows.length}` };
+            ws['!cols'] = [
+              { wch: 20 }, { wch: 15 }, { wch: 22 }, { wch: 16 },
+              { wch: 9 }, { wch: 9 }, { wch: 10 }, { wch: 13 },
+              { wch: 24 }, { wch: 14 }, { wch: 13 }, { wch: 26 },
+              { wch: 15 }, { wch: 25 }, { wch: 16 }, { wch: 18 }
+            ];
+            window.XLSX.utils.book_append_sheet(wb, ws, 'Lastik_Envanteri');
+            const wbOut = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            blob = new Blob([wbOut], {
+              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            });
+          } catch (sheetErr) {
+            console.warn('SheetJS yazma hatası, yerleşik OOXML üreticiye geçiliyor:', sheetErr);
+            blob = null;
+          }
+        }
+
+        // 2. Yedek Yöntem (Fallback): CDN engelli veya SheetJS başarısızsa saf JS OOXML (.xlsx)
+        if (!blob) {
+          blob = createFallbackOoxmlBlob(rows);
+        }
+
+        triggerBlobDownload(blob, fileName);
+        showToast(`Excel (.xlsx) raporu indirildi (${list.length} kayıt).`);
+      } catch (err) {
+        console.error('Excel dışa aktarım hatası:', err);
+        showToast('Excel dışa aktarılırken beklenmeyen bir hata oluştu.', 'error');
+      }
     });
 
     // =========================================================================
@@ -2696,7 +2946,7 @@
       await ensureDefaultAdminAccount();
 
       try {
-        const savedSession = sessionStorage.getItem('surat_esenyurt_v41_session');
+        const savedSession = sessionStorage.getItem('surat_esenyurt_v42_session');
         if (savedSession) {
           const parsed = JSON.parse(savedSession);
           if (parsed && parsed.username && parsed.role) {
