@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Firebase App & Realtime Database Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <!-- SheetJS (XLSX Export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -31,17 +36,17 @@
 </head>
 <body class="bg-[#F4F6FA] text-slate-900 font-sans antialiased min-h-screen selection:bg-[#004A9F] selection:text-white">
 
-  <!-- Üst Yükleme Çubuğu -->
+  <!-- Üst İlerleme Çubuğu -->
   <div id="loading-bar" class="hidden fixed top-0 left-0 right-0 h-1 z-50 bg-gradient-to-r from-[#E32619] via-[#004A9F] to-[#E32619] animate-pulse"></div>
 
-  <!-- Bildirim (Toast) Alanı -->
+  <!-- Toast Bildirim Alanı -->
   <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. GİRİŞ EKRANI (LOGIN OVERLAY)                                       -->
+  <!-- 1. KURUMSAL GİRİŞ EKRANI                                              -->
   <!-- ===================================================================== -->
-  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-white via-blue-50/70 to-red-50/60">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+  <section id="login-screen" class="min-h-screen flex flex-col justify-between p-4 bg-gradient-to-br from-white via-blue-50/70 to-red-50/60">
+    <div class="my-auto w-full max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
       <!-- Kurumsal Çift Renk Şerit -->
       <div class="h-1.5 w-full flex">
         <div class="w-5/12 bg-[#E32619]"></div>
@@ -66,10 +71,10 @@
 
         <div class="mt-6">
           <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Lastik Takip ve Sevk Sistemi</h1>
-          <p class="text-sm text-slate-500 mt-1">Canlı veritabanı bağlantısı ile tüm cihazlardan anlık erişim.</p>
+          <p class="text-sm text-slate-500 mt-1">Canlı bulut veritabanı ile tüm cihazlardan eşzamanlı stok ve sevk kontrolü.</p>
         </div>
 
-        <!-- Hata / Kilit Mesaj Kutusu -->
+        <!-- Hata Mesaj Kutusu -->
         <div id="login-alert" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm font-medium text-[#B91C12]"></div>
 
         <form id="login-form" class="mt-5 space-y-4">
@@ -106,6 +111,13 @@
             </div>
           </div>
 
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="remember-session" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-[#004A9F] focus:ring-[#004A9F]" />
+              <span class="text-xs font-semibold text-slate-600">Oturumu açık tut</span>
+            </label>
+          </div>
+
           <button
             type="submit"
             id="login-submit-btn"
@@ -124,13 +136,17 @@
         </div>
       </div>
     </div>
+
+    <footer class="w-full max-w-md mx-auto pt-4 pb-1 text-center">
+      <p class="text-[11px] sm:text-xs font-medium text-slate-400">Levent Dilmeç tarafından üretilmiştir.</p>
+    </footer>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 2. ANA UYGULAMA PANELİ                                                -->
+  <!-- 2. ANA YÖNETİM PANELİ                                                 -->
   <!-- ===================================================================== -->
   <div id="app-screen" class="hidden min-h-screen flex flex-col">
-    <!-- Üst Navigasyon -->
+    <!-- Üst Navigasyon Çubuğu -->
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
       <div class="h-1 w-full flex">
         <div class="w-2/5 bg-[#E32619]"></div>
@@ -138,7 +154,7 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Sol: Logo ve Şube Etiketi -->
+        <!-- Sol: Logo ve Şube Başlığı -->
         <div class="flex flex-col items-start">
           <svg class="h-9 sm:h-10 w-auto" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
             <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E32619" />
@@ -153,7 +169,7 @@
           </div>
         </div>
 
-        <!-- Sağ: Canlı Durum, Kullanıcı, İşlem Butonları -->
+        <!-- Sağ: Canlı Durum, Kullanıcı ve Hızlı İşlem Butonları -->
         <div class="flex flex-wrap items-center gap-2">
           <span id="live-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -205,7 +221,7 @@
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-20 flex-1">
       <!-- Misafir Salt Okunur Uyarısı -->
       <div id="guest-readonly-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-[#004A9F] font-medium">
-        <strong>Misafir Modu (Salt Okunur):</strong> Envanteri görüntüleyebilir, arama/filtreleme yapabilir ve Excel raporu alabilirsiniz. Ekleme, sevk, düzenleme ve silme işlemleri kapalıdır.
+        <strong>Misafir Modu (Salt Okunur):</strong> Envanteri görüntüleyebilir, TF/Fatura numarasına göre arama/filtreleme yapabilir ve Excel raporu alabilirsiniz. Ekleme, sevk, düzenleme ve silme işlemleri kapalıdır.
       </div>
 
       <!-- KPI Özet Kartları -->
@@ -215,16 +231,16 @@
           <div id="kpi-total" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-[#004A9F] shadow-sm">
-          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Depoda Bekleyen</div>
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Depodaki Lastikler</div>
           <div id="kpi-depoda" class="text-2xl sm:text-3xl font-black text-[#004A9F] mt-1">0</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-[#E32619] shadow-sm">
-          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Sevk Edilen</div>
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Sevk Edilenler</div>
           <div id="kpi-sevk" class="text-2xl sm:text-3xl font-black text-[#E32619] mt-1">0</div>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 border-l-4 border-l-amber-500 shadow-sm">
-          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Aktif TF Dosyası</div>
-          <div id="kpi-tf" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
+          <div class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">Bugünkü İşlemler</div>
+          <div id="kpi-today" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
         </div>
       </section>
 
@@ -242,7 +258,7 @@
           id="tab-btn-admin"
           class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition"
         >
-          Kullanıcı Yönetimi & Kayıtlar
+          Kullanıcı Yönetimi & İşlem Geçmişi
         </button>
       </nav>
 
@@ -250,40 +266,58 @@
       <!-- SEKME A: LASTİK ENVANTERİ & SEVK TAKİBİ                             -->
       <!-- =================================================================== -->
       <div id="panel-inventory">
-        <!-- Arama ve Filtre Çubuğu -->
-        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
-            <input
-              id="search-input"
-              type="text"
-              placeholder="Marka, model, ölçü (örn: 315/80), TF dosya no, not veya personel ara..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#004A9F] focus:ring-4 focus:ring-blue-500/10"
-            />
+        <!-- Arama ve Çoklu Filtre Çubuğu -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm mb-4 space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Anlık Arama -->
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Marka, model, ölçü, TF no, Fatura no (örn: 3CJ), not veya personel ara..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#004A9F] focus:ring-4 focus:ring-blue-500/10"
+              />
+            </div>
+
+            <!-- Durum Filtreleri -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-status-filter="ALL" class="status-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#004A9F] text-white border border-[#004A9F] transition">
+                Tümü
+              </button>
+              <button type="button" data-status-filter="Depoda" class="status-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
+                Depoda
+              </button>
+              <button type="button" data-status-filter="Sevk Edildi" class="status-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
+                Sevk Edildi
+              </button>
+              <button
+                type="button"
+                id="btn-group-doc"
+                class="px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#E32619] hover:text-[#E32619] transition"
+              >
+                Belgeye Göre Grupla
+              </button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-status-filter="ALL" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-[#004A9F] text-white border border-[#004A9F] transition">
+          <!-- Belge Türü Alt Filtresi (Tümü / TF No / Fatura No) -->
+          <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider mr-1">Belge Türü:</span>
+            <button type="button" data-doc-filter="ALL" class="doc-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition">
               Tümü
             </button>
-            <button type="button" data-status-filter="Depoda" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
-              Depoda
+            <button type="button" data-doc-filter="TF" class="doc-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">
+              TF No
             </button>
-            <button type="button" data-status-filter="Sevk Edildi" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition">
-              Sevk Edildi
-            </button>
-            <button
-              type="button"
-              id="btn-group-tf"
-              class="px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#E32619] hover:text-[#E32619] transition"
-            >
-              TF Dosyasına Göre Grupla
+            <button type="button" data-doc-filter="FATURA" class="doc-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">
+              Fatura No
             </button>
           </div>
         </div>
 
-        <!-- TF Dosyasına Göre Gruplu Görünüm -->
-        <div id="tf-grouped-view" class="hidden space-y-4"></div>
+        <!-- Belge Numarasına Göre Gruplu Görünüm -->
+        <div id="doc-grouped-view" class="hidden space-y-4"></div>
 
         <!-- Masaüstü Tablo Görünümü (> 860px) -->
         <div id="desktop-table-view" class="hidden min-[861px]:block bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
@@ -295,7 +329,7 @@
                   <th class="py-3.5 px-4">Marka</th>
                   <th class="py-3.5 px-4">Model / Lastik Adı</th>
                   <th class="py-3.5 px-4">Ölçü (Ebat)</th>
-                  <th class="py-3.5 px-4">TF Dosya No & Parça</th>
+                  <th class="py-3.5 px-4">Belge Türü & No / Parça</th>
                   <th class="py-3.5 px-4">Açıklama / Not</th>
                   <th class="py-3.5 px-4">İşlem Yapan / Tarih</th>
                   <th class="py-3.5 px-4 text-right">İşlemler</th>
@@ -311,14 +345,14 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- SEKME B: KULLANICI YÖNETİMİ & DENETİM KAYITLARI (SADECE LEVENT)     -->
+      <!-- SEKME B: KULLANICI YÖNETİMİ & İŞLEM GEÇMİŞİ (SADECE LEVENT)         -->
       <!-- =================================================================== -->
       <div id="panel-admin" class="hidden space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Yeni Kullanıcı Ekleme Kartı -->
           <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
             <h2 class="text-base font-extrabold text-[#004A9F] mb-1">Yeni Kullanıcı Tanımla</h2>
-            <p class="text-xs text-slate-500 mb-4">Personel veya salt okunur misafir hesabı oluşturun.</p>
+            <p class="text-xs text-slate-500 mb-4">Personel, yönetici veya salt okunur misafir hesabı oluşturun.</p>
 
             <form id="add-user-form" class="space-y-3.5">
               <div>
@@ -332,7 +366,7 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Yetki Rolü</label>
                 <select id="admin-new-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#004A9F]">
-                  <option value="operator">Operatör / Personel (Ekleme & Sevk Yetkili)</option>
+                  <option value="operator">Operatör / Personel (Ekleme, Sevk & Silme Yetkili)</option>
                   <option value="admin">Admin (Ekleme, Sevk & Silme Yetkili)</option>
                   <option value="guest">Misafir (Salt Okunur Görüntüleme)</option>
                 </select>
@@ -361,9 +395,9 @@
           </div>
         </div>
 
-        <!-- Denetim (Audit) Logları -->
+        <!-- İşlem Geçmişi (Audit Log) -->
         <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm">
-          <h2 class="text-base font-extrabold text-slate-900 mb-3">Son Sistem & Sevk Hareketleri</h2>
+          <h2 class="text-base font-extrabold text-slate-900 mb-3">İşlem Geçmişi (Denetim Kayıtları)</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -375,15 +409,18 @@
                 </tr>
               </thead>
               <tbody id="admin-logs-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-            </table>
-          </div>
-        </div>
+        </table>
       </div>
+    </div>
     </main>
+
+    <footer class="w-full border-t border-slate-200/80 bg-white/80 py-3.5 px-4 sm:px-6 text-center mt-auto">
+      <p class="max-w-7xl mx-auto text-[11px] sm:text-xs font-medium text-slate-400">Levent Dilmeç tarafından üretilmiştir.</p>
+    </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3. LASTİK EKLE / DÜZENLE / SEVK MODAL                                 -->
+  <!-- 3. LASTİK EKLE / DÜZENLE / SEVK MODALI (TF NO & FATURA NO DESTEKLİ)   -->
   <!-- ===================================================================== -->
   <div id="tire-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
@@ -410,8 +447,8 @@
               <option value="Goodyear"></option>
               <option value="Petlas"></option>
               <option value="Hankook"></option>
+              <option value="Özka"></option>
               <option value="Dunlop"></option>
-              <option value="Yokohama"></option>
             </datalist>
           </div>
 
@@ -445,34 +482,90 @@
           </div>
         </div>
 
-        <!-- Sevk Edildi Alanları (TF Dosya No & Parça Sırası) -->
-        <div id="dispatch-section" class="hidden rounded-2xl bg-red-50/70 border border-red-200 p-4 space-y-3.5">
+        <!-- =============================================================== -->
+        <!-- SEVK BİLGİLERİ BÖLÜMÜ (TF NO VEYA FATURA NO SEÇİMİ)             -->
+        <!-- =============================================================== -->
+        <div id="dispatch-section" class="hidden rounded-2xl bg-red-50/75 border border-red-200 p-4 space-y-3.5">
+          <!-- Belge Türü Geçiş Sekmeleri -->
           <div>
-            <label for="tire-tf" class="block text-xs font-bold text-[#B91C12] mb-1">TF Dosya Numarası (9 Hane) *</label>
+            <label class="block text-xs font-bold text-[#B91C12] mb-1.5">Sevk Belge Türü *</label>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-red-100/80 border border-red-200">
+              <button
+                type="button"
+                id="btn-doc-type-tf"
+                class="py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E32619] text-white shadow-xs transition"
+              >
+                TF No
+              </button>
+              <button
+                type="button"
+                id="btn-doc-type-fatura"
+                class="py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 hover:bg-white/60 transition"
+              >
+                Fatura No
+              </button>
+            </div>
+          </div>
+
+          <!-- 1) TF NO GİRİŞ ALANI (20 HANEYE KADAR SAYI) -->
+          <div id="tf-input-group">
+            <div class="flex items-center justify-between mb-1">
+              <label for="tire-tf" class="text-xs font-bold text-[#B91C12]">TF Numarası (Maks. 20 Hane) *</label>
+              <span id="tf-digit-counter" class="text-[11px] font-bold text-slate-500">0 / 20 hane</span>
+            </div>
             <div class="flex items-center rounded-xl border border-red-300 bg-white overflow-hidden focus-within:border-[#E32619] focus-within:ring-4 focus-within:ring-red-500/10">
-              <span class="px-3.5 py-2.5 bg-red-50 text-[#E32619] font-black text-sm border-r border-red-200 select-none">TF -</span>
+              <span class="px-3.5 py-2.5 bg-red-50 text-[#E32619] font-black text-sm border-r border-red-200 select-none shrink-0">TF -</span>
               <input
                 id="tire-tf"
                 type="text"
                 inputmode="numeric"
-                maxlength="9"
-                placeholder="172838219"
+                maxlength="20"
+                placeholder="Örn: 17283821900012"
                 class="w-full px-3.5 py-2.5 text-sm font-extrabold tracking-wider text-slate-900 focus:outline-none"
               />
             </div>
           </div>
 
-          <!-- Canlı Parça Geçmişi Uyarısı -->
-          <div id="tf-smart-hint" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium leading-relaxed"></div>
+          <!-- 2) FATURA NO GİRİŞ ALANI (3 HANELİ SERİ KODU + 20 HANEYE KADAR SAYI) -->
+          <div id="fatura-input-group" class="hidden">
+            <div class="flex items-center justify-between mb-1">
+              <label for="tire-fatura-seri" class="text-xs font-bold text-[#B91C12]">Fatura Seri Kodu (3 Hane) & Numara (Maks. 20 Hane) *</label>
+              <span id="fatura-digit-counter" class="text-[11px] font-bold text-slate-500">0 / 20 hane</span>
+            </div>
+            <div class="flex items-center rounded-xl border border-red-300 bg-white overflow-hidden focus-within:border-[#E32619] focus-within:ring-4 focus-within:ring-red-500/10">
+              <input
+                id="tire-fatura-seri"
+                type="text"
+                maxlength="3"
+                placeholder="3CJ"
+                title="3 haneli seri kodu (Örn: 3CJ veya 5HB)"
+                class="w-20 px-3 py-2.5 bg-red-50 text-[#E32619] font-black text-sm text-center uppercase tracking-widest border-r border-red-200 placeholder:text-red-300 focus:outline-none shrink-0"
+              />
+              <span class="px-2 text-slate-400 font-black select-none">-</span>
+              <input
+                id="tire-fatura-sayi"
+                type="text"
+                inputmode="numeric"
+                maxlength="20"
+                placeholder="202600001234567890"
+                class="w-full pr-3.5 py-2.5 text-sm font-extrabold tracking-wider text-slate-900 focus:outline-none"
+              />
+            </div>
+            <p class="mt-1 text-[11px] text-slate-500">Sol kutuya <strong>3CJ</strong> veya <strong>5HB</strong> gibi 3 haneli seri kodunu, sağ kutuya en fazla 20 haneli fatura numarasını girin.</p>
+          </div>
 
+          <!-- Canlı Parça Geçmişi Uyarısı -->
+          <div id="doc-smart-hint" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium leading-relaxed"></div>
+
+          <!-- Parça Sırası & Toplam Parça -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="tire-parca-no" class="block text-xs font-bold text-slate-700 mb-1">Sevk Edilen Parça Sırası *</label>
-              <input id="tire-parca-no" type="number" min="1" max="999" placeholder="Örn: 3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-[#E32619]" />
+              <input id="tire-parca-no" type="number" min="1" max="999" placeholder="Örn: 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-[#E32619]" />
             </div>
             <div>
               <label for="tire-parca-total" class="block text-xs font-bold text-slate-700 mb-1">Toplam Parça (Opsiyonel)</label>
-              <input id="tire-parca-total" type="number" min="1" max="999" placeholder="Örn: 4 (3 / 4. Parça)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#E32619]" />
+              <input id="tire-parca-total" type="number" min="1" max="999" placeholder="Örn: 4 (1 / 4. Parça)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#E32619]" />
             </div>
           </div>
         </div>
@@ -495,7 +588,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. ÖZEL ONAY & ŞİFRE SIFIRLAMA MODALI (alert/confirm YERİNE)          -->
+  <!-- 4. ÖZEL ONAY & ŞİFRE GÜNCELLEME MODALI (alert/confirm YERİNE)         -->
   <!-- ===================================================================== -->
   <div id="custom-dialog" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-5">
@@ -512,19 +605,32 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: FIREBASE REST API, AUTH, INVENTORY & XLSX GENERATOR       -->
+  <!-- JAVASCRIPT: FIREBASE SDK + REST FALLBACK, RBAC, TF/FATURA & XLSX      -->
   <!-- ===================================================================== -->
   <script>
     const DB_URL = "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app";
 
+    // Firebase SDK Başlatma
+    let rtdb = null;
+    try {
+      if (window.firebase && !firebase.apps.length) {
+        firebase.initializeApp({ databaseURL: DB_URL });
+        rtdb = firebase.database();
+      }
+    } catch (e) {
+      console.warn("Firebase SDK başlatma uyarısı, REST API yedeklenecek:", e);
+    }
+
     const state = {
-      user: null,         // { key, username, role }
-      tires: [],          // Array of tire objects
-      users: {},          // Map of users (loaded for root)
-      logs: [],           // Array of audit log objects
-      statusFilter: 'ALL',
-      groupByTf: false,
-      pollTimer: null,
+      user: null,             // { key, username, role }
+      tires: [],              // Lastik kayıt listesi
+      users: {},              // Kullanıcı haritası (root için)
+      logs: [],               // İşlem geçmişi listesi
+      statusFilter: 'ALL',    // ALL | Depoda | Sevk Edildi
+      docFilter: 'ALL',       // ALL | TF | FATURA
+      groupByDoc: false,      // Belge numarasına göre gruplama
+      activeDocType: 'TF',    // Modal içi aktif belge türü: TF | FATURA
+      listenersAttached: false,
       failedAttempts: 0,
       lockUntil: 0
     };
@@ -561,7 +667,13 @@
       return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
-    // Özel Dialog (confirm & prompt yerine)
+    function getTodayPrefixTR() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+    }
+
+    // Özel Onay & Şifre Modalı (confirm & prompt yerine)
     function openCustomDialog({ title, message, showInput = false, confirmText = 'Onayla', confirmClass = 'bg-[#E32619] hover:bg-[#B91C12]' }) {
       return new Promise((resolve) => {
         const modal = document.getElementById('custom-dialog');
@@ -594,7 +706,7 @@
       });
     }
 
-    // Web Crypto API ile Tuzlanmış SHA-256 Özetleme
+    // Web Crypto API ile Tuzlanmış SHA-256 Şifreleme
     function generateSalt() {
       const arr = new Uint8Array(16);
       crypto.getRandomValues(arr);
@@ -640,7 +752,50 @@
       return true;
     }
 
-    // Başlangıçta Varsayılan Hesapların Kurulumu (Levent & Misafir)
+    // Geriye Dönük Uyumlu Kayıt Normalizasyonu
+    // (Eski sadece dosyaNo olan kayıtları da TF / Fatura olarak okur)
+    function resolveDocMeta(t) {
+      if (t.durum !== 'Sevk Edildi') {
+        return { type: '', typeLabel: '-', fullNo: '', seri: '', sayi: '' };
+      }
+
+      if (t.belgeTuru === 'FATURA') {
+        const seri = String(t.faturaSeri || '').toUpperCase().trim();
+        const sayi = String(t.faturaSayi || '').replace(/\D/g, '');
+        const fullNo = t.dosyaNo || (seri && sayi ? `${seri} - ${sayi}` : '');
+        return { type: 'FATURA', typeLabel: 'Fatura No', fullNo, seri, sayi };
+      }
+
+      if (t.belgeTuru === 'TF') {
+        const sayi = String(t.tfSayi || String(t.dosyaNo || '').replace(/\D/g, ''));
+        const fullNo = t.dosyaNo || (sayi ? `TF - ${sayi}` : '');
+        return { type: 'TF', typeLabel: 'TF No', fullNo, seri: 'TF', sayi };
+      }
+
+      // Eski kayıtlar için otomatik çıkarım
+      const raw = String(t.dosyaNo || '').trim();
+      const faturaMatch = raw.match(/^([A-Za-z0-9]{3})\s*-\s*(\d+)$/);
+      if (faturaMatch && faturaMatch[1].toUpperCase() !== 'TF') {
+        return {
+          type: 'FATURA',
+          typeLabel: 'Fatura No',
+          fullNo: `${faturaMatch[1].toUpperCase()} - ${faturaMatch[2]}`,
+          seri: faturaMatch[1].toUpperCase(),
+          sayi: faturaMatch[2]
+        };
+      }
+
+      const digits = raw.replace(/\D/g, '');
+      return {
+        type: 'TF',
+        typeLabel: 'TF No',
+        fullNo: raw || (digits ? `TF - ${digits}` : ''),
+        seri: 'TF',
+        sayi: digits
+      };
+    }
+
+    // Varsayılan Hesapların Kurulumu (Levent & Misafir)
     async function ensureDefaultAccounts() {
       const statusEl = document.getElementById('init-db-status');
       try {
@@ -725,6 +880,7 @@
 
       const usernameInput = document.getElementById('login-username').value.trim();
       const passwordInput = document.getElementById('login-password').value;
+      const remember = document.getElementById('remember-session').checked;
       const submitBtn = document.getElementById('login-submit-btn');
 
       setLoading(true);
@@ -762,7 +918,11 @@
           role: matchedUser.role
         };
 
-        sessionStorage.setItem('surat_esenyurt_session', JSON.stringify(sessionUser));
+        const storage = remember ? localStorage : sessionStorage;
+        localStorage.removeItem('surat_esenyurt_session');
+        sessionStorage.removeItem('surat_esenyurt_session');
+        storage.setItem('surat_esenyurt_session', JSON.stringify(sessionUser));
+
         await writeAuditLog(sessionUser.username, 'GİRİŞ', `Sisteme giriş yapıldı (${sessionUser.role})`);
         await enterApp(sessionUser);
         showToast(`Hoş geldiniz, ${sessionUser.username}`);
@@ -807,15 +967,16 @@
       if (!isRoot) switchTab('inventory');
 
       await syncAllData(false);
-      startPolling();
+      attachRealtimeListeners();
     }
 
     function logoutUser() {
-      stopPolling();
+      detachRealtimeListeners();
       state.user = null;
       state.tires = [];
       state.users = {};
       state.logs = [];
+      localStorage.removeItem('surat_esenyurt_session');
       sessionStorage.removeItem('surat_esenyurt_session');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
@@ -824,28 +985,67 @@
 
     document.getElementById('btn-logout').addEventListener('click', logoutUser);
 
-    // Canlı Veritabanı Senkronizasyonu (6 Saniyede Bir Polling)
-    function startPolling() {
-      stopPolling();
-      state.pollTimer = setInterval(() => {
-        if (state.user && !document.hidden) {
-          syncAllData(false, true);
-        }
-      }, 6000);
-    }
+    // Gerçek Zamanlı Firebase SDK Dinleyicileri
+    function attachRealtimeListeners() {
+      if (!rtdb || state.listenersAttached) return;
+      state.listenersAttached = true;
 
-    function stopPolling() {
-      if (state.pollTimer) {
-        clearInterval(state.pollTimer);
-        state.pollTimer = null;
+      rtdb.ref('.info/connected').on('value', (snap) => {
+        const connected = snap.val() === true;
+        updateConnectionBadge(connected);
+      });
+
+      rtdb.ref('/tires').on('value', (snap) => {
+        if (!state.user) return;
+        const tiresObj = snap.val() || {};
+        const list = Object.values(tiresObj).filter(Boolean);
+        list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        state.tires = list;
+        updateKpis();
+        renderInventory();
+      });
+
+      if (state.user && state.user.role === 'root') {
+        rtdb.ref('/users').on('value', (snap) => {
+          if (!state.user || state.user.role !== 'root') return;
+          state.users = snap.val() || {};
+          renderAdminPanel();
+        });
+
+        rtdb.ref('/logs').limitToLast(60).on('value', (snap) => {
+          if (!state.user || state.user.role !== 'root') return;
+          const logsObj = snap.val() || {};
+          const logsArr = Object.values(logsObj).filter(Boolean);
+          logsArr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          state.logs = logsArr;
+          renderAdminPanel();
+        });
       }
     }
 
-    async function syncAllData(announce = false, silent = false) {
-      if (!state.user) return;
-      if (!silent) setLoading(true);
-      const syncBadge = document.getElementById('live-sync-badge');
+    function detachRealtimeListeners() {
+      if (!rtdb || !state.listenersAttached) return;
+      rtdb.ref('.info/connected').off();
+      rtdb.ref('/tires').off();
+      rtdb.ref('/users').off();
+      rtdb.ref('/logs').off();
+      state.listenersAttached = false;
+    }
 
+    function updateConnectionBadge(isConnected) {
+      const syncBadge = document.getElementById('live-sync-badge');
+      if (isConnected) {
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Canlı Bağlı';
+      } else {
+        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-red-50 text-[#B91C12] border border-red-200';
+        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#E32619]"></span> Bağlantı Bekleniyor';
+      }
+    }
+
+    async function syncAllData(announce = false) {
+      if (!state.user) return;
+      setLoading(true);
       try {
         const tiresObj = (await fbGet('/tires')) || {};
         const list = Object.values(tiresObj).filter(Boolean);
@@ -860,24 +1060,21 @@
           state.logs = logsArr.slice(0, 60);
         }
 
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Canlı Bağlı';
-
+        updateConnectionBadge(true);
         updateKpis();
         renderInventory();
         if (state.user.role === 'root') renderAdminPanel();
 
         if (announce) showToast('Canlı veritabanı güncellendi.');
       } catch (err) {
-        syncBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold bg-red-50 text-[#B91C12] border border-red-200';
-        syncBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#E32619]"></span> Bağlantı Kesildi';
-        if (!silent) showToast('Veri yenilenirken bağlantı hatası oluştu.', 'error');
+        updateConnectionBadge(false);
+        showToast('Veri yenilenirken bağlantı hatası oluştu.', 'error');
       } finally {
-        if (!silent) setLoading(false);
+        setLoading(false);
       }
     }
 
-    document.getElementById('btn-refresh').addEventListener('click', () => syncAllData(true, false));
+    document.getElementById('btn-refresh').addEventListener('click', () => syncAllData(true));
 
     // Sekme Geçişleri
     function switchTab(tab) {
@@ -905,83 +1102,120 @@
       const total = state.tires.length;
       const depoda = state.tires.filter((t) => t.durum === 'Depoda').length;
       const sevk = state.tires.filter((t) => t.durum === 'Sevk Edildi').length;
-      const tfSet = new Set(state.tires.filter((t) => t.durum === 'Sevk Edildi' && t.dosyaNo).map((t) => t.dosyaNo));
+      const todayPrefix = getTodayPrefixTR();
+      const todayCount = state.tires.filter((t) => String(t.tarih || '').startsWith(todayPrefix)).length;
 
       document.getElementById('kpi-total').textContent = total;
       document.getElementById('kpi-depoda').textContent = depoda;
       document.getElementById('kpi-sevk').textContent = sevk;
-      document.getElementById('kpi-tf').textContent = tfSet.size;
+      document.getElementById('kpi-today').textContent = todayCount;
     }
 
-    // Arama ve Filtreleme
+    // Arama ve Filtreleme (Durum + Belge Türü + Serbest Metin)
     function getFilteredTires() {
       const q = document.getElementById('search-input').value.trim().toLowerCase();
       return state.tires.filter((t) => {
         if (state.statusFilter !== 'ALL' && t.durum !== state.statusFilter) return false;
+
+        const doc = resolveDocMeta(t);
+        if (state.docFilter !== 'ALL') {
+          if (t.durum !== 'Sevk Edildi' || doc.type !== state.docFilter) return false;
+        }
+
         if (!q) return true;
-        const searchable = [t.marka, t.model, t.olcu, t.dosyaNo, t.parcaBilgisi, t.not, t.ekleyen].join(' ').toLowerCase();
+        const searchable = [
+          t.marka,
+          t.model,
+          t.olcu,
+          t.dosyaNo,
+          doc.fullNo,
+          doc.typeLabel,
+          t.parcaBilgisi,
+          t.not,
+          t.ekleyen
+        ].join(' ').toLowerCase();
         return searchable.includes(q);
       });
     }
 
     document.getElementById('search-input').addEventListener('input', renderInventory);
 
-    document.querySelectorAll('.filter-pill').forEach((btn) => {
+    document.querySelectorAll('.status-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.statusFilter = btn.dataset.statusFilter;
-        document.querySelectorAll('.filter-pill').forEach((b) => {
-          b.className = 'filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition';
+        document.querySelectorAll('.status-pill').forEach((b) => {
+          b.className = 'status-pill px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-slate-50 transition';
         });
         const activeColor = state.statusFilter === 'Sevk Edildi'
           ? 'bg-[#E32619] text-white border-[#E32619]'
           : 'bg-[#004A9F] text-white border-[#004A9F]';
-        btn.className = `filter-pill px-3.5 py-2 rounded-full text-xs font-bold border transition ${activeColor}`;
+        btn.className = `status-pill px-3.5 py-2 rounded-full text-xs font-bold border transition ${activeColor}`;
         renderInventory();
       });
     });
 
-    document.getElementById('btn-group-tf').addEventListener('click', function () {
-      state.groupByTf = !state.groupByTf;
-      this.className = state.groupByTf
+    document.querySelectorAll('.doc-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.docFilter = btn.dataset.docFilter;
+        document.querySelectorAll('.doc-pill').forEach((b) => {
+          b.className = 'doc-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition';
+        });
+        btn.className = 'doc-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition';
+        renderInventory();
+      });
+    });
+
+    document.getElementById('btn-group-doc').addEventListener('click', function () {
+      state.groupByDoc = !state.groupByDoc;
+      this.className = state.groupByDoc
         ? 'px-3.5 py-2 rounded-full text-xs font-bold bg-[#E32619] text-white border border-[#E32619] transition'
         : 'px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-[#E32619] hover:text-[#E32619] transition';
       renderInventory();
     });
 
-    // Envanter Render (Masaüstü Tablo, Mobil Kart ve TF Gruplu Görünüm)
+    // Envanter Görünümü (Masaüstü Tablo, Mobil Kart ve Belge Gruplu Görünüm)
     function renderInventory() {
       const list = getFilteredTires();
       const isGuest = state.user && state.user.role === 'guest';
 
-      const tfGroupedEl = document.getElementById('tf-grouped-view');
+      const docGroupedEl = document.getElementById('doc-grouped-view');
       const desktopWrap = document.getElementById('desktop-table-view');
       const mobileWrap = document.getElementById('mobile-card-view');
 
-      if (state.groupByTf) {
-        tfGroupedEl.classList.remove('hidden');
+      if (state.groupByDoc) {
+        docGroupedEl.classList.remove('hidden');
         desktopWrap.classList.add('!hidden');
         mobileWrap.classList.add('!hidden');
-        renderTfGrouped(list, isGuest);
+        renderDocGrouped(list, isGuest);
         return;
       } else {
-        tfGroupedEl.classList.add('hidden');
+        docGroupedEl.classList.add('hidden');
         desktopWrap.classList.remove('!hidden');
         mobileWrap.classList.remove('!hidden');
       }
 
-      // Masaüstü Tablo Satırları
+      // Masaüstü Tablo
       const tbody = document.getElementById('desktop-table-body');
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" class="py-10 px-4 text-center text-slate-400 text-sm font-medium">Kriterlere uygun lastik kaydı bulunamadı.</td></tr>`;
       } else {
         tbody.innerHTML = list.map((t) => {
           const isSevk = t.durum === 'Sevk Edildi';
+          const doc = resolveDocMeta(t);
+
           const statusHtml = isSevk
             ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-[#E32619] border border-red-200">Sevk Edildi</span>`
             : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#004A9F] border border-blue-200">Depoda</span>`;
 
-          const tfHtml = isSevk
-            ? `<div class="font-extrabold text-slate-900">${escapeHtml(t.dosyaNo)}</div>
+          const typePill = doc.type === 'FATURA'
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-purple-50 text-purple-800 border border-purple-200 uppercase">Fatura</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-red-50 text-[#E32619] border border-red-200 uppercase">TF</span>`;
+
+          const docHtml = isSevk
+            ? `<div class="flex items-center gap-1.5">
+                 ${typePill}
+                 <span class="font-extrabold text-slate-900 font-mono text-xs sm:text-sm">${escapeHtml(doc.fullNo)}</span>
+               </div>
                <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(t.parcaBilgisi)}</span>`
             : `<span class="text-slate-300 font-bold">—</span>`;
 
@@ -999,7 +1233,7 @@
               <td class="py-3.5 px-4 font-extrabold text-slate-900">${escapeHtml(t.marka)}</td>
               <td class="py-3.5 px-4 font-medium text-slate-700">${escapeHtml(t.model)}</td>
               <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold">${escapeHtml(t.olcu)}</span></td>
-              <td class="py-3.5 px-4 whitespace-nowrap">${tfHtml}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap">${docHtml}</td>
               <td class="py-3.5 px-4 text-xs text-slate-600 max-w-[200px]">${escapeHtml(t.not || '—')}</td>
               <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-500">
                 <div class="font-bold text-slate-700">${escapeHtml(t.ekleyen)}</div>
@@ -1017,14 +1251,20 @@
       } else {
         mobileWrap.innerHTML = list.map((t) => {
           const isSevk = t.durum === 'Sevk Edildi';
+          const doc = resolveDocMeta(t);
           const borderAccent = isSevk ? 'border-l-[#E32619]' : 'border-l-[#004A9F]';
           const statusBadge = isSevk
             ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-50 text-[#E32619] border border-red-200 shrink-0">Sevk Edildi</span>`
             : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-[#004A9F] border border-blue-200 shrink-0">Depoda</span>`;
 
-          const tfBlock = isSevk
+          const typePill = doc.type === 'FATURA'
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-purple-50 text-purple-800 border border-purple-200 uppercase">Fatura</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-black bg-red-50 text-[#E32619] border border-red-200 uppercase">TF</span>`;
+
+          const docBlock = isSevk
             ? `<div class="mt-2.5 flex flex-wrap items-center gap-2">
-                <span class="text-xs font-black text-[#E32619]">${escapeHtml(t.dosyaNo)}</span>
+                ${typePill}
+                <span class="text-xs font-black font-mono text-slate-900 break-all">${escapeHtml(doc.fullNo)}</span>
                 <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(t.parcaBilgisi)}</span>
               </div>`
             : '';
@@ -1046,7 +1286,7 @@
                 </div>
                 ${statusBadge}
               </div>
-              ${tfBlock}
+              ${docBlock}
               ${t.not ? `<p class="mt-2 text-xs text-slate-600">Not: ${escapeHtml(t.not)}</p>` : ''}
               <div class="mt-2.5 pt-2 border-t border-dashed border-slate-200 flex items-center justify-between text-[11px] text-slate-500 font-medium">
                 <span>İşlem: <strong class="text-slate-700">${escapeHtml(t.ekleyen)}</strong></span>
@@ -1059,24 +1299,28 @@
       }
     }
 
-    function renderTfGrouped(list, isGuest) {
-      const container = document.getElementById('tf-grouped-view');
-      const sevkList = list.filter((t) => t.durum === 'Sevk Edildi' && t.dosyaNo);
+    function renderDocGrouped(list, isGuest) {
+      const container = document.getElementById('doc-grouped-view');
+      const sevkList = list.filter((t) => t.durum === 'Sevk Edildi');
 
       if (sevkList.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm font-medium border border-slate-200">TF dosya numarasına sahip sevk kaydı bulunamadı.</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 text-sm font-medium border border-slate-200">Belge numarasına sahip sevk kaydı bulunamadı.</div>`;
         return;
       }
 
       const groups = {};
       sevkList.forEach((t) => {
-        if (!groups[t.dosyaNo]) groups[t.dosyaNo] = [];
-        groups[t.dosyaNo].push(t);
+        const doc = resolveDocMeta(t);
+        const key = doc.fullNo || 'Belgesiz';
+        if (!groups[key]) groups[key] = { meta: doc, items: [] };
+        groups[key].items.push(t);
       });
 
-      container.innerHTML = Object.keys(groups).sort().map((tfNo) => {
-        const items = groups[tfNo].sort((a, b) => (a.parcaNo || 0) - (b.parcaNo || 0));
+      container.innerHTML = Object.keys(groups).sort().map((docKey) => {
+        const group = groups[docKey];
+        const items = group.items.sort((a, b) => (a.parcaNo || 0) - (b.parcaNo || 0));
         const maxPiece = items.reduce((m, x) => Math.max(m, Number(x.parcaNo) || 0), 0);
+        const isFatura = group.meta.type === 'FATURA';
 
         const rowsHtml = items.map((t) => `
           <div class="p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 last:border-b-0">
@@ -1091,13 +1335,16 @@
         `).join('');
 
         return `
-          <div class="bg-white rounded-2xl border border-red-200 shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-5 py-3 bg-red-50 border-b border-red-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl border ${isFatura ? 'border-purple-200' : 'border-red-200'} shadow-sm overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 ${isFatura ? 'bg-purple-50 border-purple-200' : 'bg-red-50 border-red-200'} border-b flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm sm:text-base font-black text-[#E32619]">${escapeHtml(tfNo)}</span>
-                <span class="text-xs font-semibold text-red-900">(${items.length} parça sevk edildi • Sıradaki: ${maxPiece + 1}. Parça)</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${isFatura ? 'bg-purple-700 text-white' : 'bg-[#E32619] text-white'}">
+                  ${isFatura ? 'Fatura No' : 'TF No'}
+                </span>
+                <span class="text-sm sm:text-base font-black font-mono text-slate-900 break-all">${escapeHtml(docKey)}</span>
+                <span class="text-xs font-semibold text-slate-700">(${items.length} parça sevk edildi • Sıradaki: ${maxPiece + 1}. Parça)</span>
               </div>
-              ${!isGuest ? `<button type="button" onclick="openAddPieceToTf('${escapeHtml(tfNo)}')" class="px-3 py-1.5 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold transition">+ Bu Dosyaya Parça Ekle</button>` : ''}
+              ${!isGuest ? `<button type="button" onclick="openAddPieceToDoc('${escapeHtml(group.meta.type)}', '${escapeHtml(group.meta.seri)}', '${escapeHtml(group.meta.sayi)}')" class="px-3 py-1.5 rounded-xl bg-[#E32619] hover:bg-[#B91C12] text-white text-xs font-bold transition">+ Bu Belgeye Parça Ekle</button>` : ''}
             </div>
             <div>${rowsHtml}</div>
           </div>
@@ -1105,34 +1352,89 @@
       }).join('');
     }
 
-    // Lastik Modalı & Parça Sırası Akıllı Hesaplama
-    function normalizeTf(raw) {
-      const digits = String(raw || '').replace(/\D/g, '');
-      if (!digits) return '';
-      return 'TF - ' + digits.slice(-9).padStart(9, '0');
+    // =========================================================================
+    // SEVK BELGE TÜRÜ SEÇİMİ (TF NO vs FATURA NO) & AKILLI PARÇA ÖNERİSİ
+    // =========================================================================
+    function setModalDocType(type) {
+      state.activeDocType = type === 'FATURA' ? 'FATURA' : 'TF';
+      const isFatura = state.activeDocType === 'FATURA';
+
+      const btnTf = document.getElementById('btn-doc-type-tf');
+      const btnFat = document.getElementById('btn-doc-type-fatura');
+
+      btnTf.className = !isFatura
+        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E32619] text-white shadow-xs transition'
+        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 hover:bg-white/60 transition';
+
+      btnFat.className = isFatura
+        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E32619] text-white shadow-xs transition'
+        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 hover:bg-white/60 transition';
+
+      document.getElementById('tf-input-group').classList.toggle('hidden', isFatura);
+      document.getElementById('fatura-input-group').classList.toggle('hidden', !isFatura);
+
+      handleDocLiveCheck();
+    }
+
+    document.getElementById('btn-doc-type-tf').addEventListener('click', () => setModalDocType('TF'));
+    document.getElementById('btn-doc-type-fatura').addEventListener('click', () => setModalDocType('FATURA'));
+
+    function buildFormattedDocumentFromInputs() {
+      if (state.activeDocType === 'FATURA') {
+        const seri = document.getElementById('tire-fatura-seri').value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 3);
+        const sayi = document.getElementById('tire-fatura-sayi').value.replace(/\D/g, '').slice(0, 20);
+        return {
+          belgeTuru: 'FATURA',
+          faturaSeri: seri,
+          faturaSayi: sayi,
+          tfSayi: '',
+          dosyaNo: seri && sayi ? `${seri} - ${sayi}` : ''
+        };
+      } else {
+        const sayi = document.getElementById('tire-tf').value.replace(/\D/g, '').slice(0, 20);
+        return {
+          belgeTuru: 'TF',
+          faturaSeri: '',
+          faturaSayi: '',
+          tfSayi: sayi,
+          dosyaNo: sayi ? `TF - ${sayi}` : ''
+        };
+      }
     }
 
     function updateDispatchVisibility() {
       const isSevk = document.getElementById('tire-durum').value === 'Sevk Edildi';
       document.getElementById('dispatch-section').classList.toggle('hidden', !isSevk);
-      if (isSevk) handleTfLiveCheck();
+      if (isSevk) handleDocLiveCheck();
     }
 
-    function handleTfLiveCheck() {
+    function handleDocLiveCheck() {
+      // TF input temizleme ve sayaç
       const tfInput = document.getElementById('tire-tf');
-      tfInput.value = tfInput.value.replace(/\D/g, '').slice(0, 9);
-      const hintBox = document.getElementById('tf-smart-hint');
+      tfInput.value = tfInput.value.replace(/\D/g, '').slice(0, 20);
+      document.getElementById('tf-digit-counter').textContent = `${tfInput.value.length} / 20 hane`;
 
-      if (!tfInput.value) {
+      // Fatura input temizleme ve sayaç
+      const fatSeriInput = document.getElementById('tire-fatura-seri');
+      const fatSayiInput = document.getElementById('tire-fatura-sayi');
+      fatSeriInput.value = fatSeriInput.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 3);
+      fatSayiInput.value = fatSayiInput.value.replace(/\D/g, '').slice(0, 20);
+      document.getElementById('fatura-digit-counter').textContent = `${fatSayiInput.value.length} / 20 hane`;
+
+      const hintBox = document.getElementById('doc-smart-hint');
+      const currentDoc = buildFormattedDocumentFromInputs();
+
+      if (!currentDoc.dosyaNo) {
         hintBox.classList.add('hidden');
         return;
       }
 
-      const formattedTf = normalizeTf(tfInput.value);
       const editId = document.getElementById('tire-id').value;
-      const existing = state.tires.filter(
-        (t) => t.durum === 'Sevk Edildi' && t.dosyaNo === formattedTf && t.id !== editId
-      );
+      const existing = state.tires.filter((t) => {
+        if (t.durum !== 'Sevk Edildi' || t.id === editId) return false;
+        const meta = resolveDocMeta(t);
+        return meta.fullNo === currentDoc.dosyaNo;
+      });
 
       if (existing.length > 0) {
         const sorted = existing.slice().sort((a, b) => (Number(a.parcaNo) || 0) - (Number(b.parcaNo) || 0));
@@ -1140,14 +1442,14 @@
         const maxPiece = sorted.reduce((m, x) => Math.max(m, Number(x.parcaNo) || 0), 0);
         const nextPiece = maxPiece + 1;
 
-        hintBox.innerHTML = `<strong>${escapeHtml(formattedTf)}</strong> dosyasından daha önce sevk edilenler: <strong>${escapeHtml(prevList)}</strong>. Sıradaki parça otomatik olarak <strong>${nextPiece}. Parça</strong> önerildi.`;
+        hintBox.innerHTML = `<strong>${escapeHtml(currentDoc.dosyaNo)}</strong> belgesinden daha önce sevk edilenler: <strong>${escapeHtml(prevList)}</strong>. Sıradaki parça otomatik olarak <strong>${nextPiece}. Parça</strong> önerildi.`;
         hintBox.classList.remove('hidden');
 
         if (!editId || !document.getElementById('tire-parca-no').value) {
           document.getElementById('tire-parca-no').value = nextPiece;
         }
       } else {
-        hintBox.innerHTML = `<strong>${escapeHtml(formattedTf)}</strong> dosyası için ilk sevk kaydı (<strong>1. Parça</strong>).`;
+        hintBox.innerHTML = `<strong>${escapeHtml(currentDoc.dosyaNo)}</strong> belgesi için ilk sevk kaydı (<strong>1. Parça</strong>).`;
         hintBox.classList.remove('hidden');
         if (!document.getElementById('tire-parca-no').value) {
           document.getElementById('tire-parca-no').value = 1;
@@ -1156,17 +1458,17 @@
     }
 
     document.getElementById('tire-durum').addEventListener('change', updateDispatchVisibility);
-    document.getElementById('tire-tf').addEventListener('input', handleTfLiveCheck);
-    document.getElementById('tire-tf').addEventListener('blur', function () {
-      if (this.value) this.value = this.value.replace(/\D/g, '').padStart(9, '0');
-    });
+    document.getElementById('tire-tf').addEventListener('input', handleDocLiveCheck);
+    document.getElementById('tire-fatura-seri').addEventListener('input', handleDocLiveCheck);
+    document.getElementById('tire-fatura-sayi').addEventListener('input', handleDocLiveCheck);
 
     window.openTireModal = function (editId = null) {
       if (state.user && state.user.role === 'guest') return;
       const form = document.getElementById('tire-form');
       form.reset();
       document.getElementById('tire-id').value = '';
-      document.getElementById('tf-smart-hint').classList.add('hidden');
+      document.getElementById('doc-smart-hint').classList.add('hidden');
+      setModalDocType('TF');
 
       if (editId) {
         const t = state.tires.find((x) => x.id === editId);
@@ -1180,7 +1482,14 @@
         document.getElementById('tire-not').value = t.not || '';
 
         if (t.durum === 'Sevk Edildi') {
-          document.getElementById('tire-tf').value = String(t.dosyaNo || '').replace(/\D/g, '');
+          const meta = resolveDocMeta(t);
+          setModalDocType(meta.type);
+          if (meta.type === 'FATURA') {
+            document.getElementById('tire-fatura-seri').value = meta.seri;
+            document.getElementById('tire-fatura-sayi').value = meta.sayi;
+          } else {
+            document.getElementById('tire-tf').value = meta.sayi;
+          }
           document.getElementById('tire-parca-no').value = t.parcaNo || 1;
           const mTot = String(t.parcaBilgisi || '').match(/\/\s*(\d+)/);
           if (mTot) document.getElementById('tire-parca-total').value = mTot[1];
@@ -1196,19 +1505,24 @@
 
     window.openDispatchForTire = function (tireId) {
       openTireModal(tireId);
-      document.getElementById('tire-modal-title').textContent = 'Lastiği Sevk Et (TF Dosya Girişi)';
+      document.getElementById('tire-modal-title').textContent = 'Lastiği Sevk Et (TF / Fatura No Girişi)';
       document.getElementById('tire-durum').value = 'Sevk Edildi';
       updateDispatchVisibility();
       setTimeout(() => document.getElementById('tire-tf').focus(), 80);
     };
 
-    window.openAddPieceToTf = function (tfNo) {
+    window.openAddPieceToDoc = function (docType, seri, sayi) {
       openTireModal();
-      document.getElementById('tire-modal-title').textContent = `${tfNo} — Yeni Parça Sevk Kaydı`;
+      document.getElementById('tire-modal-title').textContent = 'Aynı Belgeye Yeni Parça Sevk Kaydı';
       document.getElementById('tire-durum').value = 'Sevk Edildi';
+      setModalDocType(docType);
+      if (docType === 'FATURA') {
+        document.getElementById('tire-fatura-seri').value = seri;
+        document.getElementById('tire-fatura-sayi').value = sayi;
+      } else {
+        document.getElementById('tire-tf').value = sayi;
+      }
       updateDispatchVisibility();
-      document.getElementById('tire-tf').value = String(tfNo).replace(/\D/g, '');
-      handleTfLiveCheck();
     };
 
     function closeTireModal() {
@@ -1231,16 +1545,38 @@
       const durum = document.getElementById('tire-durum').value;
       const notText = document.getElementById('tire-not').value.trim();
 
+      let belgeTuru = '';
+      let faturaSeri = '';
+      let faturaSayi = '';
+      let tfSayi = '';
       let dosyaNo = '';
       let parcaNo = 0;
       let parcaBilgisi = '';
 
       if (durum === 'Sevk Edildi') {
-        dosyaNo = normalizeTf(document.getElementById('tire-tf').value);
-        if (!dosyaNo) {
-          showToast('Sevk edilen kayıtlar için TF dosya numarası zorunludur.', 'error');
-          return;
+        const doc = buildFormattedDocumentFromInputs();
+        belgeTuru = doc.belgeTuru;
+        faturaSeri = doc.faturaSeri;
+        faturaSayi = doc.faturaSayi;
+        tfSayi = doc.tfSayi;
+        dosyaNo = doc.dosyaNo;
+
+        if (belgeTuru === 'TF') {
+          if (!tfSayi) {
+            showToast('TF numarası için en az 1, en fazla 20 haneli sayı girmelisiniz.', 'error');
+            return;
+          }
+        } else {
+          if (faturaSeri.length !== 3) {
+            showToast('Fatura No başlangıcı için 3 haneli seri kodu (örn: 3CJ veya 5HB) girmelisiniz.', 'error');
+            return;
+          }
+          if (!faturaSayi) {
+            showToast('Fatura numarası için en az 1, en fazla 20 haneli sayı girmelisiniz.', 'error');
+            return;
+          }
         }
+
         parcaNo = parseInt(document.getElementById('tire-parca-no').value, 10);
         if (!parcaNo || parcaNo < 1) {
           showToast('Geçerli bir parça sırası (örn: 1, 2, 3) girmelisiniz.', 'error');
@@ -1257,6 +1593,10 @@
         model,
         olcu,
         durum,
+        belgeTuru,
+        faturaSeri,
+        faturaSayi,
+        tfSayi,
         dosyaNo,
         parcaNo,
         parcaBilgisi,
@@ -1272,12 +1612,15 @@
 
       try {
         await fbPut(`/tires/${id}`, record);
-        const logType = editId ? (durum === 'Sevk Edildi' ? 'SEVK / GÜNCELLEME' : 'DÜZENLEME') : (durum === 'Sevk Edildi' ? 'YENİ SEVK' : 'YENİ DEPO KAYDI');
-        const logDetail = `${marka} ${model} (${olcu}) -> ${durum}${dosyaNo ? ` [${dosyaNo} | ${parcaBilgisi}]` : ''}`;
+        const docLabel = belgeTuru === 'FATURA' ? 'Fatura No' : 'TF No';
+        const logType = editId
+          ? (durum === 'Sevk Edildi' ? 'SEVK / GÜNCELLEME' : 'DÜZENLEME')
+          : (durum === 'Sevk Edildi' ? 'YENİ SEVK' : 'YENİ DEPO KAYDI');
+        const logDetail = `${marka} ${model} (${olcu}) -> ${durum}${dosyaNo ? ` [${docLabel}: ${dosyaNo} | ${parcaBilgisi}]` : ''}`;
         await writeAuditLog(state.user.username, logType, logDetail);
 
         closeTireModal();
-        await syncAllData(false, false);
+        if (!rtdb) await syncAllData(false);
         showToast('Kayıt canlı veritabanına kaydedildi.');
       } catch (err) {
         showToast(err.message || 'Kayıt sırasında hata oluştu.', 'error');
@@ -1303,7 +1646,7 @@
       try {
         await fbDelete(`/tires/${tireId}`);
         await writeAuditLog(state.user.username, 'SİLME', `${t.marka} ${t.model} (${t.olcu}) kaydı silindi.`);
-        await syncAllData(false, false);
+        if (!rtdb) await syncAllData(false);
         showToast('Kayıt silindi.');
       } catch (err) {
         showToast('Silme işlemi başarısız oldu.', 'error');
@@ -1313,7 +1656,7 @@
     };
 
     // =========================================================================
-    // KULLANICI YÖNETİMİ (SADECE LEVENT / ROOT ADMIN)
+    // KULLANICI YÖNETİMİ & İŞLEM GEÇMİŞİ (SADECE LEVENT / ROOT ADMIN)
     // =========================================================================
     function renderAdminPanel() {
       const uBody = document.getElementById('admin-users-tbody');
@@ -1384,7 +1727,7 @@
         });
         await writeAuditLog(state.user.username, 'KULLANICI EKLEME', `${uname} (${urole}) hesabı oluşturuldu.`);
         document.getElementById('add-user-form').reset();
-        await syncAllData(false, false);
+        if (!rtdb) await syncAllData(false);
         showToast(`${uname} kullanıcısı tanımlandı.`);
       } catch (err) {
         showToast('Kullanıcı eklenemedi.', 'error');
@@ -1414,7 +1757,7 @@
         const passwordHash = await sha256Hex(salt + newPass);
         await fbPatch(`/users/${userKey}`, { salt, passwordHash });
         await writeAuditLog(state.user.username, 'ŞİFRE GÜNCELLEME', `${username} kullanıcısının şifresi değiştirildi.`);
-        await syncAllData(false, false);
+        if (!rtdb) await syncAllData(false);
         showToast(`${username} şifresi güncellendi.`);
       } catch (err) {
         showToast('Şifre güncellenemedi.', 'error');
@@ -1436,7 +1779,7 @@
       try {
         await fbDelete(`/users/${userKey}`);
         await writeAuditLog(state.user.username, 'KULLANICI SİLME', `${username} hesabı silindi.`);
-        await syncAllData(false, false);
+        if (!rtdb) await syncAllData(false);
         showToast(`${username} silindi.`);
       } catch (err) {
         showToast('Kullanıcı silinemedi.', 'error');
@@ -1446,17 +1789,8 @@
     };
 
     // =========================================================================
-    // TEK TIKLA GERÇEK EXCEL (.XLSX) OLUŞTURUCU (OpenXML + CRC32 + ZIP)
+    // TEK TIKLA EXCEL (.XLSX) DIŞA AKTARIM (SheetJS + Otomatik Filtre)
     // =========================================================================
-    function parseTireSize(olcu) {
-      const s = String(olcu || '').toUpperCase().trim();
-      const m = s.match(/(\d{3})\s*\/\s*(\d{2,3})\s*[R\-]?\s*(\d{2}(?:\.\d)?)/);
-      if (m) {
-        return { width: m[1], aspect: m[2], rim: 'R' + m[3] };
-      }
-      return { width: '', aspect: '', rim: '' };
-    }
-
     function exportToExcel() {
       const list = getFilteredTires();
       if (!list.length) {
@@ -1464,255 +1798,84 @@
         return;
       }
 
+      if (!window.XLSX) {
+        showToast('Excel kütüphanesi yüklenemedi, lütfen internet bağlantınızı kontrol edin.', 'error');
+        return;
+      }
+
       const headers = [
-        'Kayıt ID', 'Durum', 'TF Dosya No', 'Parça Bilgisi',
-        'Lastik Marka', 'Lastik Adı (Model)', 'Lastik Tam Adı',
-        'Lastik Ebatları (Ölçü)', 'Taban Genişliği', 'Kesit Oranı', 'Jant Çapı',
-        'Açıklama / Not', 'İşlemi Yapan', 'Kayıt / Sevk Tarihi'
+        'Marka',
+        'Model',
+        'Ölçü',
+        'Durum',
+        'Belge Türü',
+        'Belge / Dosya No',
+        'Parça Bilgisi',
+        'Not',
+        'İşlemi Yapan',
+        'Tarih'
       ];
 
-      const rows = [headers];
+      const sheetData = [headers];
       list.forEach((t) => {
-        const parsed = parseTireSize(t.olcu);
-        rows.push([
-          t.id,
-          t.durum,
-          t.dosyaNo || '-',
-          t.parcaBilgisi || '-',
-          t.marka,
-          t.model,
-          `${t.marka} ${t.model}`,
-          t.olcu,
-          parsed.width,
-          parsed.aspect,
-          parsed.rim,
+        const doc = resolveDocMeta(t);
+        sheetData.push([
+          t.marka || '',
+          t.model || '',
+          t.olcu || '',
+          t.durum || '',
+          t.durum === 'Sevk Edildi' ? doc.typeLabel : '-',
+          t.durum === 'Sevk Edildi' ? (doc.fullNo || '-') : '-',
+          t.durum === 'Sevk Edildi' ? (t.parcaBilgisi || '-') : '-',
           t.not || '',
-          t.ekleyen,
-          t.tarih
+          t.ekleyen || '',
+          t.tarih || ''
         ]);
       });
 
-      const blob = buildXlsxBlob(rows, 'Lastik_Listesi');
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(sheetData);
+
+      // Otomatik Filtre ve Sütun Genişlikleri
+      const lastColLetter = XLSX.utils.encode_col(headers.length - 1);
+      ws['!autofilter'] = { ref: `A1:${lastColLetter}${sheetData.length}` };
+      ws['!cols'] = [
+        { wch: 16 }, // Marka
+        { wch: 24 }, // Model
+        { wch: 18 }, // Ölçü
+        { wch: 15 }, // Durum
+        { wch: 14 }, // Belge Türü
+        { wch: 28 }, // Belge / Dosya No
+        { wch: 16 }, // Parça Bilgisi
+        { wch: 28 }, // Not
+        { wch: 16 }, // İşlemi Yapan
+        { wch: 18 }  // Tarih
+      ];
+
+      // Başlık satırı kalın stil desteği
+      for (let c = 0; c < headers.length; c++) {
+        const cellAddr = XLSX.utils.encode_cell({ r: 0, c });
+        if (ws[cellAddr]) {
+          ws[cellAddr].s = { font: { bold: true } };
+        }
+      }
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Lastik_Envanteri');
+
       const d = new Date();
       const pad = (n) => String(n).padStart(2, '0');
       const filename = `SuratKargo_Esenyurt_Lastik_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      XLSX.writeFile(wb, filename);
       showToast('Excel (.xlsx) raporu indirildi.');
     }
 
     document.getElementById('btn-export-excel').addEventListener('click', exportToExcel);
 
-    function xmlEsc(v) {
-      return String(v == null ? '' : v)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function colLetter(idx) {
-      let s = '';
-      idx += 1;
-      while (idx > 0) {
-        const mod = (idx - 1) % 26;
-        s = String.fromCharCode(65 + mod) + s;
-        idx = Math.floor((idx - mod) / 26);
-      }
-      return s;
-    }
-
-    function buildXlsxBlob(rows, sheetName) {
-      const lastCol = colLetter(rows[0].length - 1);
-      const lastRow = rows.length;
-
-      let sheetRowsXml = '';
-      rows.forEach((r, rIdx) => {
-        const rowNum = rIdx + 1;
-        const styleAttr = rIdx === 0 ? ' s="1"' : '';
-        let cells = '';
-        r.forEach((val, cIdx) => {
-          const ref = colLetter(cIdx) + rowNum;
-          cells += `<c r="${ref}" t="inlineStr"${styleAttr}><is><t>${xmlEsc(val)}</t></is></c>`;
-        });
-        sheetRowsXml += `<row r="${rowNum}">${cells}</row>`;
-      });
-
-      const contentTypes =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-          '<Default Extension="xml" ContentType="application/xml"/>' +
-          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
-          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
-          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
-        '</Types>';
-
-      const rels =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
-        '</Relationships>';
-
-      const workbook =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-          `<sheets><sheet name="${xmlEsc(sheetName)}" sheetId="1" r:id="rId1"/></sheets>` +
-        '</workbook>';
-
-      const wbRels =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
-        '</Relationships>';
-
-      const styles =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-          '<fonts count="2">' +
-            '<font><sz val="11"/><name val="Calibri"/></font>' +
-            '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
-          '</fonts>' +
-          '<fills count="3">' +
-            '<fill><patternFill patternType="none"/></fill>' +
-            '<fill><patternFill patternType="gray125"/></fill>' +
-            '<fill><patternFill patternType="solid"><fgColor rgb="FF004A9F"/></patternFill></fill>' +
-          '</fills>' +
-          '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
-          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-          '<cellXfs count="2">' +
-            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-            '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
-          '</cellXfs>' +
-        '</styleSheet>';
-
-      const sheet1 =
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-          '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
-          '<cols>' +
-            '<col min="1" max="1" width="22" customWidth="1"/>' +
-            '<col min="2" max="2" width="15" customWidth="1"/>' +
-            '<col min="3" max="3" width="18" customWidth="1"/>' +
-            '<col min="4" max="4" width="16" customWidth="1"/>' +
-            '<col min="5" max="5" width="16" customWidth="1"/>' +
-            '<col min="6" max="6" width="24" customWidth="1"/>' +
-            '<col min="7" max="7" width="32" customWidth="1"/>' +
-            '<col min="8" max="8" width="18" customWidth="1"/>' +
-            '<col min="9" max="11" width="14" customWidth="1"/>' +
-            '<col min="12" max="12" width="26" customWidth="1"/>' +
-            '<col min="13" max="14" width="18" customWidth="1"/>' +
-          '</cols>' +
-          `<sheetData>${sheetRowsXml}</sheetData>` +
-          `<autoFilter ref="A1:${lastCol}${lastRow}"/>` +
-        '</worksheet>';
-
-      const files = [
-        { name: '[Content_Types].xml', data: contentTypes },
-        { name: '_rels/.rels', data: rels },
-        { name: 'xl/workbook.xml', data: workbook },
-        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
-        { name: 'xl/styles.xml', data: styles },
-        { name: 'xl/worksheets/sheet1.xml', data: sheet1 }
-      ];
-
-      return createZipBlob(files);
-    }
-
-    function crc32(bytes) {
-      let crc = -1;
-      for (let i = 0; i < bytes.length; i++) {
-        crc ^= bytes[i];
-        for (let j = 0; j < 8; j++) {
-          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
-        }
-      }
-      return (crc ^ -1) >>> 0;
-    }
-
-    function createZipBlob(files) {
-      const enc = new TextEncoder();
-      const parts = [];
-      const central = [];
-      let offset = 0;
-
-      files.forEach((f) => {
-        const nameBytes = enc.encode(f.name);
-        const dataBytes = enc.encode(f.data);
-        const crc = crc32(dataBytes);
-
-        const localHeader = new Uint8Array(30 + nameBytes.length);
-        const lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, dataBytes.length, true);
-        lv.setUint32(22, dataBytes.length, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        localHeader.set(nameBytes, 30);
-
-        parts.push(localHeader, dataBytes);
-
-        const cHeader = new Uint8Array(46 + nameBytes.length);
-        const cv = new DataView(cHeader.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, dataBytes.length, true);
-        cv.setUint32(24, dataBytes.length, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        cHeader.set(nameBytes, 46);
-        central.push(cHeader);
-
-        offset += localHeader.length + dataBytes.length;
-      });
-
-      const centralSize = central.reduce((s, b) => s + b.length, 0);
-      const eocd = new Uint8Array(22);
-      const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, files.length, true);
-      ev.setUint16(10, files.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob([...parts, ...central, eocd], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-      });
-    }
-
-    // Uygulama Başlatma
+    // Uygulama Başlatma ve Kayıtlı Oturum Kontrolü
     window.addEventListener('DOMContentLoaded', async () => {
       await ensureDefaultAccounts();
       try {
-        const saved = sessionStorage.getItem('surat_esenyurt_session');
+        const saved = localStorage.getItem('surat_esenyurt_session') || sessionStorage.getItem('surat_esenyurt_session');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.username && parsed.role) {
@@ -1720,7 +1883,7 @@
           }
         }
       } catch (e) {
-        console.warn(e);
+        console.warn('Oturum geri yükleme hatası:', e);
       }
     });
   </script>
