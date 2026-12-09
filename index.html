@@ -2,7 +2,9 @@
 <html lang="tr" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Sürat Kargo Esenyurt Aktarma Merkezi iç lastik takip ve sevk sistemi." />
   <meta name="theme-color" content="#002D72" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -160,7 +162,7 @@
               type="text"
               autocomplete="username"
               required
-              placeholder="Kullanıcı adınızı girin"
+              placeholder="Kullanıcı adı veya e-posta"
               class="w-full px-3.5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#002D72] focus:ring-4 focus:ring-blue-500/10 transition"
             />
           </div>
@@ -196,7 +198,7 @@
         </form>
 
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-          <span>SHA-256 Şifreli Oturum</span>
+          <span>Firebase Güvenli Giriş</span>
           <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             Sistem Hazır
@@ -620,6 +622,10 @@
                 <input id="admin-new-username" type="text" required minlength="3" placeholder="Örn: AhmetYilmaz" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
               </div>
               <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-posta (isteğe bağlı)</label>
+                <input id="admin-new-email" type="email" placeholder="Şifre sıfırlama için gerçek e-posta" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Atanacak Birim Adı *</label>
                 <input id="admin-new-birim" list="birim-options" type="text" required placeholder="Örn: Avrupa Hat Operasyon" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
               </div>
@@ -856,7 +862,7 @@
       <h3 id="dialog-title" class="text-base font-extrabold text-slate-900 dark:text-white">Onay</h3>
       <p id="dialog-message" class="text-sm text-slate-600 dark:text-slate-300 mt-1.5"></p>
       <div id="dialog-input-wrap" class="hidden mt-3 space-y-2.5">
-        <input id="dialog-input" type="password" placeholder="Yeni şifre (en az 6 karakter)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        <input id="dialog-input" type="password" placeholder="Doldurursanız şifre sıfırlama e-postası gönderilir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         <input id="dialog-input-birim" list="birim-options" type="text" placeholder="Atanacak birim adı" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         <select id="dialog-input-role" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
           <option value="operator">Operatör</option>
@@ -876,6 +882,16 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      createUserWithEmailAndPassword,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
       getDatabase,
       ref,
       get,
@@ -893,17 +909,28 @@
     // 1. FIREBASE YAPILANDIRMASI (Yalnızca Realtime Database - apiKey Gerekmez)
     // =========================================================================
     const firebaseConfig = {
-      databaseURL: "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app"
+      apiKey: "AIzaSyB-ApfByg9WpftujiWvVkQxpV1AGIJotT8",
+      authDomain: "lastik-b947e.firebaseapp.com",
+      databaseURL: "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "lastik-b947e",
+      storageBucket: "lastik-b947e.firebasestorage.app",
+      messagingSenderId: "123951350382",
+      appId: "1:123951350382:web:a167749d29fe14b24fdc7f"
     };
 
-    const ROOT_KEY = "admin";
+    // Ana yönetici hesabının Firebase UID değeri (gizli değildir; yetki kuralı Firebase Rules'ta kontrol edilir)
+    const ROOT_UID = "lFphC5Iku2dWLS7WYQOXyU5LUBv2";
+    const ROOT_KEY = ROOT_UID;
     const ROOT_USERNAME = "Admin";
-    const ROOT_PASS = "a975d67694dA8+";
     const ROOT_UNIT = "Esenyurt Aktarma Merkezi";
-    const PASSWORD_SALT = "SK_ESENYURT_2026_V4_SALT_#9182";
+    const LOGIN_EMAIL_DOMAIN = "lastik.sistem";
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
+    // Kullanıcı eklerken yönetici oturumu kapanmasın diye ikinci (yardımcı) uygulama
+    const secondaryApp = initializeApp(firebaseConfig, 'secondary');
+    const secondaryAuth = getAuth(secondaryApp);
 
     // Uygulama Oturum Durumu (Çıkışta Tamamen Sıfırlanır)
     let currentUser = null; // { key, username, role, unit }
@@ -945,13 +972,36 @@
         .replace(/[^a-z0-9._-]/g, '');
     }
 
-    async function hashPasswordSalted(plainPassword) {
-      const data = new TextEncoder().encode(`${PASSWORD_SALT}:${String(plainPassword)}`);
-      const digest = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(digest))
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('');
+    function toLoginEmail(raw) {
+      const v = String(raw || '').trim();
+      if (v.includes('@')) return v.toLowerCase();
+      return `${normalizeUserKey(v)}@${LOGIN_EMAIL_DOMAIN}`;
     }
+
+    // Satır içi onclick yerine güvenli veri öznitelikleri (XSS koruması)
+    function callAttr(fnName, ...args) {
+      return `data-call="${escapeHtml(fnName)}" data-args="${escapeHtml(JSON.stringify(args))}"`;
+    }
+    const ALLOWED_CALLS = new Set([
+      'confirmDeleteTire', 'openDispatchForTire', 'openTireModal', 'printSingleBarcode',
+      'filterByUnitAndGoInventory', 'toggleBarcodeSelection', 'markMessageRead',
+      'deleteInboxMessage', 'adminEditUser', 'adminDeleteUser'
+    ]);
+    function handleDataCall(el) {
+      const name = el.getAttribute('data-call');
+      if (!ALLOWED_CALLS.has(name) || typeof window[name] !== 'function') return;
+      let args = [];
+      try { args = JSON.parse(el.getAttribute('data-args') || '[]'); } catch (e) { args = []; }
+      window[name](...args);
+    }
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('button[data-call]');
+      if (el) handleDataCall(el);
+    });
+    document.addEventListener('change', (e) => {
+      const el = e.target.closest('input[data-call]');
+      if (el) handleDataCall(el);
+    });
 
     // =========================================================================
     // 3. SAF JAVASCRIPT CODE 128B SVG BARKOD ÜRETİCİ (BEYAZ ZEMİN GARANTİLİ)
@@ -1136,7 +1186,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function safeStr(val, fallback = '') {
@@ -1302,6 +1353,7 @@
 
     function executeLogout(noticeText = '') {
       clearAllSessionData();
+      signOut(auth).catch(() => {});
       switchTab('inventory');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('login-screen').classList.remove('hidden');
@@ -1351,36 +1403,6 @@
     // =========================================================================
     // 7. KULLANICI GİRİŞİ & ROOT BAŞLATMA (REALTIME DATABASE /users)
     // =========================================================================
-    async function ensureRootUserExists() {
-      const rootRef = ref(db, `users/${ROOT_KEY}`);
-      const snap = await get(rootRef);
-      const expectedHash = await hashPasswordSalted(ROOT_PASS);
-
-      if (!snap.exists()) {
-        await set(rootRef, {
-          key: ROOT_KEY,
-          username: ROOT_USERNAME,
-          passwordHash: expectedHash,
-          role: 'root',
-          unit: ROOT_UNIT,
-          active: true,
-          createdAt: formatNowTR()
-        });
-      } else {
-        const val = snap.val() || {};
-        if (val.role !== 'root' || val.username !== ROOT_USERNAME || val.passwordHash !== expectedHash) {
-          await update(rootRef, {
-            key: ROOT_KEY,
-            username: ROOT_USERNAME,
-            passwordHash: expectedHash,
-            role: 'root',
-            unit: val.unit || ROOT_UNIT,
-            active: true
-          });
-        }
-      }
-    }
-
     async function writeAuditLog(action, detail) {
       if (!currentUser) return;
       try {
@@ -1426,50 +1448,52 @@
       submitBtn.disabled = true;
 
       try {
-        await ensureRootUserExists();
-
-        const usersSnap = await get(ref(db, 'users'));
-        const allUsers = usersSnap.val() || {};
-        const normInput = normalizeUserKey(rawUsername);
-
-        let matchedEntry = null;
-        for (const [key, u] of Object.entries(allUsers)) {
-          if (!u || typeof u !== 'object') continue;
-          const uNameNorm = normalizeUserKey(u.username || key);
-          if (key === normInput || uNameNorm === normInput) {
-            matchedEntry = { key, ...u };
-            break;
+        let cred;
+        try {
+          cred = await signInWithEmailAndPassword(auth, toLoginEmail(rawUsername), passwordInput);
+        } catch (authErr) {
+          const code = authErr && authErr.code ? authErr.code : '';
+          if (code === 'auth/too-many-requests') {
+            throw new Error('Çok fazla hatalı deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.');
           }
-        }
-
-        if (!matchedEntry || matchedEntry.active === false) {
+          if (code === 'auth/network-request-failed') {
+            throw new Error('Bağlantı hatası. İnternet bağlantınızı kontrol edin.');
+          }
           throw new Error('Kullanıcı adı veya şifre hatalı.');
         }
 
-        const inputHash = await hashPasswordSalted(passwordInput);
-        const isHashValid = matchedEntry.passwordHash && matchedEntry.passwordHash === inputHash;
-        const isLegacyPlainValid = !matchedEntry.passwordHash && matchedEntry.password && matchedEntry.password === passwordInput;
+        const uid = cred.user.uid;
+        const profileRef = ref(db, `users/${uid}`);
+        let profileSnap = await get(profileRef);
 
-        if (!isHashValid && !isLegacyPlainValid) {
-          throw new Error('Kullanıcı adı veya şifre hatalı.');
-        }
-
-        // Eski düz metin şifre varsa otomatik tuzlanmış SHA-256'ya yükselt
-        if (isLegacyPlainValid) {
-          await update(ref(db, `users/${matchedEntry.key}`), {
-            passwordHash: inputHash,
-            password: null
+        // Ana yönetici ilk girişinde profilini otomatik oluşturur (yalnızca ROOT_UID için kurallar izin verir)
+        if (!profileSnap.exists() && uid === ROOT_UID) {
+          await set(profileRef, {
+            key: uid,
+            username: ROOT_USERNAME,
+            email: cred.user.email || '',
+            role: 'root',
+            unit: ROOT_UNIT,
+            active: true,
+            createdAt: formatNowTR()
           });
+          profileSnap = await get(profileRef);
+        }
+
+        const profile = profileSnap.val();
+        if (!profile || profile.active !== true) {
+          await signOut(auth);
+          throw new Error('Bu hesap için sistem yetkisi tanımlanmamış. Yönetici ile iletişime geçin.');
         }
 
         clearAllSessionData();
 
-        const validRole = ['root', 'operator', 'guest'].includes(matchedEntry.role) ? matchedEntry.role : 'guest';
+        const validRole = ['root', 'operator', 'guest'].includes(profile.role) ? profile.role : 'guest';
         currentUser = {
-          key: matchedEntry.key,
-          username: matchedEntry.username || rawUsername,
+          key: uid,
+          username: profile.username || rawUsername,
           role: validRole,
-          unit: matchedEntry.unit || matchedEntry.birim || ROOT_UNIT
+          unit: profile.unit || profile.birim || ROOT_UNIT
         };
 
         document.getElementById('login-screen').classList.add('hidden');
@@ -1750,13 +1774,13 @@
           : '';
 
         const deleteBtnHtml = isRoot
-          ? `<button type="button" onclick="confirmDeleteTire('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>`
+          ? `<button type="button" ${callAttr('confirmDeleteTire', t.id)} class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>`
           : '';
 
         const actionBtnsHtml = canEdit
           ? `<div class="flex flex-wrap items-center gap-1.5">
-              ${!isSevk ? `<button type="button" onclick="openDispatchForTire('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
-              <button type="button" onclick="openTireModal('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">Düzenle</button>
+              ${!isSevk ? `<button type="button" ${callAttr('openDispatchForTire', t.id)} class="px-2.5 py-1.5 rounded-lg bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
+              <button type="button" ${callAttr('openTireModal', t.id)} class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">Düzenle</button>
               ${deleteBtnHtml}
             </div>`
           : `<span class="text-[11px] font-semibold text-slate-400">Salt Okunur</span>`;
@@ -1794,7 +1818,7 @@
                   </div>
                   <button
                     type="button"
-                    onclick="printSingleBarcode('${escapeHtml(t.id)}')"
+                    ${callAttr('printSingleBarcode', t.id)}
                     class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002D72] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition shrink-0"
                     title="Bu kaydın CODE 128B barkodunu yazdır"
                   >
@@ -1863,7 +1887,7 @@
 
             <button
               type="button"
-              onclick="filterByUnitAndGoInventory('${escapeHtml(uName)}')"
+              ${callAttr('filterByUnitAndGoInventory', uName)}
               class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002D72] hover:text-white text-xs font-bold transition"
             >
               Bu Birimin Lastiklerini Göster →
@@ -1910,7 +1934,7 @@
         const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         return `
           <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition min-w-0">
-            <input type="checkbox" ${checked} onchange="toggleBarcodeSelection('${escapeHtml(t.id)}')" class="w-4 h-4 rounded text-[#002D72] shrink-0" />
+            <input type="checkbox" ${checked} ${callAttr('toggleBarcodeSelection', t.id)} class="w-4 h-4 rounded text-[#002D72] shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="font-mono text-xs font-extrabold text-[#002D72] dark:text-blue-300 truncate">${escapeHtml(seriNo)}</div>
               <div class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(t.marka)} ${escapeHtml(t.model)} (${escapeHtml(ebatText)})</div>
@@ -2282,27 +2306,19 @@
       setLoading(true);
       btn.disabled = true;
       try {
-        const userRef = ref(db, `users/${currentUser.key}`);
-        const snap = await get(userRef);
-        const userRecord = snap.val();
-
-        if (!userRecord) {
-          throw new Error('Kullanıcı kaydı doğrulanamadı.');
+        const fbUser = auth.currentUser;
+        if (!fbUser || !fbUser.email) {
+          throw new Error('Oturum doğrulanamadı. Lütfen yeniden giriş yapın.');
         }
 
-        const oldHash = await hashPasswordSalted(oldPass);
-        const isOldValid = userRecord.passwordHash === oldHash || (!userRecord.passwordHash && userRecord.password === oldPass);
-
-        if (!isOldValid) {
+        try {
+          const credential = EmailAuthProvider.credential(fbUser.email, oldPass);
+          await reauthenticateWithCredential(fbUser, credential);
+        } catch (reErr) {
           throw new Error('Mevcut (eski) şifreniz hatalı.');
         }
 
-        const newHash = await hashPasswordSalted(newPass);
-        await update(userRef, {
-          passwordHash: newHash,
-          password: null,
-          updatedAt: formatNowTR()
-        });
+        await updatePassword(fbUser, newPass);
 
         await writeAuditLog('ŞİFRE DEĞİŞİKLİĞİ', `${currentUser.username} kendi hesap şifresini güncelledi.`);
         document.getElementById('operator-pass-form').reset();
@@ -2406,8 +2422,8 @@
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 whitespace-pre-line">${escapeHtml(m.body)}</p>
 
             <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2">
-              ${isUnread ? `<button type="button" onclick="markMessageRead('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">✓ Okundu / Çözüldü</button>` : `<span class="text-xs font-bold text-emerald-600 mr-2">✓ Okundu</span>`}
-              <button type="button" onclick="deleteInboxMessage('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>
+              ${isUnread ? `<button type="button" ${callAttr('markMessageRead', m.id)} class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">✓ Okundu / Çözüldü</button>` : `<span class="text-xs font-bold text-emerald-600 mr-2">✓ Okundu</span>`}
+              <button type="button" ${callAttr('deleteInboxMessage', m.id)} class="px-3 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>
             </div>
           </div>
         `;
@@ -2486,8 +2502,8 @@
         const actions = (isMasterRoot || isCurrentSelf)
           ? `<span class="text-xs text-slate-400 font-semibold">${isMasterRoot ? 'Ana Root Hesabı' : 'Aktif Oturum'}</span>`
           : `<div class="inline-flex items-center justify-end gap-1.5">
-              <button type="button" onclick="adminEditUser('${escapeHtml(key)}', '${escapeHtml(u.username)}', '${escapeHtml(u.unit || u.birim || '')}', '${escapeHtml(u.role || 'operator')}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">Düzenle / Şifre</button>
-              <button type="button" onclick="adminDeleteUser('${escapeHtml(key)}', '${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold">Sil</button>
+              <button type="button" ${callAttr('adminEditUser', key, u.username || key, u.unit || u.birim || '', u.role || 'operator', u.email || '')} class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">Düzenle / Şifre</button>
+              <button type="button" ${callAttr('adminDeleteUser', key, u.username || key)} class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold">Sil</button>
             </div>`;
 
         return `
@@ -2523,6 +2539,7 @@
       if (!currentUser || currentUser.role !== 'root') return;
 
       const uname = document.getElementById('admin-new-username').value.trim();
+      const uemailRaw = document.getElementById('admin-new-email').value.trim().toLowerCase();
       const ubirim = document.getElementById('admin-new-birim').value.trim();
       const upass = document.getElementById('admin-new-password').value;
       const urole = document.getElementById('admin-new-role').value === 'guest' ? 'guest' : 'operator';
@@ -2542,19 +2559,26 @@
         return;
       }
 
-      if (userKey === ROOT_KEY || usersMap[userKey]) {
+      const nameTaken = Object.values(usersMap || {}).some((u) => u && normalizeUserKey(u.username) === userKey);
+      if (nameTaken || userKey === normalizeUserKey(ROOT_USERNAME)) {
         showToast('Bu kullanıcı adı zaten kayıtlı.', 'error');
         return;
       }
 
+      const loginEmail = uemailRaw || `${userKey}@${LOGIN_EMAIL_DOMAIN}`;
+
       setLoading(true);
       submitBtn.disabled = true;
       try {
-        const passHash = await hashPasswordSalted(upass);
-        await set(ref(db, `users/${userKey}`), {
-          key: userKey,
+        const created = await createUserWithEmailAndPassword(secondaryAuth, loginEmail, upass);
+        const newUid = created.user.uid;
+        await signOut(secondaryAuth);
+
+        await set(ref(db, `users/${newUid}`), {
+          key: newUid,
           username: uname,
-          passwordHash: passHash,
+          email: uemailRaw || '',
+          loginEmail: loginEmail,
           role: urole,
           unit: ubirim,
           active: true,
@@ -2565,7 +2589,16 @@
         document.getElementById('add-user-form').reset();
         showToast(`${uname} kullanıcısı (${ubirim}) oluşturuldu.`);
       } catch (err) {
-        showToast('Kullanıcı oluşturulamadı.', 'error');
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/email-already-in-use') {
+          showToast('Bu kullanıcı adı veya e-posta daha önce kullanılmış. Farklı bir ad seçin.', 'error');
+        } else if (code === 'auth/weak-password') {
+          showToast('Şifre çok zayıf. Daha uzun bir şifre seçin.', 'error');
+        } else if (code === 'auth/invalid-email') {
+          showToast('E-posta adresi geçersiz.', 'error');
+        } else {
+          showToast('Kullanıcı oluşturulamadı.', 'error');
+        }
       } finally {
         setLoading(false);
         submitBtn.disabled = false;
@@ -2573,12 +2606,12 @@
     });
 
     // Root tarafından kullanıcı düzenleme & şifre belirleme
-    window.adminEditUser = async function (targetKey, username, currentBirim, currentRole) {
+    window.adminEditUser = async function (targetKey, username, currentBirim, currentRole, userEmail) {
       if (!currentUser || currentUser.role !== 'root' || targetKey === ROOT_KEY) return;
 
       const result = await openCustomDialog({
         title: `Kullanıcı Düzenle: ${username}`,
-        message: 'Yeni şifre (değiştirmek istemiyorsanız boş bırakın), atanmış birim ve yetki rolünü güncelleyin:',
+        message: 'Birim ve yetki rolünü güncelleyin. Şifre kutusunu doldurursanız, gerçek e-postası kayıtlı kullanıcıya şifre sıfırlama e-postası gönderilir.',
         showInput: true,
         showBirimInput: true,
         showRoleSelect: true,
@@ -2594,27 +2627,27 @@
 
       setLoading(true);
       try {
-        const updates = {
+        await update(ref(db, `users/${targetKey}`), {
           unit: nextUnit,
           role: nextRole,
           updatedAt: formatNowTR()
-        };
+        });
 
+        let resetNote = '';
         if (result.password) {
-          if (result.password.length < 6) {
-            showToast('Yeni şifre en az 6 karakter olmalıdır.', 'error');
-            return;
+          if (userEmail) {
+            await sendPasswordResetEmail(auth, userEmail);
+            resetNote = ' Şifre sıfırlama e-postası gönderildi.';
+          } else {
+            resetNote = ' Bu kullanıcının gerçek e-postası olmadığı için şifre sıfırlama e-postası gönderilemedi.';
           }
-          updates.passwordHash = await hashPasswordSalted(result.password);
-          updates.password = null;
         }
 
-        await update(ref(db, `users/${targetKey}`), updates);
         await writeAuditLog(
-          result.password ? 'KULLANICI & ŞİFRE GÜNCELLEME' : 'KULLANICI GÜNCELLEME',
+          result.password ? 'KULLANICI & ŞİFRE SIFIRLAMA' : 'KULLANICI GÜNCELLEME',
           `${username} profili güncellendi (${nextRole} • Birim: ${nextUnit}).`
         );
-        showToast(`${username} bilgileri güncellendi.`);
+        showToast(`${username} bilgileri güncellendi.${resetNote}`);
       } catch (err) {
         showToast('Kullanıcı güncellenemedi.', 'error');
       } finally {
@@ -2925,6 +2958,7 @@
     // 19. UYGULAMA BAŞLATMA
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      signOut(auth).catch(() => {});
       generateSuratKargoPwaAssets();
       const savedTheme = localStorage.getItem('surat_lastik_theme') || 'light';
       applyTheme(savedTheme);
