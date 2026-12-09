@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#002D72" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sürat Lastik" />
@@ -96,10 +96,10 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-[#f37021] selection:text-white">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-[#E30613] selection:text-white">
 
   <!-- Üst İlerleme Çubuğu -->
-  <div id="loading-bar" class="hidden no-print fixed top-0 left-0 right-0 h-1 z-50 bg-gradient-to-r from-[#f37021] via-[#003366] to-[#0f172a] animate-pulse"></div>
+  <div id="loading-bar" class="hidden no-print fixed top-0 left-0 right-0 h-1 z-50 bg-gradient-to-r from-[#E30613] via-[#002D72] to-[#0f172a] animate-pulse"></div>
 
   <!-- Toast Bildirim Alanı -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm ml-auto pointer-events-none"></div>
@@ -108,14 +108,14 @@
   <div id="print-area" class="hidden"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. GİRİŞ EKRANI (FIREBASE AUTHENTICATION)                             -->
+  <!-- 1. GİRİŞ EKRANI (REALTIME DATABASE + TUZLANMIŞ SHA-256)               -->
   <!-- ===================================================================== -->
-  <section id="login-screen" class="no-print min-h-screen flex flex-col justify-between p-4 bg-gradient-to-br from-slate-100 via-blue-50/70 to-orange-50/60 dark:from-slate-950 dark:via-[#0f172a] dark:to-slate-950">
+  <section id="login-screen" class="no-print min-h-screen flex flex-col justify-between p-4 bg-gradient-to-br from-slate-100 via-blue-50/70 to-red-50/50 dark:from-slate-950 dark:via-[#0a162e] dark:to-slate-950">
     <div class="w-full max-w-md mx-auto flex justify-end pt-1">
       <button
         type="button"
         onclick="toggleDarkMode()"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs hover:border-[#003366] transition"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-xs hover:border-[#002D72] transition"
       >
         <span class="theme-icon">🌙</span>
         <span class="theme-label">Karanlık Mod</span>
@@ -124,22 +124,22 @@
 
     <div class="my-auto w-full max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden">
       <div class="h-1.5 w-full flex">
-        <div class="w-5/12 bg-[#f37021]"></div>
-        <div class="w-7/12 bg-[#003366]"></div>
+        <div class="w-5/12 bg-[#E30613]"></div>
+        <div class="w-7/12 bg-[#002D72]"></div>
       </div>
 
       <div class="p-6 sm:p-8">
         <!-- Kurumsal Sürat Kargo SVG Amblemi -->
         <div class="flex flex-col items-start">
           <svg class="h-12 sm:h-14 w-auto max-w-full" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
-            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#f37021" />
-            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#003366" />
+            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E30613" />
+            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#002D72" />
             <text x="104" y="64" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" letter-spacing="-2.5">
-              <tspan fill="#f37021">sürat</tspan><tspan class="fill-[#003366] dark:fill-blue-400">kargo</tspan>
+              <tspan fill="#E30613">sürat</tspan><tspan class="fill-[#002D72] dark:fill-blue-400">kargo</tspan>
             </text>
           </svg>
-          <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 text-[11px] font-extrabold tracking-wider text-[#003366] dark:text-blue-300 uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#f37021]"></span>
+          <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 text-[11px] font-extrabold tracking-wider text-[#002D72] dark:text-blue-300 uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
             ESENYURT AKTARMA MERKEZİ
           </div>
         </div>
@@ -161,7 +161,7 @@
               autocomplete="username"
               required
               placeholder="Kullanıcı adınızı girin"
-              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#003366] focus:ring-4 focus:ring-blue-500/10 transition"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#002D72] focus:ring-4 focus:ring-blue-500/10 transition"
             />
           </div>
 
@@ -174,12 +174,12 @@
                 autocomplete="current-password"
                 required
                 placeholder="••••••••"
-                class="w-full px-3.5 py-3 pr-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#003366] focus:ring-4 focus:ring-blue-500/10 transition"
+                class="w-full px-3.5 py-3 pr-16 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#002D72] focus:ring-4 focus:ring-blue-500/10 transition"
               />
               <button
                 type="button"
                 id="toggle-login-pass"
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 dark:text-slate-400 hover:text-[#003366] hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-500 dark:text-slate-400 hover:text-[#002D72] hover:bg-slate-100 dark:hover:bg-slate-700 transition"
               >
                 GÖSTER
               </button>
@@ -189,14 +189,14 @@
           <button
             type="submit"
             id="login-submit-btn"
-            class="w-full py-3.5 px-4 rounded-xl bg-[#003366] hover:bg-[#0f172a] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-slate-900/15 transition flex items-center justify-center gap-2"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#002D72] hover:bg-[#001f52] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-slate-900/15 transition flex items-center justify-center gap-2"
           >
             <span>Sisteme Giriş Yap</span>
           </button>
         </form>
 
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-          <span>Firebase Auth Güvenlikli</span>
+          <span>SHA-256 Şifreli Oturum</span>
           <span class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
             Sistem Hazır
@@ -217,29 +217,29 @@
     <!-- Üst Kurumsal Navigasyon Çubuğu -->
     <header class="sticky top-0 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs w-full">
       <div class="h-1 w-full flex">
-        <div class="w-2/5 bg-[#f37021]"></div>
-        <div class="w-3/5 bg-[#003366]"></div>
+        <div class="w-2/5 bg-[#E30613]"></div>
+        <div class="w-3/5 bg-[#002D72]"></div>
       </div>
 
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <!-- Sol: Sürat Kargo Logosu + Şube Bilgisi -->
         <div class="flex flex-col items-start min-w-0">
           <svg class="h-8 sm:h-10 w-auto max-w-full" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
-            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#f37021" />
-            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#003366" />
+            <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E30613" />
+            <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#002D72" />
             <text x="104" y="64" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" letter-spacing="-2.5">
-              <tspan fill="#f37021">sürat</tspan><tspan class="fill-[#003366] dark:fill-blue-400">kargo</tspan>
+              <tspan fill="#E30613">sürat</tspan><tspan class="fill-[#002D72] dark:fill-blue-400">kargo</tspan>
             </text>
           </svg>
-          <div class="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#003366] dark:text-blue-300 uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#f37021]"></span>
+          <div class="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#002D72] dark:text-blue-300 uppercase">
+            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
             ESENYURT AKTARMA MERKEZİ
           </div>
         </div>
 
         <!-- Sağ: Kullanıcı/Birim, Tema & Hızlı İşlemler -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span id="current-user-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-blue-50 dark:bg-blue-950/70 text-[#003366] dark:text-blue-200 border border-blue-200 dark:border-blue-800 max-w-full truncate"></span>
+          <span id="current-user-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-blue-50 dark:bg-blue-950/70 text-[#002D72] dark:text-blue-200 border border-blue-200 dark:border-blue-800 max-w-full truncate"></span>
 
           <button
             type="button"
@@ -262,7 +262,7 @@
             type="button"
             data-role="root,operator"
             id="btn-new-tire"
-            class="hidden px-3 py-2 rounded-xl bg-[#f37021] hover:bg-[#ea580c] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1"
+            class="hidden px-3 py-2 rounded-xl bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1"
           >
             <span class="text-sm leading-none">+</span>
             <span>Yeni Lastik Kaydı</span>
@@ -282,7 +282,7 @@
     <!-- Ana İçerik Gövdesi -->
     <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 pb-16 flex-1 min-w-0">
       <!-- Misafir Salt Okunur Bilgi Bandı -->
-      <div id="guest-readonly-banner" data-role="guest" class="hidden mb-4 p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-xs sm:text-sm text-[#003366] dark:text-blue-200 font-medium">
+      <div id="guest-readonly-banner" data-role="guest" class="hidden mb-4 p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-xs sm:text-sm text-[#002D72] dark:text-blue-200 font-medium">
         <strong>Misafir Modu (Salt Okunur):</strong> Envanteri, birimleri ve CODE 128B barkodları görüntüleyebilir, Excel raporu alabilirsiniz. Ekleme, düzenleme, sevk, silme ve yönetim işlemleri kapalıdır.
       </div>
 
@@ -296,18 +296,18 @@
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#003366] shadow-xs">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#002D72] shadow-xs">
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stoktaki Adet</div>
           <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-stokta-qty" class="text-xl sm:text-3xl font-black text-[#003366] dark:text-blue-400">0</span>
+            <span id="kpi-stokta-qty" class="text-xl sm:text-3xl font-black text-[#002D72] dark:text-blue-400">0</span>
             <span id="kpi-stokta-records" class="text-[11px] font-semibold text-slate-400">(0 kayıt)</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#f37021] shadow-xs">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#E30613] shadow-xs">
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sevk Edilen Adet</div>
           <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-sevk-qty" class="text-xl sm:text-3xl font-black text-[#f37021] dark:text-orange-400">0</span>
+            <span id="kpi-sevk-qty" class="text-xl sm:text-3xl font-black text-[#E30613] dark:text-red-400">0</span>
             <span id="kpi-sevk-records" class="text-[11px] font-semibold text-slate-400">(0 kayıt)</span>
           </div>
         </div>
@@ -327,7 +327,7 @@
           type="button"
           data-tab="inventory"
           onclick="switchTab('inventory')"
-          class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#003366] text-white shadow-xs transition"
+          class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#002D72] text-white shadow-xs transition"
         >
           Lastik Listesi & Barkodlar
         </button>
@@ -381,7 +381,7 @@
           class="hidden nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 transition inline-flex items-center gap-1.5"
         >
           <span>Gelen Kutusu</span>
-          <span id="unread-inbox-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-black bg-[#f37021] text-white">0</span>
+          <span id="unread-inbox-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-black bg-[#E30613] text-white">0</span>
         </button>
 
         <!-- Root Admin Sekmesi: Silinen Kayıtlar -->
@@ -420,7 +420,7 @@
                 id="search-input"
                 type="text"
                 placeholder="Seri no, marka, model, ebat, birim, TF/Fatura no veya not ara..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#003366] focus:ring-4 focus:ring-blue-500/10"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#002D72] focus:ring-4 focus:ring-blue-500/10"
               />
             </div>
 
@@ -428,7 +428,7 @@
             <div class="md:col-span-2">
               <select
                 id="status-filter-select"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#003366]"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#002D72]"
               >
                 <option value="ALL">Durum: Tümü</option>
                 <option value="Stokta">Stokta</option>
@@ -440,7 +440,7 @@
             <div class="md:col-span-2">
               <select
                 id="doc-filter-select"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#003366]"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#002D72]"
               >
                 <option value="ALL">Tüm Belgeler</option>
                 <option value="TF">TF No</option>
@@ -452,7 +452,7 @@
             <div class="md:col-span-2">
               <select
                 id="unit-filter-select"
-                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#003366]"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#002D72]"
               >
                 <option value="ALL">Tüm Birimler</option>
               </select>
@@ -469,7 +469,7 @@
       <!-- =================================================================== -->
       <div id="panel-units" class="hidden tab-panel space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <h2 class="text-base sm:text-lg font-extrabold text-[#003366] dark:text-blue-300">Birim Bazlı Stok & Sevkiyat Dağılımı</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#002D72] dark:text-blue-300">Birim Bazlı Stok & Sevkiyat Dağılımı</h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Birimlerin toplam lastik adedini, stoktaki ve sevk edilen miktarlarını inceleyin; birime tıklayarak envanteri filtreleyin.</p>
         </div>
         <div id="units-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -482,7 +482,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4 w-full max-w-full overflow-hidden">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="min-w-0">
-              <h2 class="text-base sm:text-lg font-extrabold text-[#003366] dark:text-blue-300">CODE 128B Barkod Etiket Yazdırma Merkezi</h2>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#002D72] dark:text-blue-300">CODE 128B Barkod Etiket Yazdırma Merkezi</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Yazdırmak istediğiniz lastik kayıtlarını seçin, etiket düzenini belirleyin ve yazdırın.</p>
             </div>
 
@@ -498,7 +498,7 @@
               <button type="button" onclick="selectAllBarcodeItems(false)" class="flex-1 sm:flex-none px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition text-center">
                 Temizle
               </button>
-              <button type="button" onclick="printSelectedBarcodes()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#f37021] hover:bg-[#ea580c] text-white text-xs font-bold shadow-xs transition inline-flex items-center justify-center gap-1.5">
+              <button type="button" onclick="printSelectedBarcodes()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold shadow-xs transition inline-flex items-center justify-center gap-1.5">
                 <span>🖨️ Seçilenleri Yazdır (<span id="selected-barcode-count">0</span>)</span>
               </button>
             </div>
@@ -520,7 +520,7 @@
       <div id="panel-request" data-role="operator" class="hidden tab-panel space-y-5 min-w-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-            <h2 class="text-base font-extrabold text-[#003366] dark:text-blue-300">Yetkiliye İstek Gönder</h2>
+            <h2 class="text-base font-extrabold text-[#002D72] dark:text-blue-300">Yetkiliye İstek Gönder</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Talebiniz kullanıcı ve birim bilginizle doğrudan Root Admin gelen kutusuna iletilir.</p>
 
             <form id="operator-request-form" class="space-y-3.5">
@@ -541,7 +541,7 @@
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mesaj / Detay *</label>
                 <textarea id="req-body" rows="4" required placeholder="Yetkiliye iletmek istediğiniz detayı yazın..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
               </div>
-              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#003366] hover:bg-[#0f172a] text-white text-sm font-bold shadow-xs transition">
+              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#002D72] hover:bg-[#001f52] text-white text-sm font-bold shadow-xs transition">
                 Yetkiliye Gönder
               </button>
             </form>
@@ -555,12 +555,12 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- SEKME 5: OPERATÖR ŞİFRE DEĞİŞTİR (REAUTHENTICATE + UPDATEPASSWORD)  -->
+      <!-- SEKME 5: OPERATÖR ŞİFRE DEĞİŞTİR (ESKİ ŞİFRE DOĞRULAMALI)          -->
       <!-- =================================================================== -->
       <div id="panel-oppass" data-role="operator" class="hidden tab-panel min-w-0">
         <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <h2 class="text-base sm:text-lg font-extrabold text-[#003366] dark:text-blue-300">Hesap Şifresi Değiştir</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Şifrenizi güncellemek için önce mevcut şifrenizi 1 kez doğrulayın ve yeni şifrenizi belirleyin.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#002D72] dark:text-blue-300">Hesap Şifresi Değiştir</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Şifrenizi güncellemek için önce mevcut (eski) şifrenizi 1 kez yazın ve yeni şifrenizi oluşturun.</p>
 
           <form id="operator-pass-form" class="mt-4 space-y-3.5">
             <div>
@@ -575,7 +575,7 @@
               <label for="op-new-pass-confirm" class="block text-xs font-bold mb-1">Yeni Şifre Tekrar *</label>
               <input id="op-new-pass-confirm" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
             </div>
-            <button type="submit" id="op-pass-submit-btn" class="w-full py-3 px-4 rounded-xl bg-[#003366] hover:bg-[#0f172a] text-white text-sm font-bold shadow-xs transition">
+            <button type="submit" id="op-pass-submit-btn" class="w-full py-3 px-4 rounded-xl bg-[#002D72] hover:bg-[#001f52] text-white text-sm font-bold shadow-xs transition">
               Şifremi Güncelle
             </button>
           </form>
@@ -587,7 +587,7 @@
       <!-- =================================================================== -->
       <div id="panel-inbox" data-role="root" class="hidden tab-panel space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <h2 class="text-base sm:text-lg font-extrabold text-[#003366] dark:text-blue-300">Operatör İstekleri — Gelen Kutusu</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#002D72] dark:text-blue-300">Operatör İstekleri — Gelen Kutusu</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Operatör hesaplarından gelen tüm talepleri kullanıcı ve birim bilgisiyle inceleyin.</p>
         </div>
         <div id="root-inbox-list" class="space-y-3"></div>
@@ -598,7 +598,7 @@
       <!-- =================================================================== -->
       <div id="panel-deleted" data-role="root" class="hidden tab-panel space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <h2 class="text-base sm:text-lg font-extrabold text-red-600 dark:text-red-400">Sistemden Silinen Lastik Kayıtları (Root Denetimi)</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#E30613] dark:text-red-400">Sistemden Silinen Lastik Kayıtları (Root Denetimi)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Silinen lastiklerin ebat/marka bilgileri, kayıt seri numarası ve silme işlemini yapan kullanıcı hesabı detayları.</p>
         </div>
         <div id="root-deleted-list" class="space-y-3"></div>
@@ -611,8 +611,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Yeni Kullanıcı Tanımla -->
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
-            <h2 class="text-base font-extrabold text-[#003366] dark:text-blue-300 mb-1">Yeni Kullanıcı Tanımla</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Kullanıcı arka planda oluşturulur; aktif oturumunuz kapanmaz ve atadığınız Birim kilitlenir.</p>
+            <h2 class="text-base font-extrabold text-[#002D72] dark:text-blue-300 mb-1">Yeni Kullanıcı Tanımla</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Yalnızca Root hesapları yeni Operatör veya Misafir ekleyebilir. Atanan Birim kullanıcıya sabitlenir.</p>
 
             <form id="add-user-form" class="space-y-3.5">
               <div>
@@ -634,7 +634,7 @@
                   <option value="guest">Misafir (Salt Okunur Görüntüleme)</option>
                 </select>
               </div>
-              <button type="submit" id="add-user-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#003366] hover:bg-[#0f172a] text-white text-sm font-bold shadow-xs transition">
+              <button type="submit" id="add-user-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#002D72] hover:bg-[#001f52] text-white text-sm font-bold shadow-xs transition">
                 Kullanıcıyı Oluştur
               </button>
             </form>
@@ -729,7 +729,7 @@
               step="1"
               value="1"
               required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-[#003366]"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-[#002D72]"
             />
           </div>
         </div>
@@ -798,25 +798,25 @@
         </div>
 
         <!-- Belge Bilgileri Bölümü (TF No veya Fatura No) -->
-        <div id="dispatch-section" class="rounded-2xl bg-orange-50/70 dark:bg-orange-950/25 border border-orange-200/90 dark:border-orange-900 p-4 space-y-3">
+        <div id="dispatch-section" class="rounded-2xl bg-red-50/70 dark:bg-red-950/25 border border-red-200/90 dark:border-red-900 p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-[#f37021] dark:text-orange-400">Belge Türü <span id="doc-required-mark" class="hidden">*</span></label>
+            <label class="text-xs font-bold text-[#E30613] dark:text-red-400">Belge Türü <span id="doc-required-mark" class="hidden">*</span></label>
             <span id="doc-optional-hint" class="text-[11px] font-medium text-slate-500">Sevk durumunda zorunlu, stokta opsiyonel</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-orange-100/80 dark:bg-orange-950/60 border border-orange-200 dark:border-orange-800">
-            <button type="button" id="btn-doc-type-tf" onclick="setModalDocType('TF')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-[#f37021] text-white transition">TF No</button>
-            <button type="button" id="btn-doc-type-fatura" onclick="setModalDocType('FATURA')" class="py-2 px-3 rounded-lg text-xs font-extrabold text-orange-900 dark:text-orange-200 transition">Fatura No</button>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-red-100/80 dark:bg-red-950/60 border border-red-200 dark:border-red-800">
+            <button type="button" id="btn-doc-type-tf" onclick="setModalDocType('TF')" class="py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E30613] text-white transition">TF No</button>
+            <button type="button" id="btn-doc-type-fatura" onclick="setModalDocType('FATURA')" class="py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 dark:text-red-200 transition">Fatura No</button>
           </div>
 
           <!-- TF No (20 Hane) -->
           <div id="tf-input-group">
             <div class="flex items-center justify-between mb-1">
-              <label for="tire-tf" class="text-xs font-bold text-[#f37021] dark:text-orange-400">TF Numarası (Maks. 20 Hane)</label>
+              <label for="tire-tf" class="text-xs font-bold text-[#E30613] dark:text-red-400">TF Numarası (Maks. 20 Hane)</label>
               <span id="tf-digit-counter" class="text-[11px] font-bold text-slate-500">0 / 20 hane</span>
             </div>
-            <div class="flex items-center rounded-xl border border-orange-300 dark:border-orange-800 bg-white dark:bg-slate-800 overflow-hidden">
-              <span class="px-3.5 py-2.5 bg-orange-50 dark:bg-orange-950/60 text-[#f37021] font-black text-sm border-r border-orange-200 dark:border-orange-800 select-none shrink-0">TF -</span>
+            <div class="flex items-center rounded-xl border border-red-300 dark:border-red-800 bg-white dark:bg-slate-800 overflow-hidden">
+              <span class="px-3.5 py-2.5 bg-red-50 dark:bg-red-950/60 text-[#E30613] font-black text-sm border-r border-red-200 dark:border-red-800 select-none shrink-0">TF -</span>
               <input id="tire-tf" type="text" inputmode="numeric" maxlength="20" placeholder="17283821900012" class="w-full px-3.5 py-2.5 bg-transparent text-sm font-extrabold tracking-wider focus:outline-none" />
             </div>
           </div>
@@ -824,11 +824,11 @@
           <!-- Fatura No (3 Haneli Seri + 20 Haneli Sayı) -->
           <div id="fatura-input-group" class="hidden">
             <div class="flex items-center justify-between mb-1">
-              <label for="tire-fatura-seri" class="text-xs font-bold text-[#f37021] dark:text-orange-400">Fatura Seri (3 Hane) & No (Maks. 20 Hane)</label>
+              <label for="tire-fatura-seri" class="text-xs font-bold text-[#E30613] dark:text-red-400">Fatura Seri (3 Hane) & No (Maks. 20 Hane)</label>
               <span id="fatura-digit-counter" class="text-[11px] font-bold text-slate-500">0 / 20 hane</span>
             </div>
-            <div class="flex items-center rounded-xl border border-orange-300 dark:border-orange-800 bg-white dark:bg-slate-800 overflow-hidden">
-              <input id="tire-fatura-seri" type="text" maxlength="3" placeholder="3CJ" class="w-20 px-3 py-2.5 bg-orange-50 dark:bg-orange-950/60 text-[#f37021] font-black text-sm text-center uppercase tracking-widest border-r border-orange-200 dark:border-orange-800 focus:outline-none shrink-0" />
+            <div class="flex items-center rounded-xl border border-red-300 dark:border-red-800 bg-white dark:bg-slate-800 overflow-hidden">
+              <input id="tire-fatura-seri" type="text" maxlength="3" placeholder="3CJ" class="w-20 px-3 py-2.5 bg-red-50 dark:bg-red-950/60 text-[#E30613] font-black text-sm text-center uppercase tracking-widest border-r border-red-200 dark:border-red-800 focus:outline-none shrink-0" />
               <span class="px-2 text-slate-400 font-black select-none">-</span>
               <input id="tire-fatura-sayi" type="text" inputmode="numeric" maxlength="20" placeholder="202600001234567890" class="w-full pr-3.5 py-2.5 bg-transparent text-sm font-extrabold tracking-wider focus:outline-none" />
             </div>
@@ -842,7 +842,7 @@
 
         <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800">
           <button type="button" onclick="closeTireModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold">Vazgeç</button>
-          <button type="submit" id="save-tire-btn" class="px-5 py-2.5 rounded-xl bg-[#003366] hover:bg-[#0f172a] text-white text-xs sm:text-sm font-bold shadow-xs transition">Kaydet</button>
+          <button type="submit" id="save-tire-btn" class="px-5 py-2.5 rounded-xl bg-[#002D72] hover:bg-[#001f52] text-white text-xs sm:text-sm font-bold shadow-xs transition">Kaydet</button>
         </div>
       </form>
     </div>
@@ -871,20 +871,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FIREBASE JS SDK v10.14.1 MODULAR ESM & UYGULAMA MANTIĞI               -->
+  <!-- FIREBASE REALTIME DATABASE MODULAR SDK v10.14.1 (SADECE RTDB)         -->
   <!-- ===================================================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged,
-      EmailAuthProvider,
-      reauthenticateWithCredential,
-      updatePassword
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getDatabase,
       ref,
@@ -894,42 +884,30 @@
       remove,
       push,
       onValue,
+      off,
       query,
       limitToLast
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
     // =========================================================================
-    // 1. FIREBASE YAPILANDIRMASI (PRIMARY + SECONDARY AUTH WORKER)
+    // 1. FIREBASE YAPILANDIRMASI (Yalnızca Realtime Database - apiKey Gerekmez)
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyB-ApfByg9WpftujlWvVkQxpV1AGIJotT8",
-      authDomain: "lastik-b947e.firebaseapp.com",
-      databaseURL: "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "lastik-b947e",
-      storageBucket: "lastik-b947e.firebasestorage.app",
-      messagingSenderId: "123951350382",
-      appId: "1:123951350382:web:a167749d29fe14b24fdc7f",
-      measurementId: "G-9YX4Q9S9WR"
+      databaseURL: "https://lastik-b947e-default-rtdb.europe-west1.firebasedatabase.app"
     };
 
+    const ROOT_KEY = "admin";
     const ROOT_USERNAME = "Admin";
-    const ROOT_NORM = "admin";
-    const ROOT_EMAIL = "admin@lastik.suratkargo.local";
     const ROOT_PASS = "a975d67694dA8+";
     const ROOT_UNIT = "Esenyurt Aktarma Merkezi";
-    const SYNTHETIC_DOMAIN = "lastik.suratkargo.local";
+    const PASSWORD_SALT = "SK_ESENYURT_2026_V4_SALT_#9182";
 
-    const primaryApp = initializeApp(firebaseConfig);
-    const auth = getAuth(primaryApp);
-    const db = getDatabase(primaryApp);
-
-    // Root oturumunu sonlandırmadan Operatör/Misafir oluşturma ve şifre güncelleme işçisi
-    const secondaryApp = initializeApp(firebaseConfig, "SecondaryAuthWorker");
-    const secondaryAuth = getAuth(secondaryApp);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
     // Uygulama Oturum Durumu (Çıkışta Tamamen Sıfırlanır)
-    let currentUser = null; // { uid, username, normalizedUsername, email, role, unit }
-    let activeUnsubscribes = [];
+    let currentUser = null; // { key, username, role, unit }
+    let activeListenerRefs = [];
     let tiresList = [];
     let deletedList = [];
     let inboxList = [];
@@ -941,7 +919,6 @@
     let unitFilter = 'ALL';
     let activeDocType = 'TF';
     let selectedBarcodeIds = new Set();
-    let isLoginFlowRunning = false;
 
     // Görünmeyen 2 Dakika (120.000 ms) Hareketsizlik Otomatik Çıkış Zamanlayıcısı
     const INACTIVITY_MS = 120000;
@@ -949,9 +926,9 @@
     let lastInteractionStamp = 0;
 
     // =========================================================================
-    // 2. KULLANICI ADI NORMALİZASYONU & HATA ÇEVİRİLERİ
+    // 2. TUZLANMIŞ SHA-256 PAROLA ÖZETLEME & KULLANICI ANAHTARI NORMALİZASYONU
     // =========================================================================
-    function normalizeUsername(raw) {
+    function normalizeUserKey(raw) {
       const trMap = {
         'ç': 'c', 'Ç': 'c',
         'ğ': 'g', 'Ğ': 'g',
@@ -964,28 +941,16 @@
         .trim()
         .replace(/[çÇğĞıİöÖşŞüÜ]/g, (ch) => trMap[ch] || ch)
         .toLowerCase()
-        .replace(/\s+/g, '.')
+        .replace(/\s+/g, '_')
         .replace(/[^a-z0-9._-]/g, '');
     }
 
-    function translateAuthError(err) {
-      const code = err?.code || '';
-      if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
-        return 'Kullanıcı adı veya şifre hatalı.';
-      }
-      if (code === 'auth/too-many-requests') {
-        return 'Çok fazla başarısız deneme yapıldı. Lütfen kısa bir süre sonra tekrar deneyin.';
-      }
-      if (code === 'auth/weak-password') {
-        return 'Şifre en az 6 karakter uzunluğunda olmalıdır.';
-      }
-      if (code === 'auth/email-already-in-use') {
-        return 'Bu kullanıcı adı için kimlik kaydı zaten mevcut.';
-      }
-      if (code === 'auth/network-request-failed') {
-        return 'Ağ bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin.';
-      }
-      return err?.message || 'Kimlik doğrulama sırasında bir hata oluştu.';
+    async function hashPasswordSalted(plainPassword) {
+      const data = new TextEncoder().encode(`${PASSWORD_SALT}:${String(plainPassword)}`);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
     }
 
     // =========================================================================
@@ -1069,7 +1034,7 @@
           const ctx = canvas.getContext('2d');
 
           const r = size * 0.2;
-          ctx.fillStyle = '#003366';
+          ctx.fillStyle = '#002D72';
           ctx.beginPath();
           if (ctx.roundRect) {
             ctx.roundRect(0, 0, size, size, r);
@@ -1078,11 +1043,11 @@
           }
           ctx.fill();
 
-          ctx.fillStyle = '#f37021';
+          ctx.fillStyle = '#E30613';
           ctx.fillRect(0, size * 0.85, size, size * 0.15);
 
-          // Turuncu üst hız şeridi
-          ctx.fillStyle = '#f37021';
+          // Kırmızı üst hız şeridi
+          ctx.fillStyle = '#E30613';
           ctx.beginPath();
           ctx.moveTo(size * 0.18, size * 0.30);
           ctx.bezierCurveTo(size * 0.36, size * 0.18, size * 0.62, size * 0.14, size * 0.84, size * 0.16);
@@ -1090,7 +1055,7 @@
           ctx.closePath();
           ctx.fill();
 
-          // Açık mavi/beyaz alt hız şeridi
+          // Beyaz alt hız şeridi
           ctx.fillStyle = '#FFFFFF';
           ctx.beginPath();
           ctx.moveTo(size * 0.12, size * 0.68);
@@ -1119,8 +1084,8 @@
           short_name: 'Sürat Lastik',
           start_url: window.location.href,
           display: 'standalone',
-          background_color: '#003366',
-          theme_color: '#003366',
+          background_color: '#002D72',
+          theme_color: '#002D72',
           icons: [
             { src: icon192, sizes: '192x192', type: 'image/png' },
             { src: icon512, sizes: '512x512', type: 'image/png' }
@@ -1156,7 +1121,7 @@
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const borderClass = type === 'error' ? 'border-l-[#f37021]' : 'border-l-[#003366]';
+      const borderClass = type === 'error' ? 'border-l-[#E30613]' : 'border-l-[#002D72]';
       el.className = `pointer-events-auto bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 border-l-4 ${borderClass} transition-all`;
       el.textContent = msg;
       container.appendChild(el);
@@ -1276,14 +1241,15 @@
     // 6. TAM OTURUM İZOLASYONU, ROL YETKİLERİ & GÖRÜNMEYEN 2 DK OTOMATİK ÇIKIŞ
     // =========================================================================
     function detachAllListeners() {
-      activeUnsubscribes.forEach((unsub) => {
+      activeListenerRefs.forEach((entry) => {
         try {
-          if (typeof unsub === 'function') unsub();
+          if (typeof entry.unsub === 'function') entry.unsub();
+          if (entry.dbRef) off(entry.dbRef);
         } catch (e) {
           console.warn('Dinleyici kapatma uyarısı:', e);
         }
       });
-      activeUnsubscribes = [];
+      activeListenerRefs = [];
     }
 
     function applyRolePermissions(role) {
@@ -1334,7 +1300,7 @@
       document.getElementById('admin-logs-tbody').innerHTML = '';
     }
 
-    function transitionToLoginScreen(noticeText = '') {
+    function executeLogout(noticeText = '') {
       clearAllSessionData();
       switchTab('inventory');
       document.getElementById('app-screen').classList.add('hidden');
@@ -1348,15 +1314,6 @@
       } else {
         alertBox.classList.add('hidden');
       }
-    }
-
-    async function executeLogout(noticeText = '') {
-      try {
-        await signOut(auth);
-      } catch (e) {
-        console.warn('SignOut uyarısı:', e);
-      }
-      transitionToLoginScreen(noticeText);
     }
 
     function resetSilentInactivityTimer() {
@@ -1392,8 +1349,38 @@
     });
 
     // =========================================================================
-    // 7. FIREBASE AUTHENTICATION GİRİŞ & ROOT BOOTSTRAP AKIŞI
+    // 7. KULLANICI GİRİŞİ & ROOT BAŞLATMA (REALTIME DATABASE /users)
     // =========================================================================
+    async function ensureRootUserExists() {
+      const rootRef = ref(db, `users/${ROOT_KEY}`);
+      const snap = await get(rootRef);
+      const expectedHash = await hashPasswordSalted(ROOT_PASS);
+
+      if (!snap.exists()) {
+        await set(rootRef, {
+          key: ROOT_KEY,
+          username: ROOT_USERNAME,
+          passwordHash: expectedHash,
+          role: 'root',
+          unit: ROOT_UNIT,
+          active: true,
+          createdAt: formatNowTR()
+        });
+      } else {
+        const val = snap.val() || {};
+        if (val.role !== 'root' || val.username !== ROOT_USERNAME || val.passwordHash !== expectedHash) {
+          await update(rootRef, {
+            key: ROOT_KEY,
+            username: ROOT_USERNAME,
+            passwordHash: expectedHash,
+            role: 'root',
+            unit: val.unit || ROOT_UNIT,
+            active: true
+          });
+        }
+      }
+    }
+
     async function writeAuditLog(action, detail) {
       if (!currentUser) return;
       try {
@@ -1428,175 +1415,97 @@
       const rawUsername = document.getElementById('login-username').value.trim();
       const passwordInput = document.getElementById('login-password').value;
       const submitBtn = document.getElementById('login-submit-btn');
-      const normUser = normalizeUsername(rawUsername);
 
-      if (!normUser) {
-        alertBox.textContent = 'Lütfen geçerli bir kullanıcı adı girin.';
+      if (!rawUsername || !passwordInput) {
+        alertBox.textContent = 'Lütfen kullanıcı adı ve şifrenizi girin.';
         alertBox.classList.remove('hidden');
         return;
       }
 
       setLoading(true);
       submitBtn.disabled = true;
-      isLoginFlowRunning = true;
 
       try {
-        let targetEmail = `${normUser}@${SYNTHETIC_DOMAIN}`;
+        await ensureRootUserExists();
 
-        // /auth_lookup/{uname} üzerinden güncel e-posta eşleşmesini kontrol et
-        try {
-          const lookupSnap = await get(ref(db, `auth_lookup/${normUser}`));
-          if (lookupSnap.exists() && lookupSnap.val()?.email) {
-            targetEmail = lookupSnap.val().email;
-          }
-        } catch (lookupErr) {
-          console.warn('Auth lookup kontrol bilgisi:', lookupErr?.code || lookupErr);
-        }
+        const usersSnap = await get(ref(db, 'users'));
+        const allUsers = usersSnap.val() || {};
+        const normInput = normalizeUserKey(rawUsername);
 
-        let userCred = null;
-        try {
-          userCred = await signInWithEmailAndPassword(auth, targetEmail, passwordInput);
-        } catch (signInErr) {
-          const isInitialRootLogin =
-            normUser === ROOT_NORM &&
-            passwordInput === ROOT_PASS &&
-            (signInErr.code === 'auth/user-not-found' || signInErr.code === 'auth/invalid-credential');
-
-          if (isInitialRootLogin) {
-            userCred = await createUserWithEmailAndPassword(auth, ROOT_EMAIL, ROOT_PASS);
-            const uid = userCred.user.uid;
-            const nowStr = formatNowTR();
-
-            await set(ref(db, `users/${uid}`), {
-              uid,
-              username: ROOT_USERNAME,
-              normalizedUsername: ROOT_NORM,
-              email: ROOT_EMAIL,
-              role: 'root',
-              unit: ROOT_UNIT,
-              active: true,
-              createdAt: nowStr
-            });
-
-            await set(ref(db, `auth_lookup/${ROOT_NORM}`), {
-              uid,
-              email: ROOT_EMAIL,
-              username: ROOT_USERNAME
-            });
-          } else {
-            throw signInErr;
+        let matchedEntry = null;
+        for (const [key, u] of Object.entries(allUsers)) {
+          if (!u || typeof u !== 'object') continue;
+          const uNameNorm = normalizeUserKey(u.username || key);
+          if (key === normInput || uNameNorm === normInput) {
+            matchedEntry = { key, ...u };
+            break;
           }
         }
 
-        const uid = userCred.user.uid;
-        let profileSnap = await get(ref(db, `users/${uid}`));
-        let profile = profileSnap.val();
+        if (!matchedEntry || matchedEntry.active === false) {
+          throw new Error('Kullanıcı adı veya şifre hatalı.');
+        }
 
-        if (!profile && normUser === ROOT_NORM) {
-          profile = {
-            uid,
-            username: ROOT_USERNAME,
-            normalizedUsername: ROOT_NORM,
-            email: userCred.user.email || ROOT_EMAIL,
-            role: 'root',
-            unit: ROOT_UNIT,
-            active: true,
-            createdAt: formatNowTR()
-          };
-          await set(ref(db, `users/${uid}`), profile);
-          await set(ref(db, `auth_lookup/${ROOT_NORM}`), {
-            uid,
-            email: profile.email,
-            username: ROOT_USERNAME
+        const inputHash = await hashPasswordSalted(passwordInput);
+        const isHashValid = matchedEntry.passwordHash && matchedEntry.passwordHash === inputHash;
+        const isLegacyPlainValid = !matchedEntry.passwordHash && matchedEntry.password && matchedEntry.password === passwordInput;
+
+        if (!isHashValid && !isLegacyPlainValid) {
+          throw new Error('Kullanıcı adı veya şifre hatalı.');
+        }
+
+        // Eski düz metin şifre varsa otomatik tuzlanmış SHA-256'ya yükselt
+        if (isLegacyPlainValid) {
+          await update(ref(db, `users/${matchedEntry.key}`), {
+            passwordHash: inputHash,
+            password: null
           });
         }
 
-        if (!profile || profile.active === false) {
-          await signOut(auth);
-          throw new Error('Bu hesabın sistem yetkisi bulunamadı veya pasif durumda.');
-        }
+        clearAllSessionData();
 
-        await initializeUserSession(userCred.user, profile);
-        await writeAuditLog('GİRİŞ', `Sisteme giriş yapıldı (${profile.role} • Birim: ${profile.unit})`);
-        showToast(`Hoş geldiniz, ${profile.username} (${profile.unit})`);
+        const validRole = ['root', 'operator', 'guest'].includes(matchedEntry.role) ? matchedEntry.role : 'guest';
+        currentUser = {
+          key: matchedEntry.key,
+          username: matchedEntry.username || rawUsername,
+          role: validRole,
+          unit: matchedEntry.unit || matchedEntry.birim || ROOT_UNIT
+        };
+
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+
+        const roleTextMap = {
+          root: 'Root Admin',
+          operator: 'Operatör',
+          guest: 'Misafir'
+        };
+
+        document.getElementById('current-user-badge').textContent =
+          `${currentUser.username} (${currentUser.unit}) • ${roleTextMap[currentUser.role]}`;
+
+        applyRolePermissions(currentUser.role);
+        switchTab('inventory');
+        resetSilentInactivityTimer();
+        attachDatabaseListeners();
+
+        await writeAuditLog('GİRİŞ', `Sisteme giriş yapıldı (${currentUser.role} • Birim: ${currentUser.unit})`);
+        showToast(`Hoş geldiniz, ${currentUser.username} (${currentUser.unit})`);
       } catch (err) {
-        alertBox.textContent = translateAuthError(err);
+        alertBox.textContent = err?.message || 'Giriş sırasında bir hata oluştu.';
         alertBox.classList.remove('hidden');
       } finally {
-        isLoginFlowRunning = false;
         setLoading(false);
         submitBtn.disabled = false;
-      }
-    });
-
-    async function initializeUserSession(firebaseUser, preloadedProfile = null) {
-      clearAllSessionData();
-
-      let profile = preloadedProfile;
-      if (!profile) {
-        const snap = await get(ref(db, `users/${firebaseUser.uid}`));
-        profile = snap.val();
-      }
-
-      if (!profile || profile.active === false) {
-        await executeLogout('Kullanıcı profili doğrulanamadı.');
-        return;
-      }
-
-      const validRole = ['root', 'operator', 'guest'].includes(profile.role) ? profile.role : 'guest';
-      currentUser = {
-        uid: firebaseUser.uid,
-        username: profile.username || firebaseUser.email.split('@')[0],
-        normalizedUsername: profile.normalizedUsername || normalizeUsername(profile.username),
-        email: firebaseUser.email || profile.email || '',
-        role: validRole,
-        unit: profile.unit || profile.birim || ROOT_UNIT
-      };
-
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-
-      const roleTextMap = {
-        root: 'Root Admin',
-        operator: 'Operatör',
-        guest: 'Misafir'
-      };
-
-      document.getElementById('current-user-badge').textContent =
-        `${currentUser.username} (${currentUser.unit}) • ${roleTextMap[currentUser.role]}`;
-
-      applyRolePermissions(currentUser.role);
-      switchTab('inventory');
-      resetSilentInactivityTimer();
-      attachDatabaseListeners();
-    }
-
-    onAuthStateChanged(auth, async (firebaseUser) => {
-      if (isLoginFlowRunning) return;
-      if (!firebaseUser) {
-        if (currentUser !== null) {
-          transitionToLoginScreen();
-        }
-        return;
-      }
-      if (!currentUser || currentUser.uid !== firebaseUser.uid) {
-        try {
-          setLoading(true);
-          await initializeUserSession(firebaseUser);
-        } catch (err) {
-          console.error('Oturum yenileme hatası:', err);
-          await executeLogout('Oturum doğrulanamadı, lütfen tekrar giriş yapın.');
-        } finally {
-          setLoading(false);
-        }
       }
     });
 
     function attachDatabaseListeners() {
       if (!currentUser) return;
 
-      // 1. Tüm doğrulanmış roller için /tires
-      const unsubTires = onValue(ref(db, 'tires'), (snap) => {
+      // 1. Tüm roller için /tires
+      const tiresRef = ref(db, 'tires');
+      const unsubTires = onValue(tiresRef, (snap) => {
         if (!currentUser) return;
         const val = snap.val() || {};
         tiresList = Object.entries(val)
@@ -1610,11 +1519,12 @@
         renderUnitsTab();
         renderBarcodeTab();
       });
-      activeUnsubscribes.push(unsubTires);
+      activeListenerRefs.push({ dbRef: tiresRef, unsub: unsubTires });
 
       // 2. Operatör ve Root için /inbox
       if (currentUser.role === 'operator' || currentUser.role === 'root') {
-        const unsubInbox = onValue(ref(db, 'inbox'), (snap) => {
+        const inboxRef = ref(db, 'inbox');
+        const unsubInbox = onValue(inboxRef, (snap) => {
           if (!currentUser) return;
           const val = snap.val() || {};
           inboxList = Object.entries(val)
@@ -1625,33 +1535,36 @@
           if (currentUser.role === 'operator') renderOperatorSentMessages();
           if (currentUser.role === 'root') renderRootInbox();
         });
-        activeUnsubscribes.push(unsubInbox);
+        activeListenerRefs.push({ dbRef: inboxRef, unsub: unsubInbox });
       }
 
       // 3. Yalnızca Root için /deleted_tires, /users ve /audit_logs
       if (currentUser.role === 'root') {
-        const unsubDel = onValue(ref(db, 'deleted_tires'), (snap) => {
+        const delRef = ref(db, 'deleted_tires');
+        const unsubDel = onValue(delRef, (snap) => {
           if (!currentUser || currentUser.role !== 'root') return;
           const val = snap.val() || {};
           deletedList = Object.values(val).filter(Boolean).sort((a, b) => (b.deletedTs || 0) - (a.deletedTs || 0));
           renderRootDeletedTires();
         });
-        activeUnsubscribes.push(unsubDel);
+        activeListenerRefs.push({ dbRef: delRef, unsub: unsubDel });
 
-        const unsubUsers = onValue(ref(db, 'users'), (snap) => {
+        const usersRef = ref(db, 'users');
+        const unsubUsers = onValue(usersRef, (snap) => {
           if (!currentUser || currentUser.role !== 'root') return;
           usersMap = snap.val() || {};
           renderAdminUsersTable();
         });
-        activeUnsubscribes.push(unsubUsers);
+        activeListenerRefs.push({ dbRef: usersRef, unsub: unsubUsers });
 
-        const unsubAudit = onValue(query(ref(db, 'audit_logs'), limitToLast(100)), (snap) => {
+        const auditRef = query(ref(db, 'audit_logs'), limitToLast(100));
+        const unsubAudit = onValue(auditRef, (snap) => {
           if (!currentUser || currentUser.role !== 'root') return;
           const val = snap.val() || {};
           auditList = Object.values(val).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0));
           renderAdminAuditLogs();
         });
-        activeUnsubscribes.push(unsubAudit);
+        activeListenerRefs.push({ dbRef: auditRef, unsub: unsubAudit });
       }
     }
 
@@ -1673,10 +1586,10 @@
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         const isActive = btn.dataset.tab === tabName;
         if (isActive) {
-          btn.classList.add('bg-[#003366]', 'text-white', 'shadow-xs');
+          btn.classList.add('bg-[#002D72]', 'text-white', 'shadow-xs');
           btn.classList.remove('text-slate-600', 'dark:text-slate-300');
         } else {
-          btn.classList.remove('bg-[#003366]', 'text-white', 'shadow-xs');
+          btn.classList.remove('bg-[#002D72]', 'text-white', 'shadow-xs');
           btn.classList.add('text-slate-600', 'dark:text-slate-300');
         }
       });
@@ -1735,7 +1648,7 @@
       const unitSet = new Set();
 
       tiresList.forEach((t) => {
-        const qty = Math.max(1, parseInt(t.adet, 10) || 1);
+        const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         totalQty += qty;
         if (t.birim) unitSet.add(String(t.birim).trim());
         if (t.durum === 'Sevk Edildi') {
@@ -1819,19 +1732,19 @@
       container.innerHTML = list.map((t) => {
         const isSevk = t.durum === 'Sevk Edildi';
         const doc = resolveDocMeta(t);
-        const qty = Math.max(1, parseInt(t.adet, 10) || 1);
+        const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         const seriNo = t.seriNo || t.id;
         const ebatText = t.ebat || t.olcu || '-';
         const birimName = t.birim || ROOT_UNIT;
         const noteText = t.plakaNot || t.not || '';
 
         const statusBadge = isSevk
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-orange-50 dark:bg-orange-950/60 text-[#f37021] dark:text-orange-400 border border-orange-200 dark:border-orange-800">Sevk Edildi</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950/60 text-[#003366] dark:text-blue-400 border border-blue-200 dark:border-blue-800">Stokta</span>`;
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 border border-red-200 dark:border-red-800">Sevk Edildi</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950/60 text-[#002D72] dark:text-blue-400 border border-blue-200 dark:border-blue-800">Stokta</span>`;
 
         const docInfoHtml = doc.type
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${doc.type === 'FATURA' ? 'bg-purple-100 text-purple-800' : 'bg-orange-100 text-[#f37021]'}">${doc.typeLabel}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${doc.type === 'FATURA' ? 'bg-purple-100 text-purple-800' : 'bg-red-100 text-[#E30613]'}">${doc.typeLabel}</span>
               <span class="font-mono text-xs font-black text-slate-900 dark:text-white">${escapeHtml(doc.fullNo)}</span>
             </div>`
           : '';
@@ -1842,14 +1755,14 @@
 
         const actionBtnsHtml = canEdit
           ? `<div class="flex flex-wrap items-center gap-1.5">
-              ${!isSevk ? `<button type="button" onclick="openDispatchForTire('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#f37021] hover:bg-[#ea580c] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
+              ${!isSevk ? `<button type="button" onclick="openDispatchForTire('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
               <button type="button" onclick="openTireModal('${escapeHtml(t.id)}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">Düzenle</button>
               ${deleteBtnHtml}
             </div>`
           : `<span class="text-[11px] font-semibold text-slate-400">Salt Okunur</span>`;
 
         return `
-          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 ${isSevk ? 'border-l-[#f37021]' : 'border-l-[#003366]'} shadow-xs overflow-hidden">
+          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 ${isSevk ? 'border-l-[#E30613]' : 'border-l-[#002D72]'} shadow-xs overflow-hidden">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <!-- Sol Bilgi Bloğu -->
               <div class="space-y-1.5 flex-1 min-w-0">
@@ -1882,7 +1795,7 @@
                   <button
                     type="button"
                     onclick="printSingleBarcode('${escapeHtml(t.id)}')"
-                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#003366] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition shrink-0"
+                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002D72] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition shrink-0"
                     title="Bu kaydın CODE 128B barkodunu yazdır"
                   >
                     🖨️ Yazdır
@@ -1908,7 +1821,7 @@
         if (!unitStats[uName]) {
           unitStats[uName] = { totalQty: 0, stoktaQty: 0, sevkQty: 0, recordCount: 0 };
         }
-        const qty = Math.max(1, parseInt(t.adet, 10) || 1);
+        const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         unitStats[uName].totalQty += qty;
         unitStats[uName].recordCount += 1;
         if (t.durum === 'Sevk Edildi') unitStats[uName].sevkQty += qty;
@@ -1927,7 +1840,7 @@
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#003366] dark:text-blue-300 text-xs font-extrabold">BİRİM</span>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#002D72] dark:text-blue-300 text-xs font-extrabold">BİRİM</span>
                 <span class="text-xs font-semibold text-slate-400">${s.recordCount} kayıt</span>
               </div>
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white mt-2.5">${escapeHtml(uName)}</h3>
@@ -1938,12 +1851,12 @@
                   <div class="text-base font-black text-slate-900 dark:text-white">${s.totalQty}</div>
                 </div>
                 <div class="p-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/40">
-                  <div class="text-[10px] font-bold text-[#003366] dark:text-blue-400 uppercase">Stokta</div>
-                  <div class="text-base font-black text-[#003366] dark:text-blue-400">${s.stoktaQty}</div>
+                  <div class="text-[10px] font-bold text-[#002D72] dark:text-blue-400 uppercase">Stokta</div>
+                  <div class="text-base font-black text-[#002D72] dark:text-blue-400">${s.stoktaQty}</div>
                 </div>
-                <div class="p-2 rounded-xl bg-orange-50/70 dark:bg-orange-950/40">
-                  <div class="text-[10px] font-bold text-[#f37021] dark:text-orange-400 uppercase">Sevk</div>
-                  <div class="text-base font-black text-[#f37021] dark:text-orange-400">${s.sevkQty}</div>
+                <div class="p-2 rounded-xl bg-red-50/70 dark:bg-red-950/40">
+                  <div class="text-[10px] font-bold text-[#E30613] dark:text-red-400 uppercase">Sevk</div>
+                  <div class="text-base font-black text-[#E30613] dark:text-red-400">${s.sevkQty}</div>
                 </div>
               </div>
             </div>
@@ -1951,7 +1864,7 @@
             <button
               type="button"
               onclick="filterByUnitAndGoInventory('${escapeHtml(uName)}')"
-              class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#003366] hover:text-white text-xs font-bold transition"
+              class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#002D72] hover:text-white text-xs font-bold transition"
             >
               Bu Birimin Lastiklerini Göster →
             </button>
@@ -1994,13 +1907,14 @@
         const checked = selectedBarcodeIds.has(t.id) ? 'checked' : '';
         const seriNo = t.seriNo || t.id;
         const ebatText = t.ebat || t.olcu || '-';
+        const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         return `
           <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 cursor-pointer transition min-w-0">
-            <input type="checkbox" ${checked} onchange="toggleBarcodeSelection('${escapeHtml(t.id)}')" class="w-4 h-4 rounded text-[#003366] shrink-0" />
+            <input type="checkbox" ${checked} onchange="toggleBarcodeSelection('${escapeHtml(t.id)}')" class="w-4 h-4 rounded text-[#002D72] shrink-0" />
             <div class="flex-1 min-w-0">
-              <div class="font-mono text-xs font-extrabold text-[#003366] dark:text-blue-300 truncate">${escapeHtml(seriNo)}</div>
+              <div class="font-mono text-xs font-extrabold text-[#002D72] dark:text-blue-300 truncate">${escapeHtml(seriNo)}</div>
               <div class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(t.marka)} ${escapeHtml(t.model)} (${escapeHtml(ebatText)})</div>
-              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(t.birim || '')} • ${t.adet || 1} Adet</div>
+              <div class="text-[11px] text-slate-400 truncate">${escapeHtml(t.birim || '')} • ${qty} Adet</div>
             </div>
           </label>
         `;
@@ -2017,12 +1931,12 @@
 
     function buildLabelHtml(t) {
       const seriNo = t.seriNo || t.id;
-      const qty = Math.max(1, parseInt(t.adet, 10) || 1);
+      const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
       const ebatText = t.ebat || t.olcu || '-';
       return `
         <div class="print-label-card bg-white text-black rounded-xl border-2 border-slate-900 p-2.5 sm:p-3 flex flex-col items-center text-center shadow-2xs w-full max-w-full overflow-hidden">
           <div class="w-full flex items-center justify-between gap-1 border-b border-slate-300 pb-1.5 mb-2">
-            <span class="font-black italic text-xs tracking-tight shrink-0"><span style="color:#f37021">sürat</span><span style="color:#003366">kargo</span></span>
+            <span class="font-black italic text-xs tracking-tight shrink-0"><span style="color:#E30613">sürat</span><span style="color:#002D72">kargo</span></span>
             <span class="text-[10px] font-extrabold uppercase text-slate-700 truncate">${escapeHtml(t.birim || ROOT_UNIT)}</span>
           </div>
           <div class="text-xs font-black text-black leading-tight w-full truncate">${escapeHtml(t.marka)} ${escapeHtml(t.model)}</div>
@@ -2090,11 +2004,11 @@
       activeDocType = type === 'FATURA' ? 'FATURA' : 'TF';
       const isFat = activeDocType === 'FATURA';
       document.getElementById('btn-doc-type-tf').className = !isFat
-        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#f37021] text-white transition'
-        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-orange-900 dark:text-orange-200 transition';
+        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E30613] text-white transition'
+        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 dark:text-red-200 transition';
       document.getElementById('btn-doc-type-fatura').className = isFat
-        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#f37021] text-white transition'
-        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-orange-900 dark:text-orange-200 transition';
+        ? 'py-2 px-3 rounded-lg text-xs font-extrabold bg-[#E30613] text-white transition'
+        : 'py-2 px-3 rounded-lg text-xs font-extrabold text-red-900 dark:text-red-200 transition';
 
       document.getElementById('tf-input-group').classList.toggle('hidden', isFat);
       document.getElementById('fatura-input-group').classList.toggle('hidden', !isFat);
@@ -2139,7 +2053,7 @@
 
       birimInp.readOnly = !isRoot;
       birimInp.className = isRoot
-        ? 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#003366]'
+        ? 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#002D72]'
         : 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-sm font-bold text-slate-700 dark:text-slate-200 cursor-not-allowed';
       lockIcon.classList.toggle('hidden', isRoot);
 
@@ -2149,7 +2063,7 @@
         document.getElementById('tire-modal-title').textContent = 'Lastik Kaydını Düzenle';
         document.getElementById('tire-id').value = t.id;
         document.getElementById('tire-seri-no').value = t.seriNo || generateSerialNumber();
-        document.getElementById('tire-adet').value = Math.max(1, parseInt(t.adet, 10) || 1);
+        document.getElementById('tire-adet').value = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
         document.getElementById('tire-marka').value = t.marka;
         document.getElementById('tire-model').value = t.model;
         document.getElementById('tire-ebat').value = t.ebat || t.olcu || '';
@@ -2260,6 +2174,7 @@
         id,
         seriNo,
         adet,
+        lastikSayisi: adet,
         marka,
         model,
         ebat,
@@ -2272,7 +2187,6 @@
         belgeNo,
         plakaNot,
         ekleyen: currentUser.username,
-        ekleyenUid: currentUser.uid,
         tarih: formatNowTR(),
         ts: Date.now()
       };
@@ -2287,7 +2201,7 @@
         closeTireModal();
         showToast('Lastik kaydı ve CODE 128B barkodu kaydedildi.');
       } catch (err) {
-        showToast('Kayıt sırasında sunucu yetki veya bağlantı hatası oluştu.', 'error');
+        showToast('Kayıt sırasında bağlantı hatası oluştu.', 'error');
       } finally {
         setLoading(false);
       }
@@ -2303,9 +2217,10 @@
       if (!t) return;
 
       const ebatText = t.ebat || t.olcu || '-';
+      const qty = Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1);
       const ok = await openCustomDialog({
         title: 'Lastik Kaydını Sil',
-        message: `[${t.seriNo || t.id}] ${t.marka} ${t.model} (${ebatText} • ${t.adet || 1} Adet) kaydını silmek istiyor musunuz? Silinen kayıt Silinen Kayıtlar sekmesine aktarılacaktır.`,
+        message: `[${t.seriNo || t.id}] ${t.marka} ${t.model} (${ebatText} • ${qty} Adet) kaydını silmek istiyor musunuz? Silinen kayıt Silinen Kayıtlar sekmesine aktarılacaktır.`,
         confirmText: 'Evet, Sil'
       });
       if (!ok) return;
@@ -2319,7 +2234,7 @@
           marka: t.marka,
           model: t.model,
           ebat: ebatText,
-          adet: Math.max(1, parseInt(t.adet, 10) || 1),
+          adet: qty,
           birim: t.birim || ROOT_UNIT,
           durum: t.durum || 'Stokta',
           belgeTuru: doc.typeLabel,
@@ -2327,7 +2242,6 @@
           plakaNot: t.plakaNot || t.not || '',
           createdBy: t.ekleyen || '-',
           deletedBy: currentUser.username,
-          deletedByUid: currentUser.uid,
           deletedByRole: currentUser.role,
           deletedByBirim: currentUser.unit || ROOT_UNIT,
           deletedAt: formatNowTR(),
@@ -2345,11 +2259,11 @@
     };
 
     // =========================================================================
-    // 14. OPERATÖR ÖZ-SERVİS ŞİFRE DEĞİŞTİRME
+    // 14. OPERATÖR ÖZ-SERVİS ŞİFRE DEĞİŞTİRME (ESKİ ŞİFRE DOĞRULAMALI)
     // =========================================================================
     document.getElementById('operator-pass-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser || currentUser.role !== 'operator' || !auth.currentUser) return;
+      if (!currentUser || currentUser.role !== 'operator') return;
 
       const oldPass = document.getElementById('op-old-pass').value;
       const newPass = document.getElementById('op-new-pass').value;
@@ -2368,15 +2282,33 @@
       setLoading(true);
       btn.disabled = true;
       try {
-        const credential = EmailAuthProvider.credential(auth.currentUser.email, oldPass);
-        await reauthenticateWithCredential(auth.currentUser, credential);
-        await updatePassword(auth.currentUser, newPass);
+        const userRef = ref(db, `users/${currentUser.key}`);
+        const snap = await get(userRef);
+        const userRecord = snap.val();
+
+        if (!userRecord) {
+          throw new Error('Kullanıcı kaydı doğrulanamadı.');
+        }
+
+        const oldHash = await hashPasswordSalted(oldPass);
+        const isOldValid = userRecord.passwordHash === oldHash || (!userRecord.passwordHash && userRecord.password === oldPass);
+
+        if (!isOldValid) {
+          throw new Error('Mevcut (eski) şifreniz hatalı.');
+        }
+
+        const newHash = await hashPasswordSalted(newPass);
+        await update(userRef, {
+          passwordHash: newHash,
+          password: null,
+          updatedAt: formatNowTR()
+        });
 
         await writeAuditLog('ŞİFRE DEĞİŞİKLİĞİ', `${currentUser.username} kendi hesap şifresini güncelledi.`);
         document.getElementById('operator-pass-form').reset();
         showToast('Şifreniz başarıyla güncellendi.');
       } catch (err) {
-        showToast(translateAuthError(err), 'error');
+        showToast(err?.message || 'Şifre güncellenemedi.', 'error');
       } finally {
         setLoading(false);
         btn.disabled = false;
@@ -2402,7 +2334,7 @@
         await set(msgRef, {
           id: msgRef.key,
           senderUsername: currentUser.username,
-          senderUid: currentUser.uid,
+          senderKey: currentUser.key,
           senderBirim: currentUser.unit || ROOT_UNIT,
           category,
           subject,
@@ -2424,7 +2356,7 @@
     function renderOperatorSentMessages() {
       const container = document.getElementById('operator-sent-messages');
       if (!currentUser) return;
-      const mine = inboxList.filter((m) => m.senderUid === currentUser.uid || m.senderUsername === currentUser.username);
+      const mine = inboxList.filter((m) => m.senderKey === currentUser.key || m.senderUsername === currentUser.username);
       if (mine.length === 0) {
         container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Henüz yetkiliye gönderilmiş bir isteğiniz yok.</div>`;
         return;
@@ -2432,7 +2364,7 @@
       container.innerHTML = mine.map((m) => `
         <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-100 text-[#003366]">${escapeHtml(m.category || 'Talep')}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-100 text-[#002D72]">${escapeHtml(m.category || 'Talep')}</span>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'read' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
               ${m.status === 'read' ? '✓ Yetkili Okudu / Çözüldü' : '⏳ Beklemede'}
             </span>
@@ -2460,10 +2392,10 @@
       container.innerHTML = inboxList.map((m) => {
         const isUnread = m.status !== 'read';
         return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border ${isUnread ? 'border-l-4 border-l-[#f37021] border-orange-200 dark:border-orange-900' : 'border-slate-200 dark:border-slate-800'} shadow-xs">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border ${isUnread ? 'border-l-4 border-l-[#E30613] border-red-200 dark:border-red-900' : 'border-slate-200 dark:border-slate-800'} shadow-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950 text-[#003366] dark:text-blue-300">${escapeHtml(m.senderUsername)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950 text-[#002D72] dark:text-blue-300">${escapeHtml(m.senderUsername)}</span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Birim: ${escapeHtml(m.senderBirim)}</span>
                 <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(m.category || 'Talep')}</span>
               </div>
@@ -2513,18 +2445,18 @@
       }
 
       container.innerHTML = deletedList.map((d) => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-red-200/80 dark:border-red-900/60 border-l-4 border-l-red-600 shadow-xs">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-red-200/80 dark:border-red-900/60 border-l-4 border-l-[#E30613] shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] text-white font-mono text-xs font-extrabold">Seri No: ${escapeHtml(d.seriNo)}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 text-xs font-extrabold">${escapeHtml(d.adet)} Adet</span>
+              <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 text-xs font-extrabold">${escapeHtml(d.adet)} Adet</span>
               <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Birim: ${escapeHtml(d.birim)}</span>
             </div>
-            <span class="text-xs font-bold text-red-600">Silinme: ${escapeHtml(d.deletedAt)}</span>
+            <span class="text-xs font-bold text-[#E30613]">Silinme: ${escapeHtml(d.deletedAt)}</span>
           </div>
 
           <div class="mt-2 text-sm sm:text-base font-extrabold">
-            ${escapeHtml(d.marka)} ${escapeHtml(d.model)} — <span class="text-[#003366] dark:text-blue-300">${escapeHtml(d.ebat)}</span>
+            ${escapeHtml(d.marka)} ${escapeHtml(d.model)} — <span class="text-[#002D72] dark:text-blue-300">${escapeHtml(d.ebat)}</span>
           </div>
 
           <div class="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -2541,29 +2473,29 @@
     }
 
     // =========================================================================
-    // 17. ROOT KULLANICI YÖNETİMİ (SECONDARY AUTH WORKER)
+    // 17. ROOT KULLANICI YÖNETİMİ (REALTIME DATABASE /users)
     // =========================================================================
     function renderAdminUsersTable() {
       const tbody = document.getElementById('admin-users-tbody');
       const roleLabels = { root: 'Root Admin', operator: 'Operatör', guest: 'Misafir' };
 
-      tbody.innerHTML = Object.entries(usersMap || {}).map(([uid, u]) => {
+      tbody.innerHTML = Object.entries(usersMap || {}).map(([key, u]) => {
         if (!u) return '';
-        const isCurrentSelf = currentUser && uid === currentUser.uid;
-        const isMasterRoot = normalizeUsername(u.username) === ROOT_NORM;
+        const isCurrentSelf = currentUser && key === currentUser.key;
+        const isMasterRoot = key === ROOT_KEY || normalizeUserKey(u.username) === ROOT_KEY;
         const actions = (isMasterRoot || isCurrentSelf)
           ? `<span class="text-xs text-slate-400 font-semibold">${isMasterRoot ? 'Ana Root Hesabı' : 'Aktif Oturum'}</span>`
           : `<div class="inline-flex items-center justify-end gap-1.5">
-              <button type="button" onclick="adminEditUser('${escapeHtml(uid)}', '${escapeHtml(u.username)}', '${escapeHtml(u.unit || u.birim || '')}', '${escapeHtml(u.role || 'operator')}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">Düzenle / Şifre</button>
-              <button type="button" onclick="adminDeleteUser('${escapeHtml(uid)}', '${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold">Sil</button>
+              <button type="button" onclick="adminEditUser('${escapeHtml(key)}', '${escapeHtml(u.username)}', '${escapeHtml(u.unit || u.birim || '')}', '${escapeHtml(u.role || 'operator')}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">Düzenle / Şifre</button>
+              <button type="button" onclick="adminDeleteUser('${escapeHtml(key)}', '${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold">Sil</button>
             </div>`;
 
         return `
           <tr>
-            <td class="py-2.5 px-3 font-bold">${escapeHtml(u.username)}</td>
+            <td class="py-2.5 px-3 font-bold">${escapeHtml(u.username || key)}</td>
             <td class="py-2.5 px-3 text-xs font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(u.unit || u.birim || ROOT_UNIT)}</td>
             <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'root' ? 'bg-orange-50 text-[#f37021]' : 'bg-blue-50 text-[#003366]'}">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'root' ? 'bg-red-50 text-[#E30613]' : 'bg-blue-50 text-[#002D72]'}">
                 ${roleLabels[u.role] || u.role}
               </span>
             </td>
@@ -2585,7 +2517,7 @@
       `).join('');
     }
 
-    // Root tarafından ikincil Auth worker ile Operatör / Misafir oluşturma
+    // Root tarafından yeni Operatör / Misafir oluşturma
     document.getElementById('add-user-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentUser || currentUser.role !== 'root') return;
@@ -2594,10 +2526,10 @@
       const ubirim = document.getElementById('admin-new-birim').value.trim();
       const upass = document.getElementById('admin-new-password').value;
       const urole = document.getElementById('admin-new-role').value === 'guest' ? 'guest' : 'operator';
-      const normUser = normalizeUsername(uname);
+      const userKey = normalizeUserKey(uname);
       const submitBtn = document.getElementById('add-user-submit-btn');
 
-      if (!normUser || uname.length < 3) {
+      if (!userKey || uname.length < 3) {
         showToast('Geçerli bir kullanıcı adı girin (en az 3 karakter).', 'error');
         return;
       }
@@ -2605,11 +2537,12 @@
         showToast('Atanacak Birim alanı zorunludur.', 'error');
         return;
       }
+      if (upass.length < 6) {
+        showToast('Şifre en az 6 karakter uzunluğunda olmalıdır.', 'error');
+        return;
+      }
 
-      const duplicateUser = Object.values(usersMap || {}).some(
-        (u) => u && normalizeUsername(u.username) === normUser
-      );
-      if (normUser === ROOT_NORM || duplicateUser) {
+      if (userKey === ROOT_KEY || usersMap[userKey]) {
         showToast('Bu kullanıcı adı zaten kayıtlı.', 'error');
         return;
       }
@@ -2617,33 +2550,22 @@
       setLoading(true);
       submitBtn.disabled = true;
       try {
-        const syntheticEmail = `${normUser}@${SYNTHETIC_DOMAIN}`;
-        const cred = await createUserWithEmailAndPassword(secondaryAuth, syntheticEmail, upass);
-        const newUid = cred.user.uid;
-        await signOut(secondaryAuth);
-
-        await set(ref(db, `users/${newUid}`), {
-          uid: newUid,
+        const passHash = await hashPasswordSalted(upass);
+        await set(ref(db, `users/${userKey}`), {
+          key: userKey,
           username: uname,
-          normalizedUsername: normUser,
-          email: syntheticEmail,
+          passwordHash: passHash,
           role: urole,
           unit: ubirim,
           active: true,
           createdAt: formatNowTR()
         });
 
-        await set(ref(db, `auth_lookup/${normUser}`), {
-          uid: newUid,
-          email: syntheticEmail,
-          username: uname
-        });
-
         await writeAuditLog('KULLANICI EKLEME', `${uname} (${urole} • Birim: ${ubirim}) hesabı oluşturuldu.`);
         document.getElementById('add-user-form').reset();
         showToast(`${uname} kullanıcısı (${ubirim}) oluşturuldu.`);
       } catch (err) {
-        showToast(translateAuthError(err), 'error');
+        showToast('Kullanıcı oluşturulamadı.', 'error');
       } finally {
         setLoading(false);
         submitBtn.disabled = false;
@@ -2651,8 +2573,8 @@
     });
 
     // Root tarafından kullanıcı düzenleme & şifre belirleme
-    window.adminEditUser = async function (oldUid, username, currentBirim, currentRole) {
-      if (!currentUser || currentUser.role !== 'root' || normalizeUsername(username) === ROOT_NORM) return;
+    window.adminEditUser = async function (targetKey, username, currentBirim, currentRole) {
+      if (!currentUser || currentUser.role !== 'root' || targetKey === ROOT_KEY) return;
 
       const result = await openCustomDialog({
         title: `Kullanıcı Düzenle: ${username}`,
@@ -2663,83 +2585,56 @@
         defaultBirim: currentBirim,
         defaultRole: currentRole === 'guest' ? 'guest' : 'operator',
         confirmText: 'Güncelle',
-        confirmClass: 'bg-[#003366] hover:bg-[#0f172a]'
+        confirmClass: 'bg-[#002D72] hover:bg-[#001f52]'
       });
       if (!result) return;
 
       const nextUnit = result.birim || currentBirim || ROOT_UNIT;
       const nextRole = result.role === 'guest' ? 'guest' : 'operator';
-      const normUser = normalizeUsername(username);
 
       setLoading(true);
       try {
+        const updates = {
+          unit: nextUnit,
+          role: nextRole,
+          updatedAt: formatNowTR()
+        };
+
         if (result.password) {
           if (result.password.length < 6) {
             showToast('Yeni şifre en az 6 karakter olmalıdır.', 'error');
             return;
           }
-
-          const versionedEmail = `${normUser}.${Date.now()}@${SYNTHETIC_DOMAIN}`;
-          const cred = await createUserWithEmailAndPassword(secondaryAuth, versionedEmail, result.password);
-          const newUid = cred.user.uid;
-          await signOut(secondaryAuth);
-
-          const oldUserRecord = usersMap[oldUid] || {};
-          await set(ref(db, `users/${newUid}`), {
-            uid: newUid,
-            username,
-            normalizedUsername: normUser,
-            email: versionedEmail,
-            role: nextRole,
-            unit: nextUnit,
-            active: true,
-            createdAt: oldUserRecord.createdAt || formatNowTR(),
-            updatedAt: formatNowTR()
-          });
-
-          await set(ref(db, `auth_lookup/${normUser}`), {
-            uid: newUid,
-            email: versionedEmail,
-            username
-          });
-
-          if (oldUid !== newUid) {
-            await remove(ref(db, `users/${oldUid}`));
-          }
-
-          await writeAuditLog('KULLANICI & ŞİFRE GÜNCELLEME', `${username} şifresi ve profili güncellendi.`);
-          showToast(`${username} şifresi ve bilgileri güncellendi.`);
-        } else {
-          await update(ref(db, `users/${oldUid}`), {
-            unit: nextUnit,
-            role: nextRole,
-            updatedAt: formatNowTR()
-          });
-          await writeAuditLog('KULLANICI GÜNCELLEME', `${username} profili güncellendi (${nextRole} • Birim: ${nextUnit}).`);
-          showToast(`${username} bilgileri güncellendi.`);
+          updates.passwordHash = await hashPasswordSalted(result.password);
+          updates.password = null;
         }
+
+        await update(ref(db, `users/${targetKey}`), updates);
+        await writeAuditLog(
+          result.password ? 'KULLANICI & ŞİFRE GÜNCELLEME' : 'KULLANICI GÜNCELLEME',
+          `${username} profili güncellendi (${nextRole} • Birim: ${nextUnit}).`
+        );
+        showToast(`${username} bilgileri güncellendi.`);
       } catch (err) {
-        showToast(translateAuthError(err), 'error');
+        showToast('Kullanıcı güncellenemedi.', 'error');
       } finally {
         setLoading(false);
       }
     };
 
-    window.adminDeleteUser = async function (targetUid, username) {
-      if (!currentUser || currentUser.role !== 'root' || normalizeUsername(username) === ROOT_NORM) return;
+    window.adminDeleteUser = async function (targetKey, username) {
+      if (!currentUser || currentUser.role !== 'root' || targetKey === ROOT_KEY) return;
 
       const ok = await openCustomDialog({
         title: 'Kullanıcıyı Sil',
-        message: `${username} hesabının sistem yetkisini ve profilini kalıcı olarak silmek istediğinize emin misiniz?`,
+        message: `${username} hesabını kalıcı olarak silmek istediğinize emin misiniz?`,
         confirmText: 'Evet, Sil'
       });
       if (!ok) return;
 
       setLoading(true);
       try {
-        const normUser = normalizeUsername(username);
-        await remove(ref(db, `users/${targetUid}`));
-        await remove(ref(db, `auth_lookup/${normUser}`));
+        await remove(ref(db, `users/${targetKey}`));
         await writeAuditLog('KULLANICI SİLME', `${username} hesabı sistemden silindi.`);
         showToast(`${username} hesabı silindi.`);
       } catch (e) {
@@ -2776,7 +2671,7 @@
         const doc = resolveDocMeta(t);
         const ebatText = safeStr(t && (t.ebat || t.olcu), '-');
         const sz = parseTireSizeParts(ebatText);
-        const qty = Math.max(1, parseInt(t && t.adet, 10) || 1);
+        const qty = Math.max(1, parseInt(t && (t.adet || t.lastikSayisi), 10) || 1);
 
         rows.push([
           safeStr(t && (t.seriNo || t.id), '-'),
