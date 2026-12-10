@@ -112,82 +112,100 @@
   <style id="tema-ios-frozen-glass">
 @media screen {
   :root {
+    color-scheme: light;
     --navy: #002D72;
-    --navy-bright: #0f4db8;
+    --navy-bright: #1258c9;
     --deep: #001a44;
     --red: #E30613;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --spring: cubic-bezier(0.32, 1.28, 0.48, 1);
 
-    /* iOS Frozen Glass — Light Mode Tokens */
-    --glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(246, 250, 255, 0.62) 100%);
-    --glass-bg-elevated: linear-gradient(160deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 251, 255, 0.72) 100%);
-    --glass-sub: rgba(255, 255, 255, 0.56);
-    --glass-input: rgba(255, 255, 255, 0.68);
-    --glass-input-focus: rgba(255, 255, 255, 0.94);
-    --glass-border: rgba(255, 255, 255, 0.85);
-    --glass-border-subtle: rgba(15, 27, 51, 0.08);
-    --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.42);
-    --glass-shadow: 0 16px 40px -18px rgba(10, 28, 66, 0.2), 0 4px 12px -4px rgba(10, 28, 66, 0.06);
-    --glass-shadow-hover: 0 24px 48px -18px rgba(0, 45, 114, 0.28), 0 8px 20px -6px rgba(10, 28, 66, 0.1);
+    /* iOS Frozen Glass — Light Mode Materials */
+    --glass-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.80) 0%, rgba(247, 251, 255, 0.68) 100%);
+    --glass-bg-elevated: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(245, 250, 255, 0.78) 100%);
+    --glass-modal: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.89) 100%);
+    --glass-sub: rgba(241, 246, 253, 0.68);
+    --glass-input: rgba(255, 255, 255, 0.82);
+    --glass-input-focus: rgba(255, 255, 255, 0.98);
+    --glass-border: rgba(255, 255, 255, 0.92);
+    --glass-border-subtle: rgba(15, 27, 51, 0.09);
+    --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.98), inset 0 0 0 1px rgba(255, 255, 255, 0.48);
+    --glass-shadow: 0 14px 36px -16px rgba(10, 28, 66, 0.16), 0 4px 12px -4px rgba(10, 28, 66, 0.05);
+    --glass-shadow-hover: 0 22px 46px -16px rgba(0, 45, 114, 0.24), 0 8px 20px -6px rgba(10, 28, 66, 0.09);
   }
 
   html.dark {
-    /* iOS Frozen Glass — Dark Mode Tokens */
-    --glass-bg: linear-gradient(160deg, rgba(22, 33, 58, 0.68) 0%, rgba(12, 19, 36, 0.54) 100%);
-    --glass-bg-elevated: linear-gradient(160deg, rgba(26, 39, 68, 0.8) 0%, rgba(14, 22, 42, 0.68) 100%);
+    color-scheme: dark;
+    /* iOS Frozen Glass — Dark Mode Materials */
+    --glass-bg: linear-gradient(165deg, rgba(20, 31, 56, 0.74) 0%, rgba(12, 20, 38, 0.64) 100%);
+    --glass-bg-elevated: linear-gradient(165deg, rgba(23, 36, 64, 0.84) 0%, rgba(13, 21, 40, 0.76) 100%);
+    --glass-modal: linear-gradient(165deg, rgba(19, 30, 54, 0.94) 0%, rgba(11, 18, 34, 0.90) 100%);
     --glass-sub: rgba(255, 255, 255, 0.055);
-    --glass-input: rgba(15, 23, 42, 0.58);
-    --glass-input-focus: rgba(22, 33, 58, 0.86);
+    --glass-input: rgba(11, 18, 34, 0.72);
+    --glass-input-focus: rgba(19, 30, 54, 0.94);
     --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-border-subtle: rgba(255, 255, 255, 0.08);
-    --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-    --glass-shadow: 0 20px 46px -18px rgba(0, 0, 0, 0.68), 0 4px 14px -4px rgba(0, 0, 0, 0.4);
-    --glass-shadow-hover: 0 26px 54px -18px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(96, 165, 250, 0.18);
+    --glass-border-subtle: rgba(255, 255, 255, 0.09);
+    --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.68), 0 4px 14px -4px rgba(0, 0, 0, 0.42);
+    --glass-shadow-hover: 0 24px 52px -16px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(96, 165, 250, 0.22);
   }
 
-  /* ---- Ortam Işık Kırılması (Frozen Glass Arka Plan Derinliği) ---- */
+  /* ---- Ortam Işık Kırılması (Glacier Ice & Midnight Sapphire Arka Plan) ---- */
   html body.antialiased {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', Inter, sans-serif;
-    background-color: #e6ecf5 !important;
+    background-color: #ecf2f9 !important;
     background-image:
-      radial-gradient(at 12% 8%, rgba(14, 116, 230, 0.14) 0px, transparent 52%),
-      radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.13) 0px, transparent 48%),
-      radial-gradient(at 82% 84%, rgba(227, 6, 19, 0.06) 0px, transparent 50%),
-      radial-gradient(at 18% 88%, rgba(0, 45, 114, 0.11) 0px, transparent 55%) !important;
+      radial-gradient(at 10% 6%, rgba(14, 116, 230, 0.14) 0px, transparent 50%),
+      radial-gradient(at 90% 10%, rgba(56, 189, 248, 0.13) 0px, transparent 48%),
+      radial-gradient(at 85% 88%, rgba(0, 45, 114, 0.10) 0px, transparent 52%),
+      radial-gradient(at 15% 90%, rgba(125, 211, 252, 0.14) 0px, transparent 54%) !important;
     background-attachment: fixed !important;
   }
 
   html.dark body.antialiased {
-    background-color: #050a16 !important;
+    background-color: #060b18 !important;
     background-image:
-      radial-gradient(at 14% 10%, rgba(29, 78, 216, 0.22) 0px, transparent 52%),
-      radial-gradient(at 86% 14%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
-      radial-gradient(at 80% 85%, rgba(227, 6, 19, 0.1) 0px, transparent 50%),
-      radial-gradient(at 20% 86%, rgba(30, 58, 138, 0.2) 0px, transparent 55%) !important;
+      radial-gradient(at 12% 8%, rgba(29, 78, 216, 0.22) 0px, transparent 52%),
+      radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
+      radial-gradient(at 84% 86%, rgba(30, 58, 138, 0.20) 0px, transparent 52%),
+      radial-gradient(at 16% 88%, rgba(15, 23, 42, 0.35) 0px, transparent 56%) !important;
     background-attachment: fixed !important;
   }
 
-  /* ---- Kart & Yüzey Dili (Frozen Glass) ---- */
+  /* ---- Kart & Yüzey Dili (Regular Material Frozen Glass) ---- */
   .rounded-2xl { border-radius: 26px !important; }
   .rounded-xl { border-radius: 16px !important; }
 
-  /* Ana beyaz/koyu yüzey kartlarını buzlu cama dönüştür (barkod kutusu hariç) */
   main .bg-white:not(.barcode-white-box):not(.print-label-card),
-  #login-screen .bg-white,
+  #login-screen .bg-white {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(26px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-specular), var(--glass-shadow) !important;
+  }
+
+  /* ---- Modal & Dialog Pencereleri (Thick Material — Renk Sızmasını Önler) ---- */
   #tire-modal > div,
   #bulk-modal > div,
   #deleted-edit-modal > div,
   #about-modal > div,
   #custom-dialog > div {
-    background: var(--glass-bg) !important;
-    backdrop-filter: blur(28px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+    background: var(--glass-modal) !important;
+    backdrop-filter: blur(36px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(195%) !important;
     border: 1px solid var(--glass-border) !important;
-    box-shadow: var(--glass-specular), var(--glass-shadow) !important;
+    box-shadow: var(--glass-specular), 0 28px 64px -16px rgba(8, 18, 44, 0.36) !important;
+  }
+  html.dark #tire-modal > div,
+  html.dark #bulk-modal > div,
+  html.dark #deleted-edit-modal > div,
+  html.dark #about-modal > div,
+  html.dark #custom-dialog > div {
+    box-shadow: var(--glass-specular), 0 30px 70px -14px rgba(0, 0, 0, 0.85) !important;
   }
 
-  /* Modal içi üst/alt şerit ve iç kutular için yarı saydam cam katmanları */
+  /* Modal içi üst/alt şerit ve iç kutular için uyumlu cam katmanları */
   #tire-modal .bg-slate-50,
   #bulk-modal .bg-slate-50,
   #deleted-edit-modal .bg-slate-50,
@@ -208,23 +226,101 @@
     border-color: var(--glass-border-subtle) !important;
   }
 
+  /* Hakkında Modalı Yasal Bilgilendirme Kutusu */
+  #about-modal .bg-amber-50\/70 {
+    background: rgba(255, 251, 235, 0.78) !important;
+    border-color: rgba(245, 158, 11, 0.28) !important;
+  }
+  html.dark #about-modal .dark\:bg-slate-800\/90 {
+    background: rgba(30, 41, 59, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
+  }
+
+  /* Sevk Belge Bölümü (TF / Fatura) — Temiz Buzlu Kırmızı Cam & Tek Parça Giriş Kutuları */
+  #dispatch-section {
+    background: rgba(254, 242, 242, 0.68) !important;
+    border: 1px solid rgba(227, 6, 19, 0.18) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  }
+  html.dark #dispatch-section {
+    background: rgba(127, 29, 29, 0.18) !important;
+    border-color: rgba(248, 113, 113, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  #dispatch-section .grid.grid-cols-2,
+  #bulk-modal .grid.grid-cols-2 {
+    background: rgba(227, 6, 19, 0.08) !important;
+    border-color: rgba(227, 6, 19, 0.18) !important;
+  }
+  html.dark #dispatch-section .grid.grid-cols-2,
+  html.dark #bulk-modal .grid.grid-cols-2 {
+    background: rgba(15, 23, 42, 0.55) !important;
+    border-color: rgba(248, 113, 113, 0.22) !important;
+  }
+  #tf-input-group > div:last-child,
+  #fatura-input-group > div:last-child {
+    background: var(--glass-input) !important;
+    border: 1px solid rgba(227, 6, 19, 0.26) !important;
+    border-radius: 16px !important;
+  }
+  html.dark #tf-input-group > div:last-child,
+  html.dark #fatura-input-group > div:last-child {
+    border-color: rgba(248, 113, 113, 0.30) !important;
+  }
+  #tf-input-group span:first-child,
+  #fatura-input-group #tire-fatura-seri {
+    background: rgba(227, 6, 19, 0.08) !important;
+    border-right-color: rgba(227, 6, 19, 0.20) !important;
+  }
+  html.dark #tf-input-group span:first-child,
+  html.dark #fatura-input-group #tire-fatura-seri {
+    background: rgba(227, 6, 19, 0.18) !important;
+    color: #fca5a5 !important;
+    border-right-color: rgba(248, 113, 113, 0.24) !important;
+  }
+  #tire-tf,
+  #tire-fatura-seri,
+  #tire-fatura-sayi {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  #tire-tf:focus,
+  #tire-fatura-seri:focus,
+  #tire-fatura-sayi:focus {
+    box-shadow: none !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+  }
+  html.dark #tire-tf:focus,
+  html.dark #tire-fatura-seri:focus,
+  html.dark #tire-fatura-sayi:focus {
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+
   /* Modal arka plan perdesi (iOS Frosted Dimmer) */
   #tire-modal,
   #bulk-modal,
   #deleted-edit-modal,
   #about-modal,
   #custom-dialog {
-    background: rgba(8, 15, 32, 0.44) !important;
-    backdrop-filter: blur(14px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    background: rgba(6, 12, 28, 0.48) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
   }
 
   /* Envanter & Birim kartlarında sol vurgu şeridi korunarak cam efekti */
   #inventory-list-container > article.border-l-\[\#002D72\] {
     border-left: 4px solid #002D72 !important;
   }
+  html.dark #inventory-list-container > article.border-l-\[\#002D72\] {
+    border-left: 4px solid #3b82f6 !important;
+  }
   #inventory-list-container > article.border-l-\[\#E30613\] {
     border-left: 4px solid #E30613 !important;
+  }
+  html.dark #inventory-list-container > article.border-l-\[\#E30613\] {
+    border-left: 4px solid #f43f5e !important;
   }
 
   #inventory-list-container > article,
@@ -239,7 +335,7 @@
   #inventory-list-container > article:hover,
   #units-grid-container > div:hover,
   #root-inbox-list > div:hover {
-    transform: translateY(-2.5px);
+    transform: translateY(-2px);
     box-shadow: var(--glass-specular), var(--glass-shadow-hover) !important;
   }
 
@@ -254,14 +350,14 @@
     border-radius: 28px !important;
     background: var(--glass-bg-elevated) !important;
     border: 1px solid var(--glass-border) !important;
-    backdrop-filter: blur(32px) saturate(200%) !important;
-    -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+    backdrop-filter: blur(34px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(200%) !important;
     box-shadow: var(--glass-specular), var(--glass-shadow) !important;
     animation: rise 0.6s var(--ease) both;
   }
   header > div:first-child { display: none; }
   header > div:last-child { padding-top: 11px !important; padding-bottom: 11px !important; gap: 10px !important; }
-  header svg { height: 34px !important; width: auto; }
+  header > div:last-child > div:first-child svg { height: 34px !important; width: auto; }
   header .flex.flex-wrap { width: 100%; gap: 8px !important; }
 
   #current-user-badge {
@@ -271,15 +367,15 @@
     gap: 10px;
     padding: 5px 14px 5px 6px !important;
     border-radius: 999px !important;
-    background: rgba(0, 45, 114, 0.065) !important;
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    background: rgba(0, 45, 114, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     text-align: left;
   }
   html.dark #current-user-badge {
     background: rgba(255, 255, 255, 0.07) !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
   .ub-avatar {
     flex: none;
@@ -294,9 +390,11 @@
     background: linear-gradient(135deg, #002D72, #1d6ce0);
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 14px -5px rgba(0, 45, 114, 0.65);
   }
-  .ub-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
-  .ub-text b { font-size: 13.5px; font-weight: 800; }
-  .ub-text small { font-size: 11px; font-weight: 600; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ub-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.22; }
+  .ub-text b { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+  html.dark .ub-text b { color: #f8fafc; }
+  .ub-text small { font-size: 11px; font-weight: 600; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.dark .ub-text small { color: #94a3b8; }
 
   header button[onclick*="toggleDarkMode"] {
     width: 42px;
@@ -307,10 +405,10 @@
     place-items: center;
     background: var(--glass-sub) !important;
     border: 1px solid var(--glass-border) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
   html.dark header button[onclick*="toggleDarkMode"] {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   }
 
   #btn-export-excel, #btn-new-tire {
@@ -322,11 +420,11 @@
     font-size: 13px !important;
   }
   #btn-export-excel {
-    background: rgba(5, 150, 105, 0.14) !important;
+    background: rgba(5, 150, 105, 0.12) !important;
     backdrop-filter: blur(12px);
-    color: #047857 !important;
-    border: 1px solid rgba(5, 150, 105, 0.3) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    color: #065f46 !important;
+    border: 1px solid rgba(5, 150, 105, 0.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
   }
   html.dark #btn-export-excel {
     background: rgba(16, 185, 129, 0.16) !important;
@@ -335,9 +433,9 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
   }
   #btn-new-tire {
-    background: linear-gradient(135deg, #E30613, #ff424e) !important;
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 24px -10px rgba(227, 6, 19, 0.75) !important;
+    background: linear-gradient(135deg, #E30613, #f43f5e) !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 12px 24px -10px rgba(227, 6, 19, 0.7) !important;
   }
   @media (min-width: 768px) {
     #current-user-badge { flex: 0 1 auto; }
@@ -345,28 +443,31 @@
     #btn-export-excel, #btn-new-tire { flex: 0 0 auto; padding: 0 18px !important; }
   }
 
-  /* ---- Özet KPI Kartları (Renkli Buzlu Cam) ---- */
+  /* ---- Özet KPI Kartları (4 Farklı Yüksek Kontrastlı Buzlu Cam Tonu) ---- */
   main > section.grid { gap: 12px !important; }
   main > section.grid > div {
-    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
     border-radius: 26px !important;
     padding: 18px 18px 16px !important;
     position: relative;
     overflow: hidden;
     color: #fff;
-    background: linear-gradient(135deg, rgba(11, 31, 74, 0.9), rgba(22, 66, 148, 0.84)) !important;
-    backdrop-filter: blur(20px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(11, 31, 74, 0.55) !important;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(37, 51, 77, 0.86)) !important;
+    backdrop-filter: blur(22px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 32px -16px rgba(15, 23, 42, 0.5) !important;
   }
   main > section.grid > div:nth-child(2) {
-    background: linear-gradient(135deg, rgba(0, 45, 114, 0.9), rgba(29, 108, 224, 0.82)) !important;
+    background: linear-gradient(135deg, rgba(0, 45, 114, 0.92), rgba(21, 91, 212, 0.85)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(0, 45, 114, 0.55) !important;
   }
   main > section.grid > div:nth-child(3) {
-    background: linear-gradient(135deg, rgba(176, 5, 16, 0.9), rgba(255, 77, 87, 0.82)) !important;
+    background: linear-gradient(135deg, rgba(185, 6, 18, 0.92), rgba(235, 52, 64, 0.85)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(185, 6, 18, 0.52) !important;
   }
   main > section.grid > div:nth-child(4) {
-    background: linear-gradient(135deg, rgba(4, 120, 87, 0.9), rgba(52, 211, 153, 0.8)) !important;
+    background: linear-gradient(135deg, rgba(6, 95, 70, 0.92), rgba(16, 148, 110, 0.85)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(6, 95, 70, 0.52) !important;
   }
   main > section.grid > div::after {
     content: "";
@@ -376,12 +477,13 @@
     width: 118px;
     height: 118px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 70%);
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 70%);
     animation: float 7s ease-in-out infinite;
   }
   main > section.grid > div * { color: #fff !important; }
   main > section.grid > div .font-black { font-size: 2rem !important; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  main > section.grid > div [class*="text-[10px]"] { opacity: 0.85; }
+  main > section.grid > div [class*="text-[10px]"] { opacity: 0.88; }
 
   /* ---- Alt Gezinme Çubuğu: Dinamik Ortalanmış iOS Frozen Glass Floating Dock ---- */
   nav.flex {
@@ -404,26 +506,26 @@
     overflow-x: auto;
     scrollbar-width: none;
     border-radius: 9999px !important;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(240, 246, 255, 0.56) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.88) !important;
-    backdrop-filter: blur(34px) saturate(210%) !important;
-    -webkit-backdrop-filter: blur(34px) saturate(210%) !important;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(243, 248, 255, 0.76) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(36px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
       inset 0 -1px 0 0 rgba(15, 27, 51, 0.06),
-      0 20px 44px -12px rgba(10, 28, 66, 0.28),
-      0 6px 18px -4px rgba(10, 28, 66, 0.12) !important;
+      0 20px 44px -12px rgba(10, 28, 66, 0.24),
+      0 6px 18px -4px rgba(10, 28, 66, 0.10) !important;
     animation: island 0.65s var(--ease) both;
   }
 
   html.dark nav.flex {
-    background: linear-gradient(165deg, rgba(20, 30, 54, 0.72) 0%, rgba(10, 16, 32, 0.58) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: linear-gradient(165deg, rgba(20, 31, 56, 0.84) 0%, rgba(11, 18, 35, 0.74) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
       inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
-      0 22px 48px -12px rgba(0, 0, 0, 0.75),
-      0 6px 20px -4px rgba(0, 0, 0, 0.45) !important;
+      0 22px 48px -12px rgba(0, 0, 0, 0.78),
+      0 6px 20px -4px rgba(0, 0, 0, 0.48) !important;
   }
 
   nav.flex::-webkit-scrollbar { display: none; }
@@ -447,13 +549,13 @@
     border-radius: 9999px !important;
     font-size: 0 !important;
     white-space: nowrap;
-    color: rgba(15, 27, 51, 0.72) !important;
+    color: rgba(15, 27, 51, 0.76) !important;
     background: transparent !important;
     font-weight: 800;
     transition: all 0.45s var(--spring);
   }
   html.dark .nav-tab-btn {
-    color: rgba(255, 255, 255, 0.72) !important;
+    color: rgba(255, 255, 255, 0.76) !important;
   }
 
   .nav-tab-btn::before {
@@ -473,31 +575,31 @@
 
   .nav-tab-btn:hover {
     color: #002D72 !important;
-    background: rgba(255, 255, 255, 0.58) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
   html.dark .nav-tab-btn:hover {
     color: #fff !important;
-    background: rgba(255, 255, 255, 0.11) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
   .nav-tab-btn:hover::before { transform: scale(1.08); }
 
-  /* Aktif Sekme Kapsülü (iOS Liquid/Frozen Glass Pill) */
+  /* Aktif Sekme Kapsülü (iOS Frozen Glass Active Pill) */
   .nav-tab-btn[class*="bg-[#002D72]"] {
     font-size: 12.5px !important;
     padding: 0 18px 0 14px !important;
     color: #ffffff !important;
     background: linear-gradient(135deg, #002D72 0%, #155bd4 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.38) !important;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
       0 8px 20px -6px rgba(0, 45, 114, 0.65) !important;
   }
   html.dark .nav-tab-btn[class*="bg-[#002D72]"] {
     color: #08152e !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 236, 255, 0.88) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(226, 236, 255, 0.90) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
     box-shadow:
       inset 0 1px 0 #ffffff,
       0 8px 22px -5px rgba(255, 255, 255, 0.35) !important;
@@ -540,11 +642,11 @@
     background: rgba(255, 255, 255, 0.18);
   }
   .nav-tab-btn[data-tab="logout"]:hover {
-    background: rgba(227, 6, 19, 0.14) !important;
+    background: rgba(227, 6, 19, 0.12) !important;
     color: #b91c1c !important;
   }
   html.dark .nav-tab-btn[data-tab="logout"]:hover {
-    background: rgba(227, 6, 19, 0.26) !important;
+    background: rgba(227, 6, 19, 0.24) !important;
     color: #fff !important;
   }
 
@@ -567,31 +669,31 @@
     color: #0f1b33;
     font-size: 12.5px;
     font-weight: 800;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.84) 0%, rgba(240, 246, 255, 0.72) 100%);
-    backdrop-filter: blur(28px) saturate(200%);
-    -webkit-backdrop-filter: blur(28px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 40px -12px rgba(10, 28, 66, 0.28);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(243, 248, 255, 0.80) 100%);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 18px 40px -12px rgba(10, 28, 66, 0.26);
     animation: riseCenter 0.4s var(--ease) both;
   }
   html.dark #bulk-bar {
     color: #fff;
-    background: linear-gradient(165deg, rgba(20, 30, 54, 0.84) 0%, rgba(10, 16, 32, 0.74) 100%);
+    background: linear-gradient(165deg, rgba(22, 33, 58, 0.88) 0%, rgba(11, 18, 35, 0.80) 100%);
     border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 44px -12px rgba(0, 0, 0, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 44px -12px rgba(0, 0, 0, 0.78);
   }
   @keyframes riseCenter {
     from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
     to   { opacity: 1; transform: translateX(-50%) translateZ(0) scale(1); }
   }
   #bulk-bar.hidden { display: none !important; }
-  #bulk-clear { color: rgba(15, 27, 51, 0.65); padding: 8px 6px; font-size: 12px; }
-  html.dark #bulk-clear { color: rgba(255, 255, 255, 0.72); }
+  #bulk-clear { color: rgba(15, 27, 51, 0.68); padding: 8px 6px; font-size: 12px; }
+  html.dark #bulk-clear { color: rgba(255, 255, 255, 0.75); }
   #bulk-open {
     height: 38px;
     padding: 0 18px;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #E30613, #ff4d57);
+    background: linear-gradient(135deg, #E30613, #f43f5e);
     color: #fff;
     font-weight: 800;
     font-size: 12.5px;
@@ -610,10 +712,10 @@
 
   /* ---- Toast Bildirimleri (Frozen Glass) ---- */
   #toast-container > div {
-    backdrop-filter: blur(24px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 16px 36px -12px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 36px -12px rgba(0, 0, 0, 0.45) !important;
     border-radius: 20px !important;
   }
 
@@ -639,7 +741,7 @@
   html.dark select:focus,
   html.dark textarea:focus {
     border-color: rgba(96, 165, 250, 0.55) !important;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2) !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22) !important;
   }
 
   button { transition: transform 0.22s var(--spring), box-shadow 0.25s, background 0.25s; }
@@ -659,9 +761,9 @@
     font-weight: 800;
     background: var(--glass-bg-elevated) !important;
     border: 1px solid var(--glass-border) !important;
-    backdrop-filter: blur(22px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-    box-shadow: var(--glass-specular), 0 10px 24px -12px rgba(10, 28, 66, 0.22) !important;
+    backdrop-filter: blur(24px) saturate(185%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+    box-shadow: var(--glass-specular), 0 10px 24px -12px rgba(10, 28, 66, 0.2) !important;
   }
   #login-screen .rounded-2xl {
     border-radius: 36px !important;
@@ -672,7 +774,7 @@
   #login-screen .flex-col.items-start svg { height: 52px !important; }
   #login-screen h1 { font-size: 1.45rem; letter-spacing: -0.02em; }
   #login-screen .p-6 .mt-6 { text-align: center; }
-  #login-screen label { letter-spacing: 0.06em; opacity: 0.82; }
+  #login-screen label { letter-spacing: 0.06em; opacity: 0.85; }
   #login-screen input {
     height: 54px;
     border-radius: 18px !important;
@@ -684,8 +786,8 @@
     font-size: 15px;
     font-weight: 800;
     background: linear-gradient(135deg, #002D72, #1258c9) !important;
-    border: 1px solid rgba(255, 255, 255, 0.32) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 18px 34px -14px rgba(0, 45, 114, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 18px 34px -14px rgba(0, 45, 114, 0.8) !important;
   }
   #login-submit-btn:hover { transform: translateY(-1px); }
   #login-submit-btn:disabled { opacity: 0.6; transform: none; }
@@ -2012,6 +2114,8 @@
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#060b18' : '#ecf2f9');
       document.querySelectorAll('.theme-icon').forEach((el) => { el.textContent = isDark ? '☀️' : '🌙'; });
       document.querySelectorAll('.theme-label').forEach((el) => { el.textContent = isDark ? 'Aydınlık Mod' : 'Karanlık Mod'; });
     }
@@ -2687,7 +2791,7 @@
 
         const docInfoHtml = doc.type
           ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${doc.type === 'FATURA' ? 'bg-purple-100 text-purple-800' : 'bg-red-100 text-[#E30613]'}">${doc.typeLabel}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase ${doc.type === 'FATURA' ? 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/70' : 'bg-red-100 dark:bg-red-950/70 text-[#E30613] dark:text-red-300 border border-red-200/80 dark:border-red-800/70'}">${doc.typeLabel}</span>
               <span class="font-mono text-xs font-black text-slate-900 dark:text-white">${escapeHtml(doc.fullNo)}</span>
             </div>`
           : '';
@@ -3553,8 +3657,8 @@
       container.innerHTML = mine.map((m) => `
         <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-100 text-[#002D72]">${escapeHtml(m.category || 'Talep')}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'read' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-blue-100 dark:bg-blue-950/70 text-[#002D72] dark:text-blue-300">${escapeHtml(m.category || 'Talep')}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.status === 'read' ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300'}">
               ${m.status === 'read' ? '✓ Yetkili Okudu / Çözüldü' : '⏳ Beklemede'}
             </span>
           </div>
@@ -3586,7 +3690,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950 text-[#002D72] dark:text-blue-300">${escapeHtml(m.senderUsername)}</span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Birim: ${escapeHtml(m.senderBirim)}</span>
-                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(m.category || 'Talep')}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">${escapeHtml(m.category || 'Talep')}</span>
               </div>
               <span class="text-xs text-slate-400">${escapeHtml(m.createdAt)}</span>
             </div>
@@ -3649,7 +3753,7 @@
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-red-200/80 dark:border-red-900/60 border-l-4 border-l-[#E30613] shadow-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] text-white font-mono text-xs font-extrabold">Seri No: ${escapeHtml(d.seriNo)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0f172a] dark:bg-slate-800 dark:border dark:border-slate-700 text-white font-mono text-xs font-extrabold">Seri No: ${escapeHtml(d.seriNo)}</span>
                 <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 text-xs font-extrabold">${escapeHtml(d.adet)} Adet</span>
                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">Birim: ${escapeHtml(d.birim)}</span>
               </div>
@@ -4485,7 +4589,7 @@
             <td class="py-2.5 px-3 font-bold">${escapeHtml(u.username || key)}</td>
             <td class="py-2.5 px-3 text-xs font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(u.unit || u.birim || ROOT_UNIT)}</td>
             <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${(u.role === 'root' || u.role === 'advanced') ? 'bg-red-50 text-[#E30613]' : 'bg-blue-50 text-[#002D72]'}">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${(u.role === 'root' || u.role === 'advanced') ? 'bg-red-50 dark:bg-red-950/70 text-[#E30613] dark:text-red-300' : 'bg-blue-50 dark:bg-blue-950/70 text-[#002D72] dark:text-blue-300'}">
                 ${roleLabels[u.role] || u.role}
               </span>
             </td>
