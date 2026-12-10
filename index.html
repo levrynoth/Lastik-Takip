@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Sürat Kargo Esenyurt Aktarma Merkezi iç lastik takip ve sevk sistemi." />
+  <meta name="description" content="Sürat Kargo iç lastik takip ve sevk sistemi." />
   <meta name="theme-color" content="#002D72" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sürat Lastik" />
-  <title>Sürat Kargo | Esenyurt Aktarma Merkezi - Lastik Takip ve Sevk Sistemi</title>
+  <title>Sürat Kargo | Lastik Takip ve Sevk Sistemi</title>
 
   <!-- Dinamik Sürat Kargo PWA İkonu & Manifest -->
   <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
@@ -925,10 +925,6 @@
               <tspan fill="#E30613">sürat</tspan><tspan class="fill-[#002D72] dark:fill-blue-400">kargo</tspan>
             </text>
           </svg>
-          <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 text-[11px] font-extrabold tracking-wider text-[#002D72] dark:text-blue-300 uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-            ESENYURT AKTARMA MERKEZİ
-          </div>
         </div>
 
         <div class="mt-6">
@@ -1015,9 +1011,9 @@
               <tspan fill="#E30613">sürat</tspan><tspan class="fill-[#002D72] dark:fill-blue-400">kargo</tspan>
             </text>
           </svg>
-          <div class="mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#002D72] dark:text-blue-300 uppercase">
-            <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-            ESENYURT AKTARMA MERKEZİ
+          <div id="header-unit-badge" class="hidden mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#002D72] dark:text-blue-300 uppercase max-w-full">
+            <span class="w-2 h-2 rounded-full bg-[#E30613] shrink-0"></span>
+            <span id="header-unit-name" class="truncate"></span>
           </div>
         </div>
 
@@ -2366,6 +2362,11 @@
       document.getElementById('bulk-bar').classList.add('hidden');
       document.getElementById('bulk-modal').classList.add('hidden');
 
+      const headerUnitBadge = document.getElementById('header-unit-badge');
+      const headerUnitName = document.getElementById('header-unit-name');
+      if (headerUnitBadge) headerUnitBadge.classList.add('hidden');
+      if (headerUnitName) headerUnitName.textContent = '';
+
       statusFilter = 'ALL';
       docFilter = 'ALL';
       unitFilter = 'ALL';
@@ -2493,16 +2494,25 @@
         key: uid,
         username: profile.username || fallbackName || 'Kullanıcı',
         role: validRole,
-        unit: profile.unit || profile.birim || ROOT_UNIT
+        unit: safeStr(profile.unit || profile.birim, uid === ROOT_UID ? ROOT_UNIT : '')
       };
 
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('login-form').reset();
       document.getElementById('app-screen').classList.remove('hidden');
 
+      const headerUnitBadge = document.getElementById('header-unit-badge');
+      const headerUnitName = document.getElementById('header-unit-name');
+      if (headerUnitBadge && headerUnitName) {
+        const unitLabel = safeStr(currentUser.unit, '');
+        headerUnitName.textContent = unitLabel;
+        headerUnitBadge.classList.toggle('hidden', !unitLabel);
+      }
+
       const roleTextMap = { root: 'Root Admin', advanced: 'Advanced', operator: 'Operatör', guest: 'Misafir' };
       const ubadge = document.getElementById('current-user-badge');
-      ubadge.innerHTML = `<span class="ub-avatar">${escapeHtml((currentUser.username || '?').charAt(0).toUpperCase())}</span><span class="ub-text"><b>${escapeHtml(currentUser.username)}</b><small>${escapeHtml(currentUser.unit)} • ${escapeHtml(roleTextMap[currentUser.role])}</small></span>`;
+      const badgeSub = currentUser.unit ? `${currentUser.unit} • ${roleTextMap[currentUser.role]}` : roleTextMap[currentUser.role];
+      ubadge.innerHTML = `<span class="ub-avatar">${escapeHtml((currentUser.username || '?').charAt(0).toUpperCase())}</span><span class="ub-text"><b>${escapeHtml(currentUser.username)}</b><small>${escapeHtml(badgeSub)}</small></span>`;
 
       applyRolePermissions(currentUser.role);
       configureRoleOptions();
@@ -5060,7 +5070,7 @@
       // Satır 1: Kurumsal Lacivert Başlık
       s1Rows.push(
         `<row r="1" ht="32" customHeight="1">` +
-          strCell('A1', 'SÜRAT KARGO | ESENYURT AKTARMA MERKEZİ — LASTİK ENVANTER VE SEVKİYAT RAPORU', 1) +
+          strCell('A1', `SÜRAT KARGO | ${safeStr(currentUser && currentUser.unit, 'GENEL').toLocaleUpperCase('tr-TR')} — LASTİK ENVANTER VE SEVKİYAT RAPORU`, 1) +
           Array.from({ length: 15 }, (_, k) => strCell(`${colLetter(k + 1)}1`, '', 1)).join('') +
         `</row>`
       );
@@ -5205,7 +5215,7 @@
       );
       s2Rows.push(
         `<row r="2" ht="20" customHeight="1">` +
-          strCell('A2', `Esenyurt Aktarma Merkezi • Oluşturma Tarihi: ${formatNowTR()}`, 2) +
+          strCell('A2', `${safeStr(currentUser && currentUser.unit, 'Tüm Birimler')} • Oluşturma Tarihi: ${formatNowTR()}`, 2) +
           Array.from({ length: 6 }, (_, k) => strCell(`${colLetter(k + 1)}2`, '', 2)).join('') +
         `</row>`
       );
@@ -5404,7 +5414,7 @@
 
         const d = new Date();
         const pad = (n) => String(n).padStart(2, '0');
-        const fileName = `SuratKargo_Esenyurt_Lastik_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
+        const fileName = `SuratKargo_Lastik_Raporu_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.xlsx`;
         const blob = buildStyledWorkbookBlob(list);
 
         triggerBlobDownload(blob, fileName);
