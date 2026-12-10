@@ -176,7 +176,7 @@
   .rounded-2xl { border-radius: 26px !important; }
   .rounded-xl { border-radius: 16px !important; }
 
-  main .bg-white:not(.barcode-white-box):not(.print-label-card),
+  main .bg-white:not(.barcode-white-box):not(.print-label-card):not(.kpi-card),
   #login-screen .bg-white {
     background: var(--glass-bg) !important;
     backdrop-filter: blur(26px) saturate(185%) !important;
@@ -445,57 +445,72 @@
 
 
   /* ---- Ana Ekran Bilgi (KPI) Kartları & Lastik/Sevk Alanları Okunabilirlik İyileştirmesi ---- */
-  main > section.grid > div {
-    border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+  #kpi-summary-section > .kpi-card,
+  html.dark #kpi-summary-section > .kpi-card {
+    border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
     border-radius: 24px !important;
-    padding: 18px 20px !important;
+    padding: 16px 18px !important;
     position: relative;
     overflow: hidden;
     color: #ffffff !important;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    background-color: #1e293b !important;
+    background-image: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 26px -12px rgba(15, 23, 42, 0.45) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 12px 26px -12px rgba(15, 23, 42, 0.50) !important;
   }
-  main > section.grid > div:nth-child(2) {
-    background: linear-gradient(135deg, #002D72 0%, #164ec9 100%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(0, 45, 114, 0.48) !important;
+  #kpi-summary-section > .kpi-card.kpi-card-2,
+  html.dark #kpi-summary-section > .kpi-card.kpi-card-2 {
+    background-color: #002D72 !important;
+    background-image: linear-gradient(135deg, #001f52 0%, #002D72 52%, #1d4ed8 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 26px -12px rgba(0, 45, 114, 0.52) !important;
   }
-  main > section.grid > div:nth-child(3) {
-    background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(190, 18, 60, 0.45) !important;
+  #kpi-summary-section > .kpi-card.kpi-card-3,
+  html.dark #kpi-summary-section > .kpi-card.kpi-card-3 {
+    background-color: #be123c !important;
+    background-image: linear-gradient(135deg, #881337 0%, #be123c 52%, #e11d48 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 26px -12px rgba(190, 18, 60, 0.50) !important;
   }
-  main > section.grid > div:nth-child(4) {
-    background: linear-gradient(135deg, #065f46 0%, #0d9488 100%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(6, 95, 70, 0.45) !important;
+  #kpi-summary-section > .kpi-card.kpi-card-4,
+  html.dark #kpi-summary-section > .kpi-card.kpi-card-4 {
+    background-color: #047857 !important;
+    background-image: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0d9488 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 26px -12px rgba(6, 95, 70, 0.50) !important;
   }
-  main > section.grid > div * {
-    color: #ffffff !important;
+  #kpi-summary-section > .kpi-card * {
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
-  main > section.grid > div > div:first-child {
-    font-size: 11.5px !important;
+  #kpi-summary-section > .kpi-card > div:first-child {
+    font-size: 11px !important;
     font-weight: 800 !important;
     letter-spacing: 0.04em !important;
-    opacity: 0.96 !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    color: #f1f5f9 !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
   }
-  main > section.grid > div .font-black {
+  #kpi-summary-section > .kpi-card.kpi-card-2 > div:first-child { color: #dbeafe !important; }
+  #kpi-summary-section > .kpi-card.kpi-card-3 > div:first-child { color: #ffe4e6 !important; }
+  #kpi-summary-section > .kpi-card.kpi-card-4 > div:first-child { color: #d1fae5 !important; }
+  #kpi-summary-section > .kpi-card .font-black {
     font-size: 2.15rem !important;
     line-height: 1.05 !important;
     letter-spacing: -0.03em !important;
     font-weight: 800 !important;
+    color: #ffffff !important;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.32);
   }
-  main > section.grid > div [id$="-records"],
-  main > section.grid > div > div:last-child > span:last-child {
+  #kpi-summary-section > .kpi-card [id$="-records"],
+  #kpi-summary-section > .kpi-card > div:last-child > span:last-child {
     font-size: 12px !important;
     font-weight: 700 !important;
-    opacity: 0.94 !important;
-    background: rgba(0, 0, 0, 0.20);
-    padding: 2px 8px;
-    border-radius: 999px;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    background: rgba(0, 0, 0, 0.26) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    padding: 2px 9px !important;
+    border-radius: 999px !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   }
 
   /* Envanter kartlarında lastik sayısı, sevk edilen durumu ve belge satırlarının netliği */
@@ -850,10 +865,10 @@
     50%      { transform: translate(16px, 20px); }
   }
   .tab-panel:not(.hidden) { animation: rise 0.48s var(--ease) both; }
-  main > section.grid > div { animation: rise 0.58s var(--ease) both; }
-  main > section.grid > div:nth-child(2) { animation-delay: 0.06s; }
-  main > section.grid > div:nth-child(3) { animation-delay: 0.12s; }
-  main > section.grid > div:nth-child(4) { animation-delay: 0.18s; }
+  #kpi-summary-section > div { animation: rise 0.58s var(--ease) both; }
+  #kpi-summary-section > div:nth-child(2) { animation-delay: 0.06s; }
+  #kpi-summary-section > div:nth-child(3) { animation-delay: 0.12s; }
+  #kpi-summary-section > div:nth-child(4) { animation-delay: 0.18s; }
   #inventory-list-container > article,
   #inventory-list-container > div,
   #units-grid-container > div,
@@ -1054,36 +1069,36 @@
       </div>
 
       <!-- KPI Özet Kartları -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#0f172a] dark:border-l-slate-400 shadow-xs">
-          <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Toplam Lastik Adedi</div>
-          <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-total-qty" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white">0</span>
-            <span id="kpi-total-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
+      <section id="kpi-summary-section" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5">
+        <div class="kpi-card kpi-card-1 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+          <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Toplam Lastik Adedi</div>
+          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+            <span id="kpi-total-qty" class="text-xl sm:text-3xl font-black text-white">0</span>
+            <span id="kpi-total-records" class="text-xs font-bold text-white">(0 kayıt)</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#002D72] shadow-xs">
-          <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stoktaki Adet</div>
-          <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-stokta-qty" class="text-xl sm:text-3xl font-black text-[#002D72] dark:text-blue-400">0</span>
-            <span id="kpi-stokta-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
+        <div class="kpi-card kpi-card-2 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+          <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Stoktaki Adet</div>
+          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+            <span id="kpi-stokta-qty" class="text-xl sm:text-3xl font-black text-white">0</span>
+            <span id="kpi-stokta-records" class="text-xs font-bold text-white">(0 kayıt)</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-[#E30613] shadow-xs">
-          <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sevk Edilen Adet</div>
-          <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-sevk-qty" class="text-xl sm:text-3xl font-black text-[#E30613] dark:text-red-400">0</span>
-            <span id="kpi-sevk-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
+        <div class="kpi-card kpi-card-3 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+          <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Sevk Edilen Adet</div>
+          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+            <span id="kpi-sevk-qty" class="text-xl sm:text-3xl font-black text-white">0</span>
+            <span id="kpi-sevk-records" class="text-xs font-bold text-white">(0 kayıt)</span>
           </div>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 dark:border-slate-800 border-l-4 border-l-emerald-600 shadow-xs">
-          <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aktif Birim Sayısı</div>
-          <div class="flex items-baseline gap-1.5 mt-1">
-            <span id="kpi-unit-count" class="text-xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400">0</span>
-            <span class="text-xs font-bold text-white/95">birim</span>
+        <div class="kpi-card kpi-card-4 rounded-2xl p-3.5 sm:p-4 shadow-xs">
+          <div class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">Aktif Birim Sayısı</div>
+          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+            <span id="kpi-unit-count" class="text-xl sm:text-3xl font-black text-white">0</span>
+            <span class="text-xs font-bold text-white">birim</span>
           </div>
         </div>
       </section>
