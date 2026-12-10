@@ -97,82 +97,6 @@
       }
     }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style id="tema-v3">
-@media screen {
-  :root{--navy:#002D72;--deep:#001a44;--red:#E30613;--bg:#eceff6;--ease:cubic-bezier(.22,1,.36,1)}
-  html body.antialiased{font-family:'Plus Jakarta Sans',Inter,sans-serif;background:var(--bg)}
-  html.dark body.antialiased{background:#060b18}
-  /* ---- Kart dili ---- */
-  .rounded-2xl{border-radius:24px!important}
-  .rounded-xl{border-radius:16px!important}
-  .shadow-xs,.shadow-2xs{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -14px rgba(15,27,51,.22)!important}
-  .border-slate-200\/90,.border-slate-200{border-color:transparent!important}
-  html.dark .dark\:border-slate-800{border-color:rgba(255,255,255,.07)!important}
-  #inventory-list-container>div,#units-grid-container>div,#root-inbox-list>div,#barcode-preview-grid>*{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
-  #inventory-list-container>div:hover,#units-grid-container>div:hover{transform:translateY(-3px);box-shadow:0 22px 40px -18px rgba(0,45,114,.35)!important}
-  /* ---- Üst bar ---- */
-  header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(12px)}
-  header>div:first-child{display:none}
-  /* ---- Özet kartları ---- */
-  main>section.grid{gap:12px!important}
-  main>section.grid>div{border:0!important;border-radius:26px!important;padding:18px 18px 16px!important;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0b1f4a,#123c8c)!important}
-  main>section.grid>div:nth-child(2){background:linear-gradient(135deg,#002D72,#1560d6)!important}
-  main>section.grid>div:nth-child(3){background:linear-gradient(135deg,#b00510,#ff4d57)!important}
-  main>section.grid>div:nth-child(4){background:linear-gradient(135deg,#047857,#34d399)!important}
-  main>section.grid>div::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);animation:float 7s ease-in-out infinite}
-  main>section.grid>div *{color:#fff!important}
-  main>section.grid>div .font-black{font-size:2rem!important;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-  main>section.grid>div [class*="text-[10px]"]{opacity:.8}
-  /* ---- Gezinme: masaüstünde sol menü, telefonda yüzen çubuk ---- */
-  nav.flex{position:fixed;z-index:40;display:flex!important;gap:6px!important;border:0!important;margin:0!important;
-    background:linear-gradient(180deg,rgba(0,26,68,.94),rgba(0,45,114,.94));backdrop-filter:blur(16px);box-shadow:0 20px 50px -12px rgba(0,26,68,.55)}
-  nav.flex::-webkit-scrollbar{display:none}
-  .nav-tab-btn{color:#c7d4ee!important;border-radius:16px!important;white-space:nowrap;font-weight:700;transition:background .25s var(--ease),transform .25s var(--ease),color .2s}
-  .nav-tab-btn:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
-  .nav-tab-btn[class*="bg-[#002D72]"]{background:linear-gradient(135deg,#E30613,#ff5a63)!important;color:#fff!important;box-shadow:0 8px 20px -6px rgba(227,6,19,.7)!important}
-  @media (max-width:1023px){
-    nav.flex{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0));border-radius:26px;padding:7px!important;overflow-x:auto;flex-wrap:nowrap!important}
-    .nav-tab-btn{flex:0 0 auto;padding:11px 15px!important;font-size:12.5px!important}
-    main{padding-bottom:110px!important}
-    #toast-container{bottom:96px!important}
-  }
-  @media (min-width:1024px){
-    nav.flex{top:0;bottom:0;left:0;width:248px;flex-direction:column;flex-wrap:nowrap!important;padding:84px 14px 20px!important;overflow-y:auto;border-radius:0 32px 32px 0}
-    nav.flex::before{content:"SÜRAT LASTİK";position:absolute;top:30px;left:24px;color:#fff;font-weight:800;letter-spacing:.18em;font-size:12px}
-    .nav-tab-btn{text-align:left;width:100%;padding:13px 16px!important;font-size:13.5px!important}
-    .nav-tab-btn:hover{transform:translateX(4px)}
-    #app-screen>header,#app-screen>main{margin-left:248px}
-  }
-  /* ---- Formlar ---- */
-  input,select,textarea{border-radius:16px!important;transition:box-shadow .25s,border-color .25s}
-  input:focus,select:focus,textarea:focus{border-color:var(--navy)!important;box-shadow:0 0 0 4px rgba(0,45,114,.14)!important;outline:none}
-  button{transition:transform .2s var(--ease),box-shadow .25s,background .25s}
-  button:active{transform:scale(.97)}
-  thead tr{background:rgba(0,45,114,.06)!important}
-  * {scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
-  /* ---- Giriş ekranı ---- */
-  #login-screen{position:relative;overflow:hidden;background:linear-gradient(160deg,#001a44,#002D72 55%,#7a0a14)!important}
-  #login-screen::before,#login-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite}
-  #login-screen::before{width:380px;height:380px;background:#E30613;left:-120px;top:-100px}
-  #login-screen::after{width:420px;height:420px;background:#1560d6;right:-140px;bottom:-120px;animation-delay:-4s}
-  #login-screen>*{position:relative;z-index:1}
-  #login-screen footer p{color:rgba(255,255,255,.7)!important}
-  #login-screen .rounded-2xl{animation:rise .7s var(--ease) both;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)!important}
-  /* ---- Hareket ---- */
-  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,22px)}}
-  .tab-panel:not(.hidden){animation:rise .5s var(--ease) both}
-  main>section.grid>div{animation:rise .6s var(--ease) both}
-  main>section.grid>div:nth-child(2){animation-delay:.07s}main>section.grid>div:nth-child(3){animation-delay:.14s}main>section.grid>div:nth-child(4){animation-delay:.21s}
-  #inventory-list-container>div,#units-grid-container>div,#root-inbox-list>div{animation:rise .5s var(--ease) both}
-  #inventory-list-container>div:nth-child(2),#units-grid-container>div:nth-child(2){animation-delay:.05s}
-  #inventory-list-container>div:nth-child(3),#units-grid-container>div:nth-child(3){animation-delay:.1s}
-  #inventory-list-container>div:nth-child(4),#units-grid-container>div:nth-child(4){animation-delay:.15s}
-  #inventory-list-container>div:nth-child(n+5),#units-grid-container>div:nth-child(n+5){animation-delay:.2s}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-}
-</style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-[#E30613] selection:text-white">
 
@@ -1853,7 +1777,8 @@
           ? `<button type="button" ${callAttr('confirmDeleteTire', t.id)} class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>`
           : '';
 
-        const actionBtnsHtml = canEdit
+        const canEditThis = canEdit && (isRoot || (t.birim || ROOT_UNIT) === currentUser.unit);
+        const actionBtnsHtml = canEditThis
           ? `<div class="flex flex-wrap items-center gap-1.5">
               ${!isSevk ? `<button type="button" ${callAttr('openDispatchForTire', t.id)} class="px-2.5 py-1.5 rounded-lg bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold transition">Sevk Et</button>` : ''}
               <button type="button" ${callAttr('openTireModal', t.id)} class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">Düzenle</button>
@@ -3040,25 +2965,5 @@
       applyTheme(savedTheme);
     });
   </script>
-<script>
-(function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ['kpi-total-qty','kpi-stokta-qty','kpi-sevk-qty','kpi-unit-count'].forEach(function(id){
-    var el=document.getElementById(id); if(!el) return;
-    var shown=0, busy=false;
-    new MutationObserver(function(){
-      if(busy) return;
-      var to=parseInt(el.textContent.replace(/\D/g,''),10);
-      if(isNaN(to)||to===shown) return;
-      var from=shown, t0=performance.now(); busy=true;
-      (function step(t){
-        var p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3);
-        el.textContent=Math.round(from+(to-from)*e);
-        if(p<1) requestAnimationFrame(step); else { shown=to; busy=false; }
-      })(t0);
-    }).observe(el,{childList:true,characterData:true,subtree:true});
-  });
-})();
-</script>
 </body>
 </html>
