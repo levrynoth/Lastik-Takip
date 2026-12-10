@@ -2397,7 +2397,7 @@
     }
 
     function executeLogout(noticeText = '') {
-      try { sessionStorage.removeItem('lt_last'); sessionStorage.removeItem('lt_tab'); } catch (e) {}
+      try { sessionStorage.removeItem('lt_last'); sessionStorage.removeItem('lt_tab'); sessionStorage.removeItem('lt_kpi_cache'); } catch (e) {}
       clearAllSessionData();
       signOut(auth).catch(() => {});
       switchTab('inventory');
@@ -2754,6 +2754,21 @@
       };
     }
 
+    function restoreCachedDashboardKpis() {
+      try {
+        const raw = sessionStorage.getItem('lt_kpi_cache');
+        if (!raw) return;
+        const c = JSON.parse(raw);
+        document.getElementById('kpi-total-qty').textContent = c.totalQty ?? 0;
+        document.getElementById('kpi-total-records').textContent = `(${c.totalRecs ?? 0} kayıt)`;
+        document.getElementById('kpi-stokta-qty').textContent = c.stoktaQty ?? 0;
+        document.getElementById('kpi-stokta-records').textContent = `(${c.stoktaRecs ?? 0} kayıt)`;
+        document.getElementById('kpi-sevk-qty').textContent = c.sevkQty ?? 0;
+        document.getElementById('kpi-sevk-records').textContent = `(${c.sevkRecs ?? 0} kayıt)`;
+        document.getElementById('kpi-unit-count').textContent = c.unitCount ?? 0;
+      } catch (e) {}
+    }
+
     function updateDashboardKpis() {
       let totalQty = 0;
       let stoktaQty = 0;
@@ -2782,6 +2797,18 @@
       document.getElementById('kpi-sevk-qty').textContent = sevkQty;
       document.getElementById('kpi-sevk-records').textContent = `(${sevkRecs} kayıt)`;
       document.getElementById('kpi-unit-count').textContent = unitSet.size;
+
+      try {
+        sessionStorage.setItem('lt_kpi_cache', JSON.stringify({
+          totalQty,
+          totalRecs: tiresList.length,
+          stoktaQty,
+          stoktaRecs,
+          sevkQty,
+          sevkRecs,
+          unitCount: unitSet.size
+        }));
+      } catch (e) {}
     }
 
     function populateUnitFilterDropdown() {
@@ -5394,10 +5421,10 @@
     // =========================================================================
     // SAYFA YENİLENİNCE OTURUMU GERİ YÜKLE (sekme açık kaldığı sürece)
     // =========================================================================
-    setPersistence(auth, browserSessionPersistence).catch(() => {});
     const loginScreenEl = document.getElementById('login-screen');
     let authResolved = false;
     loginScreenEl.classList.add('hidden');
+    restoreCachedDashboardKpis();
     setTimeout(() => { if (!authResolved && !currentUser) loginScreenEl.classList.remove('hidden'); }, 3000);
 
     function showLoginAfterRestore(notice) {
@@ -5409,32 +5436,35 @@
       }
     }
 
-    onAuthStateChanged(auth, async (fbUser) => {
-      authResolved = true;
-      if (currentUser || loginInProgress) return;
-      if (!fbUser) { showLoginAfterRestore(''); return; }
+    (async function initAuthRestore() {
+      await setPersistence(auth, browserSessionPersistence).catch(() => {});
+      onAuthStateChanged(auth, async (fbUser) => {
+        authResolved = true;
+        if (currentUser || loginInProgress) return;
+        if (!fbUser) { showLoginAfterRestore(''); return; }
 
-      const last = parseInt(sessionStorage.getItem('lt_last') || '0', 10);
-      if (!last || Date.now() - last > INACTIVITY_MS) {
-        await signOut(auth).catch(() => {});
-        showLoginAfterRestore(last ? 'Uzun süre işlem yapılmadığı için oturumunuz kapatıldı. Lütfen tekrar giriş yapın.' : '');
-        return;
-      }
-
-      try {
-        const snap = await get(ref(db, `users/${fbUser.uid}`));
-        const profile = snap.val();
-        if (!profile || profile.active !== true) {
+        const last = parseInt(sessionStorage.getItem('lt_last') || '0', 10);
+        if (!last || Date.now() - last > INACTIVITY_MS) {
           await signOut(auth).catch(() => {});
-          showLoginAfterRestore('');
+          showLoginAfterRestore(last ? 'Uzun süre işlem yapılmadığı için oturumunuz kapatıldı. Lütfen tekrar giriş yapın.' : '');
           return;
         }
-        startSession(fbUser.uid, profile, fbUser.email, sessionStorage.getItem('lt_tab') || 'inventory');
-      } catch (err) {
-        await signOut(auth).catch(() => {});
-        showLoginAfterRestore('');
-      }
-    });
+
+        try {
+          const snap = await get(ref(db, `users/${fbUser.uid}`));
+          const profile = snap.val();
+          if (!profile || profile.active !== true) {
+            await signOut(auth).catch(() => {});
+            showLoginAfterRestore('');
+            return;
+          }
+          startSession(fbUser.uid, profile, fbUser.email, sessionStorage.getItem('lt_tab') || 'inventory');
+        } catch (err) {
+          await signOut(auth).catch(() => {});
+          showLoginAfterRestore('');
+        }
+      });
+    })();
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -5490,7 +5520,14 @@
     new MutationObserver(function(){
       if (isStepping) return;
       var next = parseInt(el.textContent.replace(/\D/g, ''), 10);
-      if (isNaN(next) || next === target) return;
+      if (isNaN(next)) return;
+      if (el.offsetParent === null) {
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        shown = next;
+        target = next;
+        return;
+      }
+      if (next === target && rafId === null) return;
       target = next;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
@@ -5510,6 +5547,9 @@
           rafId = requestAnimationFrame(step);
         } else {
           shown = target;
+          isStepping = true;
+          el.textContent = target;
+          isStepping = false;
           rafId = null;
         }
       }
