@@ -215,10 +215,7 @@
   /* ---- Pencereler adanın üstünde kalsın ---- */
   #tire-modal,#deleted-edit-modal{z-index:100!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   #about-modal{z-index:105!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  @keyframes tireRoll{0%{transform:translateX(-28px) rotate(0deg)}100%{transform:translateX(275px) rotate(720deg)}}
-  @keyframes roadDash{0%{background-position:0 0}100%{background-position:-48px 0}}
-  .ee-tire-run{animation:tireRoll 3.4s cubic-bezier(.4,0,.2,1) infinite}
-  .ee-road-line{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 14px,transparent 14px 24px);animation:roadDash .9s linear infinite}
+
   #custom-dialog{z-index:110!important}
   #toast-container{z-index:120!important}
   /* ---- Formlar ---- */
@@ -1141,36 +1138,36 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 3C. HAKKINDA INFO POPUP MODALI + EASTER EGG                           -->
+  <!-- 3C. HAKKINDA INFO POPUP MODALI + YASAL UYARI + ARABA YARIŞI EASTER EGG -->
   <!-- ===================================================================== -->
-  <div id="about-modal" class="hidden no-print fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeAboutModal()">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
-      <div class="h-1.5 w-full flex">
+  <div id="about-modal" class="hidden no-print fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeAboutModal()">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="h-1.5 w-full flex shrink-0">
         <div class="w-5/12 bg-[#E30613]"></div>
         <div class="w-7/12 bg-[#002D72]"></div>
       </div>
 
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#002D72] dark:text-blue-300">
           <span class="w-2 h-2 rounded-full bg-[#E30613]"></span>
-          Hakkında & Sistem Bilgisi
+          Hakkında & Yasal Bilgilendirme
         </span>
         <button type="button" onclick="closeAboutModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white transition" aria-label="Kapat">✕</button>
       </div>
 
-      <div class="p-5 sm:p-6 text-center space-y-4">
-        <div id="about-logo-trigger" onclick="triggerAboutEasterEgg()" class="inline-flex flex-col items-center cursor-pointer select-none group" title="Sürat Kargo Esenyurt Aktarma">
-          <svg class="h-11 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
+      <div class="p-4 sm:p-6 text-center space-y-4 overflow-y-auto">
+        <div id="about-logo-trigger" onclick="triggerAboutEasterEgg()" class="inline-flex flex-col items-center cursor-pointer select-none group" title="Lastik Takip ve Sevk Sistemi">
+          <svg class="h-10 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 442 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sürat Kargo">
             <path d="M22 25 C46 13, 74 9, 102 10 C82 14, 62 21, 44 33 L22 25 Z" fill="#E30613" />
             <path d="M8 79 C26 52, 48 34, 72 24 L92 31 C64 41, 36 58, 8 79 Z" fill="#002D72" />
             <text x="104" y="64" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" letter-spacing="-2.5">
               <tspan fill="#E30613">sürat</tspan><tspan class="fill-[#002D72] dark:fill-blue-400">kargo</tspan>
             </text>
           </svg>
-          <span class="mt-1.5 text-[11px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400 uppercase">Lastik Takip ve Sevk Sistemi</span>
+          <span class="mt-1 text-[11px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400 uppercase">Lastik Takip ve Sevk Sistemi</span>
         </div>
 
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-4 space-y-2.5">
+        <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-3.5 space-y-2">
           <p id="about-author-badge" onclick="triggerAboutEasterEgg()" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white cursor-pointer select-none">
             Levent Dilmeç tarafından yapılmıştır.
           </p>
@@ -1180,36 +1177,64 @@
           </p>
         </div>
 
+        <!-- Yasal Uyarı ve Sorumluluk Reddi Beyanı -->
+        <div class="rounded-2xl bg-amber-50/70 dark:bg-slate-800/90 border border-amber-200/90 dark:border-slate-700 p-3.5 sm:p-4 text-left space-y-2">
+          <div class="flex items-center gap-1.5 text-xs font-extrabold text-amber-900 dark:text-amber-300 uppercase tracking-wide">
+            <span>⚖️</span>
+            <span>Yasal Uyarı ve Sorumluluk Reddi Beyanı</span>
+          </div>
+          <div class="text-[11px] sm:text-xs leading-relaxed text-slate-700 dark:text-slate-300 space-y-1.5 max-h-40 overflow-y-auto pr-1">
+            <p>
+              <strong>1. Kurumsal Bağlantı Bulunmadığı Beyanı:</strong> Bu uygulama, <strong>Sürat Kargo Lojistik ve Dağıtım Hizmetleri A.Ş.</strong> veya bağlı ortaklıklarının resmi bir yazılımı, kurumsal altyapısı ya da bilişim sistemi <strong>değildir</strong>; ilgili şirket ile herhangi bir resmi bağı, ortaklığı, temsilciliği veya onayı bulunmamaktadır.
+            </p>
+            <p>
+              <strong>2. Gönüllülük Esası ve Ticari Amaç Gütmeme:</strong> Sistem, tamamen gönüllüler tarafından günlük saha işleyişini, birim içi stok sayımını ve lastik sevkiyat takibini kolaylaştırmak amacıyla bireysel inisiyatifle hazırlanmıştır. Bu uygulama üzerinden <strong>hiçbir ticari kazanç, gelir veya maddi menfaat elde edilmemekte</strong> olup tamamen ücretsiz olarak sunulmaktadır.
+            </p>
+            <p>
+              <strong>3. Marka ve Fikri Mülkiyet Hakları:</strong> Arayüzde yalnızca birim içi tanımlama ve görsel ayırt edicilik amacıyla yer alan "Sürat Kargo" ibaresi ve logosu ilgili hak sahibi şirketin tescilli markasıdır. Tüm marka ve telif hakları münhasıran hak sahibine ait olup, hak sahibinin talebi halinde ilgili marka unsurları derhal kaldırılacaktır.
+            </p>
+            <p>
+              <strong>4. Sorumluluk Reddi ("Olduğu Gibi" Kullanım):</strong> Uygulama <em>"olduğu gibi" (as-is)</em> sunulmaktadır. Sistemdeki kayıtlar yalnızca operasyonel takip kolaylığı niteliğindedir; resmi muhasebe, irsaliye veya fatura yerine geçmez. Kullanımdan doğabilecek veri kaybı, kesinti veya hatalı girişlerden geliştirici ve gönüllüler sorumlu tutulamaz.
+            </p>
+          </div>
+        </div>
+
         <p id="about-ee-hint" class="hidden text-[11px] font-bold text-amber-600 dark:text-amber-400"></p>
 
-        <!-- Gizli Easter Egg Kutusu -->
-        <div id="about-easter-egg" class="hidden rounded-2xl bg-gradient-to-br from-[#002D72] via-[#0b3d91] to-[#101828] text-white p-4 text-left shadow-lg border border-blue-400/30 space-y-2.5 overflow-hidden">
-          <div class="flex items-center justify-between">
+        <!-- Gizli Easter Egg: Chrome Dino Tarzı Araba Yarışı Oyunu -->
+        <div id="about-easter-egg" class="hidden rounded-2xl bg-slate-950 text-white p-3 text-left shadow-xl border border-blue-500/30 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E30613] text-[10px] font-black uppercase tracking-wider">
-              🛞 Esenyurt Ekspres Pit-Stop
+              🏎️ Esenyurt Ekspres Pist
             </span>
-            <span id="about-ee-stat" class="text-[11px] font-bold text-blue-200"></span>
-          </div>
-
-          <div class="relative h-9 rounded-xl bg-slate-950/60 border border-white/10 overflow-hidden flex items-center">
-            <div class="ee-road-line absolute left-0 right-0 bottom-1.5 h-0.5 opacity-70"></div>
-            <div class="ee-tire-run inline-flex items-center gap-1 text-lg select-none">
-              <span>🚚</span><span class="text-sm">🛞</span>
+            <div class="flex items-center gap-2">
+              <span id="ee-game-score-hud" class="font-mono text-[11px] font-extrabold text-blue-200">SKOR: 00000 • REKOR: 00000</span>
+              <button type="button" id="ee-sound-toggle" onclick="toggleEeGameSound()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold transition" title="Ses Aç/Kapat">🔊</button>
             </div>
           </div>
 
-          <p id="about-ee-message" class="text-xs leading-relaxed font-semibold text-blue-50"></p>
+          <div id="ee-canvas-wrap" class="relative w-full rounded-xl overflow-hidden border border-white/15 bg-[#071329] select-none touch-none">
+            <canvas id="ee-race-canvas" class="block w-full h-[150px] cursor-pointer"></canvas>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[10px] text-slate-300 font-medium">Zıpla: <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono">Space</kbd> / Dokun • Eğil: <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono">↓</kbd></span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="ee-btn-duck" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-[11px] font-extrabold text-amber-300 border border-white/10 select-none">⬇️ Eğil</button>
+              <button type="button" id="ee-btn-jump" class="px-3 py-1 rounded-lg bg-[#E30613] hover:bg-[#c50510] active:scale-95 text-[11px] font-extrabold text-white select-none">⬆️ Zıpla</button>
+            </div>
+          </div>
         </div>
 
         <div class="pt-1 flex items-center justify-between">
           <button
             type="button"
             onclick="triggerAboutEasterEgg(true)"
-            class="w-8 h-8 rounded-full inline-flex items-center justify-center text-sm opacity-45 hover:opacity-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            title="Sürpriz"
-            aria-label="Sürpriz"
+            class="w-8 h-8 rounded-full inline-flex items-center justify-center text-sm opacity-55 hover:opacity-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            title="Mini Araba Yarışı"
+            aria-label="Mini Araba Yarışı"
           >
-            🛞
+            🏎️
           </button>
           <button
             type="button"
@@ -3337,16 +3362,598 @@
     };
 
     // =========================================================================
-    // 16B. HAKKINDA INFO POPUP & EASTER EGG
+    // 16B. HAKKINDA INFO POPUP & CHROME DINO TARZI ARABA YARIŞI EASTER EGG
     // =========================================================================
     let aboutTapCount = 0;
-    let aboutEeIndex = 0;
-    const ABOUT_EE_MESSAGES = [
-      "🛞 Gizli Pit-Stop Kilidi Açıldı! Esenyurt Aktarma'da ne lastik biter ne sevkiyat durur — tekeriniz düz bassın, barkodunuz tek seferde okunsun! 🚚💨",
-      "⚡ Sürat Ekspres Modu: 315/80 R22.5 hazır, TF & Fatura tamam, Esenyurt Aktarma Kargo Takip Birimi tam gaz sahada!",
-      "🏁 Gece Vardiyası Özel Rozeti: Hatlar açık, stoklar sayıldı, barkodlar basıldı. Esenyurt'tan tüm birimlere selam olsun!",
-      "🔧 Kod & Saha Uyumu %100: Levent Dilmeç imzalı sistemle her lastik kendi biriminde, her sevkiyat tam vaktinde!"
-    ];
+
+    const eeGame = {
+      rafId: null,
+      running: false,
+      gameOver: false,
+      started: false,
+      lastTime: 0,
+      score: 0,
+      highScore: 0,
+      speed: 270,
+      distance: 0,
+      flashTimer: 0,
+      gameOverAt: 0,
+      soundOn: true,
+      audioCtx: null,
+      w: 420,
+      h: 150,
+      groundY: 122,
+      car: {
+        x: 42,
+        y: 94,
+        w: 44,
+        h: 22,
+        vy: 0,
+        grounded: true,
+        ducking: false,
+        wheelAngle: 0
+      },
+      obstacles: [],
+      nextSpawnIn: 1.1,
+      clouds: [
+        { x: 70, y: 24, s: 1 },
+        { x: 220, y: 36, s: 0.8 },
+        { x: 350, y: 18, s: 1.15 }
+      ],
+      skyline: [
+        { x: 10, w: 38, h: 28 },
+        { x: 64, w: 52, h: 38 },
+        { x: 132, w: 34, h: 22 },
+        { x: 185, w: 60, h: 42 },
+        { x: 265, w: 45, h: 30 },
+        { x: 330, w: 55, h: 35 },
+        { x: 400, w: 42, h: 26 }
+      ]
+    };
+
+    try {
+      eeGame.highScore = parseInt(localStorage.getItem('surat_lastik_car_highscore') || '0', 10) || 0;
+    } catch (e) {
+      eeGame.highScore = 0;
+    }
+
+    function playEeTone(freq, duration, type = 'square', gainVal = 0.04) {
+      if (!eeGame.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!eeGame.audioCtx) eeGame.audioCtx = new AudioCtx();
+        if (eeGame.audioCtx.state === 'suspended') eeGame.audioCtx.resume();
+        const osc = eeGame.audioCtx.createOscillator();
+        const gain = eeGame.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, eeGame.audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, eeGame.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, eeGame.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(eeGame.audioCtx.destination);
+        osc.start();
+        osc.stop(eeGame.audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    window.toggleEeGameSound = function () {
+      eeGame.soundOn = !eeGame.soundOn;
+      const btn = document.getElementById('ee-sound-toggle');
+      if (btn) btn.textContent = eeGame.soundOn ? '🔊' : '🔇';
+    };
+
+    function resizeEeCanvas() {
+      const canvas = document.getElementById('ee-race-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const logicalW = Math.max(260, Math.round(rect.width || 420));
+      const logicalH = 150;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      eeGame.w = logicalW;
+      eeGame.h = logicalH;
+      eeGame.groundY = 122;
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function updateEeHud() {
+      const hud = document.getElementById('ee-game-score-hud');
+      if (!hud) return;
+      const s = String(Math.floor(eeGame.score)).padStart(5, '0');
+      const hi = String(Math.floor(eeGame.highScore)).padStart(5, '0');
+      hud.textContent = `SKOR: ${s} • REKOR: ${hi}`;
+    }
+
+    function resetEeRound() {
+      eeGame.score = 0;
+      eeGame.speed = 270;
+      eeGame.distance = 0;
+      eeGame.flashTimer = 0;
+      eeGame.gameOver = false;
+      eeGame.started = true;
+      eeGame.obstacles = [];
+      eeGame.nextSpawnIn = 0.85;
+      eeGame.car.h = 22;
+      eeGame.car.y = eeGame.groundY - eeGame.car.h;
+      eeGame.car.vy = 0;
+      eeGame.car.grounded = true;
+      eeGame.car.ducking = false;
+      updateEeHud();
+    }
+
+    function triggerEeJump() {
+      if (!eeGame.started) {
+        resetEeRound();
+        eeGame.car.vy = -445;
+        eeGame.car.grounded = false;
+        playEeTone(520, 0.11, 'square', 0.04);
+        return;
+      }
+      if (eeGame.gameOver) {
+        if (performance.now() - eeGame.gameOverAt > 260) {
+          resetEeRound();
+          playEeTone(520, 0.11, 'square', 0.04);
+        }
+        return;
+      }
+      if (eeGame.car.grounded) {
+        eeGame.car.ducking = false;
+        eeGame.car.h = 22;
+        eeGame.car.vy = -455;
+        eeGame.car.grounded = false;
+        playEeTone(540, 0.12, 'square', 0.04);
+      }
+    }
+
+    function setEeDuck(active) {
+      if (!eeGame.started || eeGame.gameOver) return;
+      eeGame.car.ducking = Boolean(active);
+      if (eeGame.car.ducking) {
+        if (!eeGame.car.grounded) {
+          eeGame.car.vy = Math.max(eeGame.car.vy, 520);
+        } else {
+          eeGame.car.h = 14;
+          eeGame.car.y = eeGame.groundY - eeGame.car.h;
+        }
+      } else {
+        eeGame.car.h = 22;
+        if (eeGame.car.grounded) {
+          eeGame.car.y = eeGame.groundY - eeGame.car.h;
+        }
+      }
+    }
+
+    function spawnEeObstacle() {
+      const scoreNow = Math.floor(eeGame.score);
+      const roll = Math.random();
+      let type = 'tires';
+      let w = 22;
+      let h = 24;
+      let y = eeGame.groundY - h;
+
+      if (scoreNow > 220 && roll < 0.24) {
+        type = 'drone';
+        w = 30;
+        h = 14;
+        y = eeGame.groundY - 33;
+      } else if (roll < 0.52) {
+        type = 'tires';
+        const count = scoreNow > 120 && Math.random() < 0.45 ? 2 : 1;
+        w = count === 2 ? 36 : 20;
+        h = count === 2 ? 24 : 20;
+        y = eeGame.groundY - h;
+      } else if (roll < 0.8) {
+        type = 'barrier';
+        w = 24;
+        h = 25;
+        y = eeGame.groundY - h;
+      } else {
+        type = 'cones';
+        w = 28;
+        h = 21;
+        y = eeGame.groundY - h;
+      }
+
+      eeGame.obstacles.push({
+        type,
+        x: eeGame.w + 18,
+        y,
+        w,
+        h,
+        passed: false
+      });
+    }
+
+    function drawEeCar(ctx, c) {
+      ctx.save();
+      const x = c.x;
+      const y = c.y;
+      const w = c.w;
+      const h = c.h;
+
+      // Egzoz alevi (zıplarken veya hızlanınca)
+      if (!c.grounded || (eeGame.started && !eeGame.gameOver && Math.floor(eeGame.distance / 14) % 2 === 0)) {
+        ctx.fillStyle = !c.grounded ? '#fbbf24' : '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(x - 1, y + h - 8);
+        ctx.lineTo(x - (!c.grounded ? 13 : 8), y + h - 6);
+        ctx.lineTo(x - 1, y + h - 3);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Gövde alt şasi (Lacivert #002D72)
+      ctx.fillStyle = '#002D72';
+      ctx.beginPath();
+      ctx.roundRect(x, y + h * 0.42, w, h * 0.46, 4);
+      ctx.fill();
+
+      // Gövde üst yarış kabini (Kırmızı #E30613)
+      ctx.fillStyle = '#E30613';
+      ctx.beginPath();
+      ctx.moveTo(x + 4, y + h * 0.46);
+      ctx.lineTo(x + 11, y + 1);
+      ctx.lineTo(x + w - 13, y + 1);
+      ctx.lineTo(x + w - 4, y + h * 0.46);
+      ctx.closePath();
+      ctx.fill();
+
+      // Arka spoyler
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x + 1, y + 1, 5, 3);
+
+      // Ön cam
+      ctx.fillStyle = '#93c5fd';
+      ctx.beginPath();
+      ctx.moveTo(x + w - 14, y + 3);
+      ctx.lineTo(x + w - 7, y + h * 0.44);
+      ctx.lineTo(x + w - 15, y + h * 0.44);
+      ctx.closePath();
+      ctx.fill();
+
+      // Ön far ışığı
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(x + w - 3, y + h * 0.52, 3, 3);
+
+      // Tekerlekler (Dönen jantlar)
+      const wheels = [x + 10, x + w - 10];
+      wheels.forEach((wx) => {
+        const wy = y + h - 2;
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(wx, wy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(wx, wy, 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(wx + Math.cos(c.wheelAngle) * 2.5, wy + Math.sin(c.wheelAngle) * 2.5);
+        ctx.lineTo(wx - Math.cos(c.wheelAngle) * 2.5, wy - Math.sin(c.wheelAngle) * 2.5);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawEeObstacle(ctx, ob) {
+      ctx.save();
+      if (ob.type === 'tires') {
+        const cols = ob.w > 28 ? 2 : 1;
+        for (let i = 0; i < cols; i++) {
+          const cx = ob.x + 10 + i * 16;
+          const cy = ob.y + ob.h - 10;
+          ctx.fillStyle = '#111827';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (ob.type === 'barrier') {
+        ctx.fillStyle = '#E30613';
+        ctx.beginPath();
+        ctx.roundRect(ob.x, ob.y, ob.w, ob.h - 4, 3);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(ob.x + 3, ob.y + 4, ob.w - 6, 4);
+        ctx.fillRect(ob.x + 3, ob.y + 12, ob.w - 6, 4);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(ob.x + 3, ob.y + ob.h - 4, 3, 4);
+        ctx.fillRect(ob.x + ob.w - 6, ob.y + ob.h - 4, 3, 4);
+      } else if (ob.type === 'cones') {
+        [0, 13].forEach((dx) => {
+          const bx = ob.x + dx;
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(bx + 7, ob.y);
+          ctx.lineTo(bx + 14, ob.y + ob.h);
+          ctx.lineTo(bx, ob.y + ob.h);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(bx + 3, ob.y + 9, 8, 3);
+        });
+      } else if (ob.type === 'drone') {
+        // Uçan kargo dronu (eğilerek altından geçilebilir)
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.roundRect(ob.x + 5, ob.y + 4, ob.w - 10, 8, 3);
+        ctx.fill();
+        ctx.fillStyle = '#E30613';
+        ctx.fillRect(ob.x + 11, ob.y + 11, 8, 4);
+        const propOffset = Math.floor(performance.now() / 55) % 2 === 0 ? 0 : 3;
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ob.x + propOffset, ob.y + 2);
+        ctx.lineTo(ob.x + 11 - propOffset, ob.y + 2);
+        ctx.moveTo(ob.x + ob.w - 11 + propOffset, ob.y + 2);
+        ctx.lineTo(ob.x + ob.w - propOffset, ob.y + 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function renderEeFrame() {
+      const canvas = document.getElementById('ee-race-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const W = eeGame.w;
+      const H = eeGame.h;
+      const gY = eeGame.groundY;
+
+      // Gece otoyol gökyüzü gradyanı
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, gY);
+      skyGrad.addColorStop(0, '#050d1f');
+      skyGrad.addColorStop(1, '#0b2559');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, gY);
+
+      // Bulutlar
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      eeGame.clouds.forEach((cl) => {
+        ctx.beginPath();
+        ctx.arc(cl.x, cl.y, 10 * cl.s, 0, Math.PI * 2);
+        ctx.arc(cl.x + 10 * cl.s, cl.y - 3 * cl.s, 8 * cl.s, 0, Math.PI * 2);
+        ctx.arc(cl.x + 19 * cl.s, cl.y, 9 * cl.s, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Uzak depo & şehir silüeti
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+      eeGame.skyline.forEach((b) => {
+        ctx.fillRect(b.x, gY - b.h, b.w, b.h);
+      });
+
+      // Asfalt pist zemini
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, gY, W, H - gY);
+
+      // Kırmızı-Beyaz pist kenar bordürü
+      const curbStep = 24;
+      const curbShift = Math.floor(eeGame.distance) % (curbStep * 2);
+      for (let cx = -curbStep * 2; cx < W + curbStep * 2; cx += curbStep) {
+        const idx = Math.floor((cx + curbShift) / curbStep);
+        ctx.fillStyle = idx % 2 === 0 ? '#E30613' : '#f8fafc';
+        ctx.fillRect(cx - (eeGame.distance % curbStep), gY, curbStep, 4);
+      }
+
+      // Orta şerit kesik beyaz çizgileri
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      const dashW = 22;
+      const dashGap = 42;
+      const dashOffset = eeGame.distance % dashGap;
+      for (let dx = -dashGap; dx < W + dashGap; dx += dashGap) {
+        ctx.fillRect(dx - dashOffset, gY + 13, dashW, 3);
+      }
+
+      // Engeller ve Yarış Arabası
+      eeGame.obstacles.forEach((ob) => drawEeObstacle(ctx, ob));
+      drawEeCar(ctx, eeGame.car);
+
+      // Başlangıç veya Oyun Bitti Katmanı
+      if (!eeGame.started) {
+        ctx.fillStyle = 'rgba(5, 13, 31, 0.58)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🏁 ESENYURT EKSPRES YARIŞI', W / 2, 56);
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Başlamak ve zıplamak için dokun veya SPACE tuşuna bas', W / 2, 76);
+      } else if (eeGame.gameOver) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '900 14px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('💥 KAZA YAPTIN! OYUN BİTTİ', W / 2, 52);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 11.5px Inter, sans-serif';
+        ctx.fillText(`Skor: ${Math.floor(eeGame.score)}  •  En Yüksek: ${Math.floor(eeGame.highScore)}`, W / 2, 72);
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Tekrar yarışmak için dokun veya SPACE tuşuna bas', W / 2, 92);
+      }
+    }
+
+    function stepEeGame(now) {
+      if (!eeGame.running) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - eeGame.lastTime) / 1000));
+      eeGame.lastTime = now;
+
+      if (eeGame.started && !eeGame.gameOver) {
+        eeGame.speed = Math.min(620, eeGame.speed + dt * 11);
+        eeGame.distance += eeGame.speed * dt;
+        const prevHundred = Math.floor(eeGame.score / 100);
+        eeGame.score += dt * 14 * (eeGame.speed / 270);
+        const newHundred = Math.floor(eeGame.score / 100);
+
+        if (newHundred > prevHundred && newHundred > 0) {
+          playEeTone(880, 0.14, 'triangle', 0.05);
+        }
+
+        if (eeGame.score > eeGame.highScore) {
+          eeGame.highScore = Math.floor(eeGame.score);
+          try {
+            localStorage.setItem('surat_lastik_car_highscore', String(eeGame.highScore));
+          } catch (e) {}
+        }
+        updateEeHud();
+
+        // Araba fiziği
+        const c = eeGame.car;
+        c.wheelAngle += (eeGame.speed * dt) / 6;
+        if (!c.grounded) {
+          c.vy += 1280 * dt;
+          c.y += c.vy * dt;
+          if (c.y >= eeGame.groundY - c.h) {
+            c.y = eeGame.groundY - c.h;
+            c.vy = 0;
+            c.grounded = true;
+            if (c.ducking) {
+              c.h = 14;
+              c.y = eeGame.groundY - c.h;
+            }
+          }
+        }
+
+        // Arka plan paralaks hareketi
+        eeGame.clouds.forEach((cl) => {
+          cl.x -= eeGame.speed * 0.12 * dt;
+          if (cl.x < -35) cl.x = eeGame.w + 30;
+        });
+        eeGame.skyline.forEach((b) => {
+          b.x -= eeGame.speed * 0.28 * dt;
+          if (b.x + b.w < 0) b.x = eeGame.w + 20;
+        });
+
+        // Engel üretimi ve hareketi
+        eeGame.nextSpawnIn -= dt;
+        if (eeGame.nextSpawnIn <= 0) {
+          spawnEeObstacle();
+          const minGap = Math.max(0.68, 1.35 - (eeGame.speed - 270) / 480);
+          eeGame.nextSpawnIn = minGap + Math.random() * 0.65;
+        }
+
+        const pad = 4;
+        for (let i = eeGame.obstacles.length - 1; i >= 0; i--) {
+          const ob = eeGame.obstacles[i];
+          ob.x -= eeGame.speed * dt;
+          if (ob.x + ob.w < -20) {
+            eeGame.obstacles.splice(i, 1);
+            continue;
+          }
+
+          // AABB çarpışma kontrolü (adil tolerans payı ile)
+          const hit =
+            c.x + pad < ob.x + ob.w - pad &&
+            c.x + c.w - pad > ob.x + pad &&
+            c.y + pad < ob.y + ob.h - pad &&
+            c.y + c.h - pad > ob.y + pad;
+
+          if (hit) {
+            eeGame.gameOver = true;
+            eeGame.gameOverAt = performance.now();
+            playEeTone(155, 0.25, 'sawtooth', 0.06);
+            break;
+          }
+        }
+      } else if (!eeGame.started) {
+        eeGame.distance += 90 * dt;
+        eeGame.car.wheelAngle += 14 * dt;
+      }
+
+      renderEeFrame();
+      eeGame.rafId = requestAnimationFrame(stepEeGame);
+    }
+
+    function startEeGameLoop() {
+      resizeEeCanvas();
+      updateEeHud();
+      if (eeGame.running) return;
+      eeGame.running = true;
+      eeGame.lastTime = performance.now();
+      eeGame.rafId = requestAnimationFrame(stepEeGame);
+    }
+
+    function stopEeGameLoop() {
+      eeGame.running = false;
+      if (eeGame.rafId) {
+        cancelAnimationFrame(eeGame.rafId);
+        eeGame.rafId = null;
+      }
+    }
+
+    function bindEeGameControls() {
+      const canvas = document.getElementById('ee-race-canvas');
+      const jumpBtn = document.getElementById('ee-btn-jump');
+      const duckBtn = document.getElementById('ee-btn-duck');
+      if (!canvas || canvas.dataset.bound === '1') return;
+      canvas.dataset.bound = '1';
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        triggerEeJump();
+      });
+
+      if (jumpBtn) {
+        jumpBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          triggerEeJump();
+        });
+      }
+
+      if (duckBtn) {
+        duckBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          setEeDuck(true);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+          duckBtn.addEventListener(ev, () => setEeDuck(false));
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        const eeBox = document.getElementById('about-easter-egg');
+        if (eeBox && !eeBox.classList.contains('hidden')) {
+          resizeEeCanvas();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const aboutM = document.getElementById('about-modal');
+      const eeBox = document.getElementById('about-easter-egg');
+      if (!aboutM || aboutM.classList.contains('hidden') || !eeBox || eeBox.classList.contains('hidden')) return;
+
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+        e.preventDefault();
+        triggerEeJump();
+      } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+        e.preventDefault();
+        setEeDuck(true);
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+        setEeDuck(false);
+      }
+    });
 
     window.openAboutModal = function () {
       aboutTapCount = 0;
@@ -3354,21 +3961,27 @@
       const eeBox = document.getElementById('about-easter-egg');
       if (hint) { hint.textContent = ''; hint.classList.add('hidden'); }
       if (eeBox) eeBox.classList.add('hidden');
+      stopEeGameLoop();
       document.getElementById('about-modal').classList.remove('hidden');
     };
 
     window.closeAboutModal = function () {
+      stopEeGameLoop();
       document.getElementById('about-modal').classList.add('hidden');
     };
 
     window.triggerAboutEasterEgg = function (instant = false) {
       const hint = document.getElementById('about-ee-hint');
       const eeBox = document.getElementById('about-easter-egg');
-      const msgEl = document.getElementById('about-ee-message');
-      const statEl = document.getElementById('about-ee-stat');
-      if (!eeBox || !msgEl) return;
+      if (!eeBox) return;
 
       if (instant) {
+        if (!eeBox.classList.contains('hidden')) {
+          stopEeGameLoop();
+          eeBox.classList.add('hidden');
+          aboutTapCount = 0;
+          return;
+        }
         aboutTapCount = 5;
       } else {
         aboutTapCount += 1;
@@ -3377,18 +3990,18 @@
       if (aboutTapCount < 5) {
         if (aboutTapCount >= 2 && hint) {
           const rem = 5 - aboutTapCount;
-          hint.textContent = `Teker dönüyor... (${rem} dokunuş kaldı) 🛞`;
+          hint.textContent = `Motor ısınıyor... (${rem} dokunuş kaldı) 🏎️`;
           hint.classList.remove('hidden');
         }
         return;
       }
 
       if (hint) hint.classList.add('hidden');
-      const totalQty = tiresList.reduce((sum, t) => sum + Math.max(1, parseInt(t.adet || t.lastikSayisi, 10) || 1), 0);
-      if (statEl) statEl.textContent = `${totalQty} Lastik Takipte`;
-      msgEl.textContent = ABOUT_EE_MESSAGES[aboutEeIndex % ABOUT_EE_MESSAGES.length];
-      aboutEeIndex += 1;
       eeBox.classList.remove('hidden');
+      bindEeGameControls();
+      eeGame.started = false;
+      eeGame.gameOver = false;
+      startEeGameLoop();
     };
 
     // =========================================================================
