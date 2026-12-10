@@ -34,7 +34,7 @@
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     html, body {
@@ -443,47 +443,95 @@
     #btn-export-excel, #btn-new-tire { flex: 0 0 auto; padding: 0 18px !important; }
   }
 
-  /* ---- Özet KPI Kartları (4 Farklı Yüksek Kontrastlı Buzlu Cam Tonu) ---- */
-  main > section.grid { gap: 12px !important; }
+
+  /* ---- Ana Ekran Bilgi (KPI) Kartları & Lastik/Sevk Alanları Okunabilirlik İyileştirmesi ---- */
   main > section.grid > div {
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
-    border-radius: 26px !important;
-    padding: 18px 18px 16px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+    border-radius: 24px !important;
+    padding: 18px 20px !important;
     position: relative;
     overflow: hidden;
-    color: #fff;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(37, 51, 77, 0.86)) !important;
-    backdrop-filter: blur(22px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 32px -16px rgba(15, 23, 42, 0.5) !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 26px -12px rgba(15, 23, 42, 0.45) !important;
   }
   main > section.grid > div:nth-child(2) {
-    background: linear-gradient(135deg, rgba(0, 45, 114, 0.92), rgba(21, 91, 212, 0.85)) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(0, 45, 114, 0.55) !important;
+    background: linear-gradient(135deg, #002D72 0%, #164ec9 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(0, 45, 114, 0.48) !important;
   }
   main > section.grid > div:nth-child(3) {
-    background: linear-gradient(135deg, rgba(185, 6, 18, 0.92), rgba(235, 52, 64, 0.85)) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(185, 6, 18, 0.52) !important;
+    background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(190, 18, 60, 0.45) !important;
   }
   main > section.grid > div:nth-child(4) {
-    background: linear-gradient(135deg, rgba(6, 95, 70, 0.92), rgba(16, 148, 110, 0.85)) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 16px 32px -16px rgba(6, 95, 70, 0.52) !important;
+    background: linear-gradient(135deg, #065f46 0%, #0d9488 100%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px -12px rgba(6, 95, 70, 0.45) !important;
   }
-  main > section.grid > div::after {
-    content: "";
-    position: absolute;
-    right: -28px;
-    top: -28px;
-    width: 118px;
-    height: 118px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 70%);
-    animation: float 7s ease-in-out infinite;
+  main > section.grid > div * {
+    color: #ffffff !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
-  main > section.grid > div * { color: #fff !important; }
-  main > section.grid > div .font-black { font-size: 2rem !important; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  main > section.grid > div [class*="text-[10px]"] { opacity: 0.88; }
+  main > section.grid > div > div:first-child {
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    opacity: 0.96 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+  main > section.grid > div .font-black {
+    font-size: 2.15rem !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.03em !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  main > section.grid > div [id$="-records"],
+  main > section.grid > div > div:last-child > span:last-child {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    opacity: 0.94 !important;
+    background: rgba(0, 0, 0, 0.20);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Envanter kartlarında lastik sayısı, sevk edilen durumu ve belge satırlarının netliği */
+  #inventory-list-container article {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #inventory-list-container article span.bg-emerald-50 {
+    background-color: #dcfce7 !important;
+    color: #065f46 !important;
+    border-color: #86efac !important;
+  }
+  html.dark #inventory-list-container article span.dark\:bg-emerald-950\/50 {
+    background-color: #064e3b !important;
+    color: #a7f3d0 !important;
+    border-color: #10b981 !important;
+  }
+  #inventory-list-container article span.bg-red-50 {
+    background-color: #ffe4e6 !important;
+    color: #9f1239 !important;
+    border-color: #fda4af !important;
+  }
+  html.dark #inventory-list-container article span.dark\:bg-red-950\/60 {
+    background-color: #881337 !important;
+    color: #fecdd3 !important;
+    border-color: #fb7185 !important;
+  }
+  #inventory-list-container article span.bg-blue-50 {
+    background-color: #dbeafe !important;
+    color: #002D72 !important;
+    border-color: #93c5fd !important;
+  }
+  html.dark #inventory-list-container article span.dark\:bg-blue-950\/60 {
+    background-color: #1e3a8a !important;
+    color: #bfdbfe !important;
+    border-color: #60a5fa !important;
+  }
 
   /* ---- Alt Gezinme Çubuğu: Dinamik Ortalanmış iOS Frozen Glass Floating Dock ---- */
   nav.flex {
@@ -1011,7 +1059,7 @@
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Toplam Lastik Adedi</div>
           <div class="flex items-baseline gap-1.5 mt-1">
             <span id="kpi-total-qty" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white">0</span>
-            <span id="kpi-total-records" class="text-[11px] font-semibold text-slate-400">(0 kayıt)</span>
+            <span id="kpi-total-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
           </div>
         </div>
 
@@ -1019,7 +1067,7 @@
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Stoktaki Adet</div>
           <div class="flex items-baseline gap-1.5 mt-1">
             <span id="kpi-stokta-qty" class="text-xl sm:text-3xl font-black text-[#002D72] dark:text-blue-400">0</span>
-            <span id="kpi-stokta-records" class="text-[11px] font-semibold text-slate-400">(0 kayıt)</span>
+            <span id="kpi-stokta-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
           </div>
         </div>
 
@@ -1027,7 +1075,7 @@
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Sevk Edilen Adet</div>
           <div class="flex items-baseline gap-1.5 mt-1">
             <span id="kpi-sevk-qty" class="text-xl sm:text-3xl font-black text-[#E30613] dark:text-red-400">0</span>
-            <span id="kpi-sevk-records" class="text-[11px] font-semibold text-slate-400">(0 kayıt)</span>
+            <span id="kpi-sevk-records" class="text-xs font-bold text-white/95">(0 kayıt)</span>
           </div>
         </div>
 
@@ -1035,7 +1083,7 @@
           <div class="text-[10px] sm:text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Aktif Birim Sayısı</div>
           <div class="flex items-baseline gap-1.5 mt-1">
             <span id="kpi-unit-count" class="text-xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400">0</span>
-            <span class="text-[11px] font-semibold text-slate-400">birim</span>
+            <span class="text-xs font-bold text-white/95">birim</span>
           </div>
         </div>
       </section>
