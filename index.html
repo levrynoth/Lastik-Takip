@@ -184,6 +184,10 @@
   .nav-tab-btn[data-tab="logout"]{color:#ff8a91!important;margin-left:6px;position:relative}
   .nav-tab-btn[data-tab="logout"]::after{content:"";position:absolute;left:-5px;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.18)}
   .nav-tab-btn[data-tab="logout"]:hover{background:rgba(227,6,19,.22)!important;color:#fff!important}
+  /* ---- Pencereler adanın üstünde kalsın ---- */
+  #tire-modal{z-index:100!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #custom-dialog{z-index:110!important}
+  #toast-container{z-index:120!important}
   /* ---- Formlar ---- */
   input,select,textarea{border-radius:16px!important;transition:box-shadow .25s,border-color .25s}
   input:focus,select:focus,textarea:focus{border-color:var(--navy)!important;box-shadow:0 0 0 4px rgba(0,45,114,.14)!important;outline:none}
