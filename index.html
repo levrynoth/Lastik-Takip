@@ -191,14 +191,33 @@
   button:active{transform:scale(.97)}
   thead tr{background:rgba(0,45,114,.06)!important}
   * {scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
-  /* ---- Giriş ekranı ---- */
-  #login-screen{position:relative;overflow:hidden;background:linear-gradient(160deg,#001a44,#002D72 55%,#7a0a14)!important}
-  #login-screen::before,#login-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite}
-  #login-screen::before{width:380px;height:380px;background:#E30613;left:-120px;top:-100px}
-  #login-screen::after{width:420px;height:420px;background:#1560d6;right:-140px;bottom:-120px;animation-delay:-4s}
-  #login-screen>*{position:relative;z-index:1}
-  #login-screen footer p{color:rgba(255,255,255,.7)!important}
-  #login-screen .rounded-2xl{animation:rise .7s var(--ease) both;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)!important}
+  /* ---- Giriş ekranı: tek renk, sakin, cam kart ---- */
+  #login-screen{background:#eceff6!important}
+  html.dark #login-screen{background:#060b18!important}
+  #login-screen>div:first-child button{height:44px;padding:0 16px!important;border-radius:999px!important;font-weight:800;
+    background:rgba(255,255,255,.75)!important;border:1px solid rgba(15,27,51,.08)!important;backdrop-filter:blur(16px);box-shadow:none!important}
+  html.dark #login-screen>div:first-child button{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.1)!important}
+  #login-screen .rounded-2xl{border-radius:34px!important;background:rgba(255,255,255,.82)!important;border:1px solid rgba(255,255,255,.9)!important;
+    backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+    box-shadow:0 30px 70px -34px rgba(0,26,68,.45),0 1px 0 rgba(255,255,255,.9) inset!important;animation:rise .7s var(--ease) both}
+  html.dark #login-screen .rounded-2xl{background:rgba(16,22,40,.8)!important;border-color:rgba(255,255,255,.1)!important;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.85)!important}
+  #login-screen .p-6{padding-top:30px!important;padding-bottom:26px!important}
+  #login-screen .flex-col.items-start{align-items:center;text-align:center}
+  #login-screen .flex-col.items-start svg{height:52px!important}
+  #login-screen h1{font-size:1.45rem;letter-spacing:-.02em}
+  #login-screen .p-6 .mt-6{text-align:center}
+  #login-screen label{letter-spacing:.06em;opacity:.8}
+  #login-screen input{height:54px;border-radius:18px!important;padding-left:18px!important;
+    background:rgba(0,45,114,.05)!important;border:1px solid transparent!important;transition:background .25s,border-color .25s,box-shadow .25s}
+  #login-screen input:focus{background:#fff!important}
+  html.dark #login-screen input{background:rgba(255,255,255,.06)!important}
+  html.dark #login-screen input:focus{background:rgba(255,255,255,.1)!important}
+  #login-submit-btn{height:56px;border-radius:20px!important;font-size:15px;font-weight:800;
+    background:linear-gradient(135deg,#002D72,#0b4db3)!important;box-shadow:0 18px 32px -16px rgba(0,45,114,.85)!important}
+  #login-submit-btn:hover{transform:translateY(-1px)}
+  #login-submit-btn:disabled{opacity:.6;transform:none}
+  #login-screen footer p{color:#8a94a8!important}
   /* ---- Hareket ---- */
   @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
   @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,22px)}}
