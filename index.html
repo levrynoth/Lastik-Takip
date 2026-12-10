@@ -108,7 +108,6 @@
       }
     }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style id="tema-ios-frozen-glass">
 @media screen {
   :root {
@@ -860,10 +859,6 @@
     from { opacity: 0; transform: translateY(18px) scale(0.985); }
     to   { opacity: 1; transform: none; }
   }
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0); }
-    50%      { transform: translate(16px, 20px); }
-  }
   .tab-panel:not(.hidden) { animation: rise 0.48s var(--ease) both; }
   #kpi-summary-section > div { animation: rise 0.58s var(--ease) both; }
   #kpi-summary-section > div:nth-child(2) { animation-delay: 0.06s; }
@@ -900,7 +895,7 @@
   <div id="print-area" class="hidden"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. GİRİŞ EKRANI (REALTIME DATABASE + TUZLANMIŞ SHA-256)               -->
+  <!-- 1. GİRİŞ EKRANI (FIREBASE AUTHENTICATION + REALTIME DATABASE)         -->
   <!-- ===================================================================== -->
   <section id="login-screen" class="no-print min-h-screen flex flex-col justify-between p-4 bg-gradient-to-br from-slate-100 via-blue-50/70 to-red-50/50 dark:from-slate-950 dark:via-[#0a162e] dark:to-slate-950">
     <div class="w-full max-w-md mx-auto flex justify-end pt-1">
@@ -1431,6 +1426,7 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-posta (isteğe bağlı)</label>
                 <input id="admin-new-email" type="email" placeholder="Şifre sıfırlama için gerçek e-posta" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+                <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Boş bırakılırsa sanal hesap oluşturulur; bu hesaplara şifre sıfırlama e-postası gönderilemez.</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Atanacak Birim Adı *</label>
@@ -1976,7 +1972,7 @@
     let lastInteractionStamp = 0;
 
     // =========================================================================
-    // 2. TUZLANMIŞ SHA-256 PAROLA ÖZETLEME & KULLANICI ANAHTARI NORMALİZASYONU
+    // 2. KULLANICI ANAHTARI NORMALİZASYONU & GÜVENLİ OLAY YÖNETİMİ
     // =========================================================================
     function normalizeUserKey(raw) {
       const trMap = {
@@ -2220,6 +2216,14 @@
       if (val === null || val === undefined) return fallback;
       const s = String(val).trim();
       return s.length > 0 ? s : fallback;
+    }
+
+    function normalizeUnitName(unitVal) {
+      return safeStr(unitVal, ROOT_UNIT).toLocaleLowerCase('tr-TR');
+    }
+
+    function sameUnit(unitA, unitB) {
+      return normalizeUnitName(unitA) === normalizeUnitName(unitB);
     }
 
     function formatNowTR() {
@@ -2782,13 +2786,21 @@
 
     function populateUnitFilterDropdown() {
       const sel = document.getElementById('unit-filter-select');
-      const units = new Set();
-      tiresList.forEach((t) => { if (t.birim) units.add(String(t.birim).trim()); });
+      const unitMap = new Map();
+      tiresList.forEach((t) => {
+        const cleanUnit = safeStr(t.birim, '');
+        if (cleanUnit) {
+          const norm = normalizeUnitName(cleanUnit);
+          if (!unitMap.has(norm)) unitMap.set(norm, cleanUnit);
+        }
+      });
+      const units = Array.from(unitMap.values()).sort((a, b) => a.localeCompare(b, 'tr-TR'));
       const currentVal = unitFilter;
-      sel.innerHTML = `<option value="ALL">Tüm Birimler (${units.size})</option>` +
-        Array.from(units).sort().map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
-      sel.value = Array.from(units).includes(currentVal) ? currentVal : 'ALL';
-      unitFilter = sel.value;
+      sel.innerHTML = `<option value="ALL">Tüm Birimler (${units.length})</option>` +
+        units.map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+      const matched = currentVal === 'ALL' ? 'ALL' : (units.find((u) => sameUnit(u, currentVal)) || 'ALL');
+      sel.value = matched;
+      unitFilter = matched;
     }
 
     function getFilteredTires() {
@@ -2796,7 +2808,7 @@
       return tiresList.filter((t) => {
         const normalizedDurum = t.durum === 'Sevk Edildi' ? 'Sevk Edildi' : 'Stokta';
         if (statusFilter !== 'ALL' && normalizedDurum !== statusFilter) return false;
-        if (unitFilter !== 'ALL' && (t.birim || ROOT_UNIT) !== unitFilter) return false;
+        if (unitFilter !== 'ALL' && !sameUnit(t.birim, unitFilter)) return false;
 
         const doc = resolveDocMeta(t);
         if (docFilter !== 'ALL') {
@@ -2868,7 +2880,7 @@
           ? `<button type="button" ${callAttr('confirmDeleteTire', t.id)} class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold transition">Sil</button>`
           : '';
 
-        const canEditThis = canEdit && (isRoot || (t.birim || ROOT_UNIT) === currentUser.unit);
+        const canEditThis = canEdit && (isRoot || sameUnit(t.birim, currentUser.unit));
         const bulkCheckHtml = (!isSevk && canEditThis)
           ? `<input type="checkbox" class="bulk-check" ${callAttr('toggleBulkSelect', t.id)} ${bulkSelectedIds.has(t.id) ? 'checked' : ''} aria-label="Toplu sevk için seç" />`
           : '';
@@ -3202,6 +3214,11 @@
     function syncStatusDocRequirement() {
       syncSevkHedef();
       const isSevk = document.getElementById('tire-durum').value === 'Sevk Edildi';
+      const editId = document.getElementById('tire-id').value;
+      const modalTitleEl = document.getElementById('tire-modal-title');
+      if (editId && modalTitleEl) {
+        modalTitleEl.textContent = isSevk ? 'Lastiği Sevk Et' : 'Lastik Kaydını Düzenle';
+      }
       document.getElementById('doc-required-mark').classList.toggle('hidden', !isSevk);
       document.getElementById('doc-optional-hint').textContent = isSevk
         ? 'Sevk edildiği için belge numarası zorunludur'
@@ -3287,7 +3304,7 @@
     function isBulkEligible(t) {
       if (!t || !currentUser || t.durum === 'Sevk Edildi') return false;
       if (isAdminRole(currentUser.role)) return true;
-      return currentUser.role === 'operator' && (t.birim || ROOT_UNIT) === currentUser.unit;
+      return currentUser.role === 'operator' && sameUnit(t.birim, currentUser.unit);
     }
 
     function pruneBulkSelection() {
@@ -3554,18 +3571,16 @@
     function canUserDeleteTire(t) {
       if (!currentUser || !t) return false;
       if (currentUser.role === 'guest') return false;
-      if (currentUser.role === 'root') return true;
+      if (isAdminRole(currentUser.role)) return true;
 
-      const tireUnit = (t.birim || ROOT_UNIT).trim().toLowerCase();
-      const userUnit = (currentUser.unit || ROOT_UNIT).trim().toLowerCase();
-      if (tireUnit !== userUnit) return false;
+      if (!sameUnit(t.birim, currentUser.unit)) return false;
 
       const creatorKey = t.createdByKey || t.ekleyenKey || '';
       if (creatorKey) {
         return creatorKey === currentUser.key;
       }
-      const creatorName = (t.createdBy || t.ekleyen || '').trim().toLowerCase();
-      const userName = (currentUser.username || '').trim().toLowerCase();
+      const creatorName = safeStr(t.createdBy || t.ekleyen, '').toLocaleLowerCase('tr-TR');
+      const userName = safeStr(currentUser.username, '').toLocaleLowerCase('tr-TR');
       return creatorName !== '' && creatorName === userName;
     }
 
@@ -5422,11 +5437,37 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const aboutM = document.getElementById('about-modal');
-        if (aboutM && !aboutM.classList.contains('hidden')) closeAboutModal();
-        const delM = document.getElementById('deleted-edit-modal');
-        if (delM && !delM.classList.contains('hidden')) closeDeletedEditModal();
+      if (e.key !== 'Escape') return;
+
+      const customDialog = document.getElementById('custom-dialog');
+      if (customDialog && !customDialog.classList.contains('hidden')) {
+        const cancelBtn = document.getElementById('dialog-cancel');
+        if (cancelBtn && typeof cancelBtn.onclick === 'function') cancelBtn.onclick();
+        else customDialog.classList.add('hidden');
+        return;
+      }
+
+      const aboutM = document.getElementById('about-modal');
+      if (aboutM && !aboutM.classList.contains('hidden')) {
+        closeAboutModal();
+        return;
+      }
+
+      const delM = document.getElementById('deleted-edit-modal');
+      if (delM && !delM.classList.contains('hidden')) {
+        closeDeletedEditModal();
+        return;
+      }
+
+      const bulkM = document.getElementById('bulk-modal');
+      if (bulkM && !bulkM.classList.contains('hidden')) {
+        closeBulkModal();
+        return;
+      }
+
+      const tireM = document.getElementById('tire-modal');
+      if (tireM && !tireM.classList.contains('hidden')) {
+        closeTireModal();
       }
     });
 
@@ -5440,19 +5481,40 @@
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   ['kpi-total-qty','kpi-stokta-qty','kpi-sevk-qty','kpi-unit-count'].forEach(function(id){
-    var el=document.getElementById(id); if(!el) return;
-    var shown=0, busy=false;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var shown = parseInt(el.textContent.replace(/\D/g, ''), 10) || 0;
+    var target = shown;
+    var rafId = null;
+    var isStepping = false;
     new MutationObserver(function(){
-      if(busy) return;
-      var to=parseInt(el.textContent.replace(/\D/g,''),10);
-      if(isNaN(to)||to===shown) return;
-      var from=shown, t0=performance.now(); busy=true;
-      (function step(t){
-        var p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3);
-        el.textContent=Math.round(from+(to-from)*e);
-        if(p<1) requestAnimationFrame(step); else { shown=to; busy=false; }
-      })(t0);
-    }).observe(el,{childList:true,characterData:true,subtree:true});
+      if (isStepping) return;
+      var next = parseInt(el.textContent.replace(/\D/g, ''), 10);
+      if (isNaN(next) || next === target) return;
+      target = next;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      var from = shown;
+      var t0 = performance.now();
+      function step(t){
+        var p = Math.min(1, (t - t0) / 700);
+        var e = 1 - Math.pow(1 - p, 3);
+        var currentVal = Math.round(from + (target - from) * e);
+        shown = currentVal;
+        isStepping = true;
+        el.textContent = currentVal;
+        isStepping = false;
+        if (p < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          shown = target;
+          rafId = null;
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
 </script>
