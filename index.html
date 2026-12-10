@@ -97,6 +97,91 @@
       }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style id="tema-v4">
+@media screen {
+  :root{--navy:#002D72;--deep:#001a44;--red:#E30613;--bg:#eceff6;--ease:cubic-bezier(.22,1,.36,1)}
+  html body.antialiased{font-family:'Plus Jakarta Sans',Inter,sans-serif;background:var(--bg)}
+  html.dark body.antialiased{background:#060b18}
+  /* ---- Kart dili ---- */
+  .rounded-2xl{border-radius:24px!important}
+  .rounded-xl{border-radius:16px!important}
+  .shadow-xs,.shadow-2xs{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -14px rgba(15,27,51,.22)!important}
+  .border-slate-200\/90,.border-slate-200{border-color:transparent!important}
+  html.dark .dark\:border-slate-800{border-color:rgba(255,255,255,.07)!important}
+  #inventory-list-container>div,#units-grid-container>div,#root-inbox-list>div,#barcode-preview-grid>*{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  #inventory-list-container>div:hover,#units-grid-container>div:hover{transform:translateY(-3px);box-shadow:0 22px 40px -18px rgba(0,45,114,.35)!important}
+  /* ---- Üst bar ---- */
+  header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(12px)}
+  header>div:first-child{display:none}
+  /* ---- Özet kartları ---- */
+  main>section.grid{gap:12px!important}
+  main>section.grid>div{border:0!important;border-radius:26px!important;padding:18px 18px 16px!important;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0b1f4a,#123c8c)!important}
+  main>section.grid>div:nth-child(2){background:linear-gradient(135deg,#002D72,#1560d6)!important}
+  main>section.grid>div:nth-child(3){background:linear-gradient(135deg,#b00510,#ff4d57)!important}
+  main>section.grid>div:nth-child(4){background:linear-gradient(135deg,#047857,#34d399)!important}
+  main>section.grid>div::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);animation:float 7s ease-in-out infinite}
+  main>section.grid>div *{color:#fff!important}
+  main>section.grid>div .font-black{font-size:2rem!important;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  main>section.grid>div [class*="text-[10px]"]{opacity:.8}
+  /* ---- Gezinme: yüzen ada (floating island) ---- */
+  nav.flex{position:fixed!important;z-index:50;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    display:flex!important;flex-direction:row;flex-wrap:nowrap!important;align-items:center;gap:4px!important;margin:0!important;
+    padding:6px!important;width:auto;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;border-radius:999px!important;
+    background:rgba(16,22,40,.72)!important;border:1px solid rgba(255,255,255,.14)!important;
+    backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);
+    box-shadow:0 18px 50px -10px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.12) inset;animation:island .7s var(--ease) both}
+  nav.flex::-webkit-scrollbar{display:none}
+  @keyframes island{from{opacity:0;transform:translate(-50%,40px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .nav-tab-btn{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+    min-width:46px;height:46px;padding:0 13px!important;border-radius:999px!important;font-size:0!important;white-space:nowrap;
+    color:rgba(255,255,255,.72)!important;background:transparent!important;font-weight:800;
+    transition:all .5s cubic-bezier(.34,1.4,.5,1)}
+  .nav-tab-btn::before{content:"";width:22px;height:22px;flex:none;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+  .nav-tab-btn:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
+  .nav-tab-btn[class*="bg-[#002D72]"]{font-size:12.5px!important;padding:0 18px 0 14px!important;color:#0b1b3d!important;
+    background:linear-gradient(180deg,#fff,#e9eefb)!important;box-shadow:0 6px 18px -4px rgba(255,255,255,.35)!important}
+  .nav-tab-btn span{font-size:inherit}
+  #unread-inbox-badge{position:absolute;top:3px;right:3px;font-size:10px!important;line-height:1;padding:2px 5px!important}
+  main{padding-bottom:120px!important}
+  #toast-container{bottom:96px!important}
+  .nav-tab-btn[data-tab="inventory"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5 9 5 9-5z'/%3E%3Cpath d='M3 8v8l9 5 9-5V8'/%3E%3Cpath d='M12 13v8'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5 9 5 9-5z'/%3E%3Cpath d='M3 8v8l9 5 9-5V8'/%3E%3Cpath d='M12 13v8'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="units"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="barcode"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14' stroke-width='2.4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14' stroke-width='2.4'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="request"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13'/%3E%3Cpath d='M22 2l-7 20-4-9-9-4 20-7z'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="oppass"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M10.8 12.2L21 2M16 7l3 3M14 9l2 2'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='15' r='4'/%3E%3Cpath d='M10.8 12.2L21 2M16 7l3 3M14 9l2 2'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="inbox"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6l3.5-7z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6l3.5-7z'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="deleted"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5'/%3E%3C/svg%3E")}
+  .nav-tab-btn[data-tab="admin"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+  /* ---- Formlar ---- */
+  input,select,textarea{border-radius:16px!important;transition:box-shadow .25s,border-color .25s}
+  input:focus,select:focus,textarea:focus{border-color:var(--navy)!important;box-shadow:0 0 0 4px rgba(0,45,114,.14)!important;outline:none}
+  button{transition:transform .2s var(--ease),box-shadow .25s,background .25s}
+  button:active{transform:scale(.97)}
+  thead tr{background:rgba(0,45,114,.06)!important}
+  * {scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
+  /* ---- Giriş ekranı ---- */
+  #login-screen{position:relative;overflow:hidden;background:linear-gradient(160deg,#001a44,#002D72 55%,#7a0a14)!important}
+  #login-screen::before,#login-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 9s ease-in-out infinite}
+  #login-screen::before{width:380px;height:380px;background:#E30613;left:-120px;top:-100px}
+  #login-screen::after{width:420px;height:420px;background:#1560d6;right:-140px;bottom:-120px;animation-delay:-4s}
+  #login-screen>*{position:relative;z-index:1}
+  #login-screen footer p{color:rgba(255,255,255,.7)!important}
+  #login-screen .rounded-2xl{animation:rise .7s var(--ease) both;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)!important}
+  /* ---- Hareket ---- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,22px)}}
+  .tab-panel:not(.hidden){animation:rise .5s var(--ease) both}
+  main>section.grid>div{animation:rise .6s var(--ease) both}
+  main>section.grid>div:nth-child(2){animation-delay:.07s}main>section.grid>div:nth-child(3){animation-delay:.14s}main>section.grid>div:nth-child(4){animation-delay:.21s}
+  #inventory-list-container>div,#units-grid-container>div,#root-inbox-list>div{animation:rise .5s var(--ease) both}
+  #inventory-list-container>div:nth-child(2),#units-grid-container>div:nth-child(2){animation-delay:.05s}
+  #inventory-list-container>div:nth-child(3),#units-grid-container>div:nth-child(3){animation-delay:.1s}
+  #inventory-list-container>div:nth-child(4),#units-grid-container>div:nth-child(4){animation-delay:.15s}
+  #inventory-list-container>div:nth-child(n+5),#units-grid-container>div:nth-child(n+5){animation-delay:.2s}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+}
+</style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-200 selection:bg-[#E30613] selection:text-white">
 
@@ -262,7 +347,7 @@
 
           <button
             type="button"
-            data-role="root,operator"
+            data-role="root,advanced,operator"
             id="btn-new-tire"
             class="hidden px-3 py-2 rounded-xl bg-[#E30613] hover:bg-[#c50510] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1"
           >
@@ -377,7 +462,7 @@
         <!-- Root Admin Sekmesi: Gelen Kutusu -->
         <button
           type="button"
-          data-role="root"
+          data-role="root,advanced"
           data-tab="inbox"
           onclick="switchTab('inbox')"
           class="hidden nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 transition inline-flex items-center gap-1.5"
@@ -389,7 +474,7 @@
         <!-- Root Admin Sekmesi: Silinen Kayıtlar -->
         <button
           type="button"
-          data-role="root"
+          data-role="root,advanced"
           data-tab="deleted"
           onclick="switchTab('deleted')"
           class="hidden nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 transition"
@@ -400,7 +485,7 @@
         <!-- Root Admin Sekmesi: Kullanıcı Yönetimi & Denetim Kayıtları -->
         <button
           type="button"
-          data-role="root"
+          data-role="root,advanced"
           data-tab="admin"
           onclick="switchTab('admin')"
           class="hidden nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 transition"
@@ -587,7 +672,7 @@
       <!-- =================================================================== -->
       <!-- SEKME 6: GELEN KUTUSU (/inbox - SADECE ROOT ADMIN)                  -->
       <!-- =================================================================== -->
-      <div id="panel-inbox" data-role="root" class="hidden tab-panel space-y-4 min-w-0">
+      <div id="panel-inbox" data-role="root,advanced" class="hidden tab-panel space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
           <h2 class="text-base sm:text-lg font-extrabold text-[#002D72] dark:text-blue-300">Operatör İstekleri — Gelen Kutusu</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Operatör hesaplarından gelen tüm talepleri kullanıcı ve birim bilgisiyle inceleyin.</p>
@@ -598,7 +683,7 @@
       <!-- =================================================================== -->
       <!-- SEKME 7: SİLİNEN KAYITLAR (/deleted_tires - SADECE ROOT ADMIN)      -->
       <!-- =================================================================== -->
-      <div id="panel-deleted" data-role="root" class="hidden tab-panel space-y-4 min-w-0">
+      <div id="panel-deleted" data-role="root,advanced" class="hidden tab-panel space-y-4 min-w-0">
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
           <h2 class="text-base sm:text-lg font-extrabold text-[#E30613] dark:text-red-400">Sistemden Silinen Lastik Kayıtları (Root Denetimi)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Silinen lastiklerin ebat/marka bilgileri, kayıt seri numarası ve silme işlemini yapan kullanıcı hesabı detayları.</p>
@@ -609,7 +694,7 @@
       <!-- =================================================================== -->
       <!-- SEKME 8: KULLANICI YÖNETİMİ & DENETİM KAYITLARI (SADECE ROOT ADMIN) -->
       <!-- =================================================================== -->
-      <div id="panel-admin" data-role="root" class="hidden tab-panel space-y-5 min-w-0">
+      <div id="panel-admin" data-role="root,advanced" class="hidden tab-panel space-y-5 min-w-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Yeni Kullanıcı Tanımla -->
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
@@ -638,6 +723,7 @@
                 <select id="admin-new-role" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                   <option value="operator">Operatör (Ekleme, Sevk, Düzenleme & İstek Gönderme)</option>
                   <option value="guest">Misafir (Salt Okunur Görüntüleme)</option>
+                  <option value="advanced">Advanced (Tüm Yetkiler, Hesap Silme ve Şifre Değiştirme Hariç)</option>
                 </select>
               </div>
               <button type="submit" id="add-user-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-[#002D72] hover:bg-[#001f52] text-white text-sm font-bold shadow-xs transition">
@@ -803,6 +889,15 @@
           </div>
         </div>
 
+        <div id="sevk-hedef-group" class="hidden">
+          <label for="tire-sevk-hedef" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Sevk Hedefi *</label>
+          <select id="tire-sevk-hedef" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold">
+            <option value="Kargo">Kargo / Dış Sevk</option>
+            <option value="Merkez Depo">Merkez Depoya Gönder</option>
+          </select>
+          <p id="sevk-hedef-hint" class="hidden mt-2 text-[11px] font-semibold text-[#002D72] dark:text-blue-300">Merkez depoya yalnızca ŞİT (Şirket İçi Tesellüm) / TF numarası ile sevk yapılabilir. Fatura numarası kullanılamaz.</p>
+        </div>
+
         <!-- Belge Bilgileri Bölümü (TF No veya Fatura No) -->
         <div id="dispatch-section" class="rounded-2xl bg-red-50/70 dark:bg-red-950/25 border border-red-200/90 dark:border-red-900 p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -867,6 +962,7 @@
         <select id="dialog-input-role" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
           <option value="operator">Operatör</option>
           <option value="guest">Misafir</option>
+          <option value="advanced">Advanced</option>
         </select>
       </div>
       <div class="mt-5 flex items-center justify-end gap-2">
@@ -924,6 +1020,7 @@
     const ROOT_USERNAME = "Admin";
     const ROOT_UNIT = "Esenyurt Aktarma Merkezi";
     const LOGIN_EMAIL_DOMAIN = "lastik.sistem";
+    const isAdminRole = (r) => r === 'root' || r === 'advanced';
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
@@ -1259,6 +1356,8 @@
         roleEl.classList.toggle('hidden', !showRoleSelect);
         inpEl.value = '';
         birimEl.value = defaultBirim || '';
+        const advOpt = roleEl.querySelector('option[value="advanced"]');
+        if (advOpt) { advOpt.hidden = !(currentUser && currentUser.role === 'root'); advOpt.disabled = advOpt.hidden; }
         roleEl.value = defaultRole || 'operator';
         btnConfirm.textContent = confirmText;
         btnConfirm.className = `px-4 py-2 rounded-xl text-xs font-bold text-white transition ${confirmClass}`;
@@ -1301,6 +1400,13 @@
         }
       });
       activeListenerRefs = [];
+    }
+
+    function configureRoleOptions() {
+      const isRootUser = currentUser && currentUser.role === 'root';
+      const sel = document.getElementById('admin-new-role');
+      const opt = sel && sel.querySelector('option[value="advanced"]');
+      if (opt) { opt.hidden = !isRootUser; opt.disabled = !isRootUser; }
     }
 
     function applyRolePermissions(role) {
@@ -1488,7 +1594,7 @@
 
         clearAllSessionData();
 
-        const validRole = ['root', 'operator', 'guest'].includes(profile.role) ? profile.role : 'guest';
+        const validRole = ['root', 'advanced', 'operator', 'guest'].includes(profile.role) ? profile.role : 'guest';
         currentUser = {
           key: uid,
           username: profile.username || rawUsername,
@@ -1501,6 +1607,7 @@
 
         const roleTextMap = {
           root: 'Root Admin',
+          advanced: 'Advanced',
           operator: 'Operatör',
           guest: 'Misafir'
         };
@@ -1509,6 +1616,7 @@
           `${currentUser.username} (${currentUser.unit}) • ${roleTextMap[currentUser.role]}`;
 
         applyRolePermissions(currentUser.role);
+        configureRoleOptions();
         switchTab('inventory');
         resetSilentInactivityTimer();
         attachDatabaseListeners();
@@ -1546,7 +1654,7 @@
       activeListenerRefs.push({ dbRef: tiresRef, unsub: unsubTires });
 
       // 2. Operatör ve Root için /inbox
-      if (currentUser.role === 'operator' || currentUser.role === 'root') {
+      if (currentUser.role === 'operator' || isAdminRole(currentUser.role)) {
         const inboxRef = ref(db, 'inbox');
         const unsubInbox = onValue(inboxRef, (snap) => {
           if (!currentUser) return;
@@ -1557,16 +1665,16 @@
             .sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
           if (currentUser.role === 'operator') renderOperatorSentMessages();
-          if (currentUser.role === 'root') renderRootInbox();
+          if (isAdminRole(currentUser.role)) renderRootInbox();
         });
         activeListenerRefs.push({ dbRef: inboxRef, unsub: unsubInbox });
       }
 
       // 3. Yalnızca Root için /deleted_tires, /users ve /audit_logs
-      if (currentUser.role === 'root') {
+      if (isAdminRole(currentUser.role)) {
         const delRef = ref(db, 'deleted_tires');
         const unsubDel = onValue(delRef, (snap) => {
-          if (!currentUser || currentUser.role !== 'root') return;
+          if (!currentUser || !isAdminRole(currentUser.role)) return;
           const val = snap.val() || {};
           deletedList = Object.values(val).filter(Boolean).sort((a, b) => (b.deletedTs || 0) - (a.deletedTs || 0));
           renderRootDeletedTires();
@@ -1575,7 +1683,7 @@
 
         const usersRef = ref(db, 'users');
         const unsubUsers = onValue(usersRef, (snap) => {
-          if (!currentUser || currentUser.role !== 'root') return;
+          if (!currentUser || !isAdminRole(currentUser.role)) return;
           usersMap = snap.val() || {};
           renderAdminUsersTable();
         });
@@ -1583,7 +1691,7 @@
 
         const auditRef = query(ref(db, 'audit_logs'), limitToLast(100));
         const unsubAudit = onValue(auditRef, (snap) => {
-          if (!currentUser || currentUser.role !== 'root') return;
+          if (!currentUser || !isAdminRole(currentUser.role)) return;
           const val = snap.val() || {};
           auditList = Object.values(val).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0));
           renderAdminAuditLogs();
@@ -1596,7 +1704,7 @@
     // 8. SEKME YÖNETİMİ
     // =========================================================================
     window.switchTab = function (tabName) {
-      if ((tabName === 'inbox' || tabName === 'deleted' || tabName === 'admin') && (!currentUser || currentUser.role !== 'root')) {
+      if ((tabName === 'inbox' || tabName === 'deleted' || tabName === 'admin') && (!currentUser || !isAdminRole(currentUser.role))) {
         tabName = 'inventory';
       }
       if ((tabName === 'request' || tabName === 'oppass') && (!currentUser || currentUser.role !== 'operator')) {
@@ -1745,8 +1853,8 @@
     function renderInventory() {
       const list = getFilteredTires();
       const container = document.getElementById('inventory-list-container');
-      const isRoot = currentUser && currentUser.role === 'root';
-      const canEdit = currentUser && (currentUser.role === 'root' || currentUser.role === 'operator');
+      const isRoot = currentUser && isAdminRole(currentUser.role);
+      const canEdit = currentUser && (isAdminRole(currentUser.role) || currentUser.role === 'operator');
 
       if (list.length === 0) {
         container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center text-slate-400 text-sm font-medium border border-slate-200 dark:border-slate-800">Kriterlere uygun lastik kaydı bulunamadı.</div>`;
@@ -1763,7 +1871,7 @@
         const noteText = t.plakaNot || t.not || '';
 
         const statusBadge = isSevk
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 border border-red-200 dark:border-red-800">Sevk Edildi</span>`
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-50 dark:bg-red-950/60 text-[#E30613] dark:text-red-400 border border-red-200 dark:border-red-800">${t.sevkHedef === 'Merkez Depo' ? 'Merkez Depoya Sevk' : 'Sevk Edildi'}</span>`
           : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 dark:bg-blue-950/60 text-[#002D72] dark:text-blue-400 border border-blue-200 dark:border-blue-800">Stokta</span>`;
 
         const docInfoHtml = doc.type
@@ -2025,7 +2133,14 @@
     // =========================================================================
     // 13. LASTİK EKLEME / DÜZENLEME / SİLME (BİRİM KİLİDİ & DELETED_TIRES)
     // =========================================================================
+    function isMerkezDepoSelected() {
+      const d = document.getElementById('tire-durum');
+      const h = document.getElementById('tire-sevk-hedef');
+      return Boolean(d && h && d.value === 'Sevk Edildi' && h.value === 'Merkez Depo');
+    }
+
     window.setModalDocType = function (type) {
+      if (isMerkezDepoSelected()) type = 'TF';
       activeDocType = type === 'FATURA' ? 'FATURA' : 'TF';
       const isFat = activeDocType === 'FATURA';
       document.getElementById('btn-doc-type-tf').className = !isFat
@@ -2051,7 +2166,21 @@
       document.getElementById('fatura-digit-counter').textContent = `${fatSayi.value.length} / 20 hane`;
     }
 
+    function syncSevkHedef() {
+      const isSevk = document.getElementById('tire-durum').value === 'Sevk Edildi';
+      const md = isMerkezDepoSelected();
+      document.getElementById('sevk-hedef-group').classList.toggle('hidden', !isSevk);
+      document.getElementById('sevk-hedef-hint').classList.toggle('hidden', !md);
+      const fatBtn = document.getElementById('btn-doc-type-fatura');
+      fatBtn.disabled = md;
+      fatBtn.style.opacity = md ? '.35' : '';
+      fatBtn.style.pointerEvents = md ? 'none' : '';
+      if (md) setModalDocType('TF');
+    }
+    document.getElementById('tire-sevk-hedef').addEventListener('change', syncStatusDocRequirement);
+
     function syncStatusDocRequirement() {
+      syncSevkHedef();
       const isSevk = document.getElementById('tire-durum').value === 'Sevk Edildi';
       document.getElementById('doc-required-mark').classList.toggle('hidden', !isSevk);
       document.getElementById('doc-optional-hint').textContent = isSevk
@@ -2065,7 +2194,7 @@
     document.getElementById('tire-fatura-sayi').addEventListener('input', updateDispatchCounters);
 
     window.openTireModal = function (editId = null) {
-      if (!currentUser || (currentUser.role !== 'root' && currentUser.role !== 'operator')) return;
+      if (!currentUser || (!isAdminRole(currentUser.role) && currentUser.role !== 'operator')) return;
 
       const form = document.getElementById('tire-form');
       form.reset();
@@ -2074,7 +2203,7 @@
 
       const birimInp = document.getElementById('tire-birim');
       const lockIcon = document.getElementById('birim-lock-icon');
-      const isRoot = currentUser.role === 'root';
+      const isRoot = isAdminRole(currentUser.role);
 
       birimInp.readOnly = !isRoot;
       birimInp.className = isRoot
@@ -2094,6 +2223,7 @@
         document.getElementById('tire-ebat').value = t.ebat || t.olcu || '';
         birimInp.value = isRoot ? (t.birim || currentUser.unit) : (t.birim || currentUser.unit);
         document.getElementById('tire-durum').value = t.durum === 'Sevk Edildi' ? 'Sevk Edildi' : 'Stokta';
+        document.getElementById('tire-sevk-hedef').value = t.sevkHedef === 'Merkez Depo' ? 'Merkez Depo' : 'Kargo';
         document.getElementById('tire-plaka-not').value = t.plakaNot || t.not || '';
 
         const meta = resolveDocMeta(t);
@@ -2133,7 +2263,7 @@
 
     document.getElementById('tire-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser || (currentUser.role !== 'root' && currentUser.role !== 'operator')) {
+      if (!currentUser || (!isAdminRole(currentUser.role) && currentUser.role !== 'operator')) {
         showToast('Bu işlem için yetkiniz bulunmuyor.', 'error');
         return;
       }
@@ -2150,7 +2280,7 @@
       const model = document.getElementById('tire-model').value.trim();
       const ebat = document.getElementById('tire-ebat').value.trim();
 
-      const birim = currentUser.role === 'root'
+      const birim = isAdminRole(currentUser.role)
         ? (document.getElementById('tire-birim').value.trim() || currentUser.unit)
         : (existingTire ? (existingTire.birim || currentUser.unit) : currentUser.unit);
 
@@ -2161,6 +2291,8 @@
       const faturaSeriRaw = document.getElementById('tire-fatura-seri').value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 3);
       const faturaSayiRaw = document.getElementById('tire-fatura-sayi').value.replace(/\D/g, '').slice(0, 20);
 
+      const sevkHedef = durum === 'Sevk Edildi' ? (document.getElementById('tire-sevk-hedef').value === 'Merkez Depo' ? 'Merkez Depo' : 'Kargo') : '';
+      if (sevkHedef === 'Merkez Depo') activeDocType = 'TF';
       let belgeTuru = '';
       let faturaSeri = '';
       let faturaSayi = '';
@@ -2205,6 +2337,7 @@
         ebat,
         birim,
         durum,
+        sevkHedef,
         belgeTuru,
         faturaSeri,
         faturaSayi,
@@ -2221,7 +2354,7 @@
         await set(ref(db, `tires/${id}`), record);
         await writeAuditLog(
           editId ? 'GÜNCELLEME' : 'YENİ KAYIT',
-          `[${seriNo}] ${marka} ${model} (${ebat}) • ${adet} Adet • Birim: ${birim} • Durum: ${durum}`
+          `[${seriNo}] ${marka} ${model} (${ebat}) • ${adet} Adet • Birim: ${birim} • Durum: ${durum}${sevkHedef === 'Merkez Depo' ? ' (Merkez Depo)' : ''}`
         );
         closeTireModal();
         showToast('Lastik kaydı ve CODE 128B barkodu kaydedildi.');
@@ -2234,7 +2367,7 @@
 
     // Sadece Root kullanıcıları kayıt silebilir (/deleted_tires altına arşivlenir)
     window.confirmDeleteTire = async function (tireId) {
-      if (!currentUser || currentUser.role !== 'root') {
+      if (!currentUser || !isAdminRole(currentUser.role)) {
         showToast('Kayıt silme yetkisi yalnızca Root kullanıcılarına aittir.', 'error');
         return;
       }
@@ -2432,7 +2565,7 @@
     }
 
     window.markMessageRead = async function (msgId) {
-      if (!currentUser || currentUser.role !== 'root') return;
+      if (!currentUser || !isAdminRole(currentUser.role)) return;
       try {
         await update(ref(db, `inbox/${msgId}`), { status: 'read' });
         showToast('Mesaj okundu olarak işaretlendi.');
@@ -2442,7 +2575,7 @@
     };
 
     window.deleteInboxMessage = async function (msgId) {
-      if (!currentUser || currentUser.role !== 'root') return;
+      if (!currentUser || !isAdminRole(currentUser.role)) return;
       try {
         await remove(ref(db, `inbox/${msgId}`));
         showToast('Mesaj silindi.');
@@ -2494,14 +2627,16 @@
     // =========================================================================
     function renderAdminUsersTable() {
       const tbody = document.getElementById('admin-users-tbody');
-      const roleLabels = { root: 'Root Admin', operator: 'Operatör', guest: 'Misafir' };
+      const roleLabels = { root: 'Root Admin', advanced: 'Advanced', operator: 'Operatör', guest: 'Misafir' };
 
       tbody.innerHTML = Object.entries(usersMap || {}).map(([key, u]) => {
         if (!u) return '';
         const isCurrentSelf = currentUser && key === currentUser.key;
         const isMasterRoot = key === ROOT_KEY || normalizeUserKey(u.username) === ROOT_KEY;
-        const actions = (isMasterRoot || isCurrentSelf)
-          ? `<span class="text-xs text-slate-400 font-semibold">${isMasterRoot ? 'Ana Root Hesabı' : 'Aktif Oturum'}</span>`
+        const isAdvViewer = currentUser && currentUser.role === 'advanced';
+        const lockedRow = isAdvViewer && !['operator', 'guest'].includes(u.role);
+        const actions = (isMasterRoot || isCurrentSelf || lockedRow)
+          ? `<span class="text-xs text-slate-400 font-semibold">${isMasterRoot ? 'Ana Root Hesabı' : (isCurrentSelf ? 'Aktif Oturum' : 'Yetkili Hesap')}</span>`
           : `<div class="inline-flex items-center justify-end gap-1.5">
               <button type="button" ${callAttr('adminEditUser', key, u.username || key, u.unit || u.birim || '', u.role || 'operator', u.email || '')} class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">Düzenle / Şifre</button>
               <button type="button" ${callAttr('adminDeleteUser', key, u.username || key)} class="px-2.5 py-1.5 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 text-xs font-bold">Sil</button>
@@ -2512,11 +2647,11 @@
             <td class="py-2.5 px-3 font-bold">${escapeHtml(u.username || key)}</td>
             <td class="py-2.5 px-3 text-xs font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(u.unit || u.birim || ROOT_UNIT)}</td>
             <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'root' ? 'bg-red-50 text-[#E30613]' : 'bg-blue-50 text-[#002D72]'}">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${(u.role === 'root' || u.role === 'advanced') ? 'bg-red-50 text-[#E30613]' : 'bg-blue-50 text-[#002D72]'}">
                 ${roleLabels[u.role] || u.role}
               </span>
             </td>
-            <td class="py-2.5 px-3 text-right">${actions}</td>
+            <td class="py-2.5 px-3 text-right">${isAdvViewer ? actions.replace(/<button[^>]*data-call="adminDeleteUser"[\s\S]*?<\/button>/, '') : actions}</td>
           </tr>
         `;
       }).join('');
@@ -2537,13 +2672,14 @@
     // Root tarafından yeni Operatör / Misafir oluşturma
     document.getElementById('add-user-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser || currentUser.role !== 'root') return;
+      if (!currentUser || !isAdminRole(currentUser.role)) return;
 
       const uname = document.getElementById('admin-new-username').value.trim();
       const uemailRaw = document.getElementById('admin-new-email').value.trim().toLowerCase();
       const ubirim = document.getElementById('admin-new-birim').value.trim();
       const upass = document.getElementById('admin-new-password').value;
-      const urole = document.getElementById('admin-new-role').value === 'guest' ? 'guest' : 'operator';
+      const roleVal = document.getElementById('admin-new-role').value;
+      const urole = (roleVal === 'advanced' && currentUser.role === 'root') ? 'advanced' : (roleVal === 'guest' ? 'guest' : 'operator');
       const userKey = normalizeUserKey(uname);
       const submitBtn = document.getElementById('add-user-submit-btn');
 
@@ -2608,23 +2744,24 @@
 
     // Root tarafından kullanıcı düzenleme & şifre belirleme
     window.adminEditUser = async function (targetKey, username, currentBirim, currentRole, userEmail) {
-      if (!currentUser || currentUser.role !== 'root' || targetKey === ROOT_KEY) return;
+      if (!currentUser || !isAdminRole(currentUser.role) || targetKey === ROOT_KEY) return;
+      if (currentUser.role === 'advanced' && !['operator', 'guest'].includes((usersMap[targetKey] || {}).role)) return;
 
       const result = await openCustomDialog({
         title: `Kullanıcı Düzenle: ${username}`,
-        message: 'Birim ve yetki rolünü güncelleyin. Şifre kutusunu doldurursanız, gerçek e-postası kayıtlı kullanıcıya şifre sıfırlama e-postası gönderilir.',
-        showInput: true,
+        message: currentUser.role === 'root' ? 'Birim ve yetki rolünü güncelleyin. Şifre kutusunu doldurursanız, gerçek e-postası kayıtlı kullanıcıya şifre sıfırlama e-postası gönderilir.' : 'Kullanıcının birimini ve yetki rolünü güncelleyin.',
+        showInput: currentUser.role === 'root',
         showBirimInput: true,
         showRoleSelect: true,
         defaultBirim: currentBirim,
-        defaultRole: currentRole === 'guest' ? 'guest' : 'operator',
+        defaultRole: ['guest', 'advanced'].includes(currentRole) ? currentRole : 'operator',
         confirmText: 'Güncelle',
         confirmClass: 'bg-[#002D72] hover:bg-[#001f52]'
       });
       if (!result) return;
 
       const nextUnit = result.birim || currentBirim || ROOT_UNIT;
-      const nextRole = result.role === 'guest' ? 'guest' : 'operator';
+      const nextRole = (result.role === 'advanced' && currentUser.role === 'root') ? 'advanced' : (result.role === 'guest' ? 'guest' : 'operator');
 
       setLoading(true);
       try {
@@ -2635,7 +2772,7 @@
         });
 
         let resetNote = '';
-        if (result.password) {
+        if (result.password && currentUser.role === 'root') {
           if (userEmail) {
             await sendPasswordResetEmail(auth, userEmail);
             resetNote = ' Şifre sıfırlama e-postası gönderildi.';
@@ -2645,7 +2782,7 @@
         }
 
         await writeAuditLog(
-          result.password ? 'KULLANICI & ŞİFRE SIFIRLAMA' : 'KULLANICI GÜNCELLEME',
+          (result.password && currentUser.role === 'root') ? 'KULLANICI & ŞİFRE SIFIRLAMA' : 'KULLANICI GÜNCELLEME',
           `${username} profili güncellendi (${nextRole} • Birim: ${nextUnit}).`
         );
         showToast(`${username} bilgileri güncellendi.${resetNote}`);
@@ -2965,5 +3102,25 @@
       applyTheme(savedTheme);
     });
   </script>
+<script>
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ['kpi-total-qty','kpi-stokta-qty','kpi-sevk-qty','kpi-unit-count'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var shown=0, busy=false;
+    new MutationObserver(function(){
+      if(busy) return;
+      var to=parseInt(el.textContent.replace(/\D/g,''),10);
+      if(isNaN(to)||to===shown) return;
+      var from=shown, t0=performance.now(); busy=true;
+      (function step(t){
+        var p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(from+(to-from)*e);
+        if(p<1) requestAnimationFrame(step); else { shown=to; busy=false; }
+      })(t0);
+    }).observe(el,{childList:true,characterData:true,subtree:true});
+  });
+})();
+</script>
 </body>
 </html>
